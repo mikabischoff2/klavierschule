@@ -1,2 +1,2 @@
 # klavierschule
-Eine von Claude erstellte App, die einem das Klavierspielen beibringen soll.
+Eine von Claude erstellte App, die dir das Klavierspielen beibringen soll.
