@@ -35,7 +35,7 @@ button{cursor:pointer}
 .stats b{color:#fff;font-weight:600}
 .tbtn{background:transparent;border:1px solid #3a3b42;color:#f2f0eb;border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;display:inline-flex;align-items:center;gap:8px}
 .tbtn:hover{border-color:#6b6d76}
-.dot{width:9px;height:9px;border-radius:50%;background:#8a8c93;flex:none}
+.dot{width:9px;height:9px;border-radius:50%;background:#8a8c93;flex:none;transition:transform .08s}
 .dot.on{background:#3cc77b}
 #menuBtn{display:none}
 .app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:0}
@@ -152,8 +152,9 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .row.end{justify-content:flex-end}
 .set label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;margin:8px 0}
-.meter{height:8px;border-radius:4px;background:var(--panel);overflow:hidden;margin:8px 0}
-.meter i{display:block;height:100%;width:0;background:var(--ok)}
+.meter{position:relative;height:10px;border-radius:5px;background:var(--panel);margin:8px 0}
+.meter b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);left:50%}
+.meter i{display:block;height:100%;width:0;background:var(--ok);border-radius:5px}
 .danger{color:var(--bad)}
 @media (max-width:860px){
  .app{grid-template-columns:minmax(0,1fr)}
@@ -236,10 +237,11 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
  <div class="row" style="margin-top:6px"><button class="sec" id="midiBtn">MIDI verbinden</button></div>
  <label class="tog" style="margin-top:10px;width:fit-content"><input type="checkbox" id="oEcho">App-Klang bei MIDI-Eingabe</label>
  <h3>Mikrofon</h3>
- <p class="small">Das Gerät hört dein Klavier über das eingebaute Mikrofon. Es erkennt einzelne Töne; bei Akkorden und beiden Händen zählt ein erkannter Ton des Akkords. Bleibt nach dem Einschalten an und startet beim nächsten Besuch mit der ersten Berührung.</p>
+ <p class="small">Das Gerät hört dein Klavier über das eingebaute Mikrofon. Am besten liegt das iPad nah am Lautsprecher des Klaviers. Bei Akkorden reichen zwei von drei Tönen, bei beiden Händen zusammen einer. Bleibt nach dem Einschalten an und startet beim nächsten Besuch mit der ersten Berührung.</p>
  <div class="row" style="margin-top:6px"><button class="sec" id="micBtn">Mikrofon einschalten</button><span class="small" id="micNote" style="align-self:center"></span></div>
  <label for="micSens">Empfindlichkeit <input type="range" id="micSens" min="0" max="100" step="5"></label>
- <div class="meter"><i id="micLvl"></i></div>
+ <div class="meter"><i id="micLvl"></i><b id="micTh"></b></div>
+ <p class="small">Der grüne Balken zeigt die Lautstärke, der Strich die Schwelle. Beim Spielen sollte der Balken deutlich über den Strich gehen.</p>
  <h3>Klang und Timing</h3>
  <label for="vol">Lautstärke <input type="range" id="vol" min="0" max="100" step="5"></label>
  <label for="lat"><span>Latenzausgleich <b id="latTxt"></b></span><input type="range" id="lat" min="-100" max="250" step="10"></label>
@@ -366,8 +368,9 @@ function buildSong(l){
 const KEY='klavierschule-v1';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
 const P=Object.assign({stars:{},best:{},days:[],sec:0,set:{}},load());
-const set=Object.assign({vol:80,midiEcho:true,lat:0,micSens:55,pcLab:true,names:false,help:true,metro:true,acc:true,view:'score',tempo:{}},P.set);
+const set=Object.assign({vol:80,midiEcho:true,lat:0,micSens:70,pcLab:true,names:false,help:true,metro:true,acc:true,view:'score',tempo:{}},P.set);
 P.set=set;
+if(set.micV!==2){set.micSens=70;set.micV=2}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function streak(){
@@ -558,7 +561,8 @@ function yin(b,sr){
  const W=1024,tmax=Math.min(W-1,Math.floor(sr/62)),tmin=Math.floor(sr/1400),d=new Float32Array(tmax+1);
  for(let t=1;t<=tmax;t++){let s=0;for(let i=0;i<W;i++){const x=b[i]-b[i+t];s+=x*x}d[t]=s}
  let run=0;d[0]=1;for(let t=1;t<=tmax;t++){run+=d[t];d[t]=run?d[t]*t/run:1}
- let tau=-1;for(let t=tmin;t<tmax;t++){if(d[t]<.14){while(t+1<tmax&&d[t+1]<d[t])t++;tau=t;break}}
+ let tau=-1;for(let t=tmin;t<tmax;t++){if(d[t]<.2){while(t+1<tmax&&d[t+1]<d[t])t++;tau=t;break}}
+ if(tau<0){let mn=.35;for(let t=tmin;t<tmax;t++)if(d[t]<mn){mn=d[t];tau=t}}
  if(tau<1)return -1;
  const a=d[tau-1],c=d[tau+1],q=a-2*d[tau]+c;return sr/(tau+(q?(a-c)/(2*q):0));
 }
@@ -568,42 +572,65 @@ function specSal(ps){
  const bh=ctx.sampleRate/M.an2.fftSize;
  let fl=0,c=0;for(let k=Math.round(100/bh);k<Math.round(4000/bh);k++){if(sp[k]>-200){fl+=sp[k];c++}}fl=c?fl/c:-120;
  const sal=p=>{let b=-300;const f0=440*2**((p-69)/12);for(let h=1;h<=2;h++){const cc=f0*h/bh,w=Math.max(1,Math.round(cc*.012));for(let k=Math.floor(cc-w);k<=Math.ceil(cc+w);k++)if(k>0&&k<sp.length&&sp[k]-(h-1)*6>b)b=sp[k]-(h-1)*6}return b};
- return ps.map(p=>{const v=sal(p);return {p,v,ok:v>fl+22&&v>Math.max(sal(p-1),sal(p+1))+4}});
+ return ps.map(p=>{const v=sal(p);return {p,v,ok:v>fl+16&&v>Math.max(sal(p-1),sal(p+1))+3}});
 }
 function micStep(){
  const M=mic;M.an.getFloatTimeDomainData(M.buf);
  let r=0;for(const v of M.buf)r+=v*v;r=Math.sqrt(r/M.buf.length);
- $('#micLvl').style.width=Math.min(100,r*600)+'%';
- const th=.04*Math.pow(.075,set.micSens/100),now=ctx.currentTime;
- /* Anschlag: Pegel deutlich über dem Minimum der letzten ~80 ms */
+ const now=ctx.currentTime;
+ /* Grundrauschen laufend schätzen: Schwelle relativ dazu statt fest */
+ const k=5*Math.pow(.3,set.micSens/100);
+ if(M.nf==null)M.nf=r;else if(r<M.nf)M.nf=M.nf*.7+r*.3;else M.nf*=r>M.nf*k?1.0003:1.0015;
+ M.nf=Math.max(M.nf,.00008);
+ const th=Math.max(M.nf*k,.0004);
+ const db=x=>clamp((20*Math.log10(x+1e-9)+78)/66,0,1)*100;
+ $('#micLvl').style.width=db(r)+'%';$('#micTh').style.left=db(th)+'%';
+ $('#inDot').style.transform=r>th?'scale(1.6)':'';
  const base=M.h.length?Math.min(...M.h):1e9;M.h.push(r);if(M.h.length>4)M.h.shift();
- const attack=r>th&&r>base*1.6&&now-M.lastAtk>.12;if(attack)M.lastAtk=now;
+ /* Spektraler Fluss: neue Energie in Frequenzbändern, die vorher leiser waren. Erkennt neue Töne auch im Nachhall. */
+ M.an.getFloatFrequencyData(M.fd);
+ const bh=ctx.sampleRate/M.an.fftSize,k0=Math.round(90/bh),k1=Math.round(3500/bh),mag=new Float32Array(k1-k0);
+ let tot=0;for(let k=k0;k<k1;k++){const v=Math.pow(10,M.fd[k]/20);mag[k-k0]=v;tot+=v}
+ let flux=0;const pm=M.mags.length>1?M.mags[0]:null;
+ if(pm)for(let i=0;i<mag.length;i++){const d=mag[i]-pm[i];if(d>0)flux+=d}
+ flux=tot>0?flux/tot:0;M.mags.push(mag);if(M.mags.length>2)M.mags.shift();
+ M.flux=flux;
+ const attack=r>th&&(r>base*1.5||flux>.4)&&now-M.lastAtk>.1;if(attack)M.lastAtk=now;
  appNotes=appNotes.filter(a=>a.e>now);
  if(appNotes.some(a=>a.s<now+.03&&now<a.s+.1))return;
  if(r<th*.7){if(++M.quiet>2&&M.cur!=null){noteOff(M.cur);M.cur=null}M.cand=null;return}
- M.quiet=0;if(r<th)return;
+ M.quiet=0;if(r<th&&!M.fresh)return;
  /* Was wird gerade erwartet? Danach richtet sich die Erkennung, wie bei Lern-Apps üblich. */
  const st=S.les&&!S.les.quiz&&S.state!=='done'&&S.state!=='pause'?curStep():null;
  const need=st?st.ns.map(j=>S.song.notes[j]).filter(n=>isAct(n)&&!n.st).map(n=>n.m):[];
- if(attack){M.fresh=true;M.cand=null;M.until=now+.45;M.pre=new Map(need.length?specSal(need).map(o=>[o.p,o.v]):[])}
- const rose=o=>o.ok&&o.v>(M.pre&&M.pre.has(o.p)?M.pre.get(o.p):-300)+3;
+ if(attack){M.fresh=true;M.votes=new Map();M.until=now+.45;M.pre=new Map(need.length?specSal(need).map(o=>[o.p,o.v]):[])}
+ if(M.fresh&&now>M.until)M.fresh=false;
+ const rose=o=>o.ok&&o.v>(M.pre&&M.pre.has(o.p)?M.pre.get(o.p):-300)+2;
+ const accept=(m,txt)=>{if(M.cur!=null)noteOff(M.cur);M.cur=m;M.fresh=false;M.until=0;$('#micNote').textContent='Erkannt: '+txt;noteOn(m,.7,'mic')};
  /* Akkorde und beide Hände: im Spektrum nach den erwarteten Tönen suchen, die gerade neu angeschlagen wurden */
  if(need.length>1){
-  if(now<M.until){
-   const pres=specSal(need).filter(rose).map(o=>o.p);
-   if(pres.length&&pres.length>=need.length-1){M.until=0;M.fresh=false;if(M.cur!=null)noteOff(M.cur);M.cur=pres[0];$('#micNote').textContent='Erkannt: '+pres.map(nmo).join(' + ');noteOn(pres[0],.7,'mic')}
-  }
+  if(M.fresh){const pres=specSal(need).filter(rose).map(o=>o.p);if(pres.length&&pres.length>=need.length-1)accept(pres[0],pres.map(nmo).join(' + '))}
   return;
  }
  const f=yin(M.buf,ctx.sampleRate);
  let m=f>0?Math.round(69+12*Math.log2(f/440)):-1;
- /* Erwarteter Ton frisch angeschlagen, aber YIN hört noch klingende Töne? Dann zählt der erwartete Ton. */
- if(M.fresh&&need.length===1&&m!==need[0]&&now<M.until&&rose(specSal(need)[0]))m=need[0];
+ /* Erwarteter Ton frisch angeschlagen, aber YIN hört etwas anderes? Dann zählt der erwartete Ton, wenn er im Spektrum klar da ist. */
+ if(M.fresh&&need.length===1&&m!==need[0]&&rose(specSal(need)[0]))m=need[0];
  if(m<28||m>88)return;
- if(!wanted(m)&&([...micIgnore].some(([q,t])=>t>now&&rel(m,q))||appNotes.some(a=>a.s<now&&rel(m,a.m))))return;
+ /* Oktavfehler der Tonhöhenerkennung: gleicher Ton eine oder zwei Oktaven daneben zählt als der erwartete */
+ if(need.length===1&&m!==need[0]&&(m-need[0])%12===0&&Math.abs(m-need[0])<=24)m=need[0];
+ const w=wanted(m);
+ if(!w&&(m<kbLo||m>kbHi))return;
+ if(!w&&([...micIgnore].some(([q,t])=>t>now&&rel(m,q))||appNotes.some(a=>a.s<now&&rel(m,a.m))))return;
+ if(M.fresh){
+  /* Nach einem Anschlag: Stimmen sammeln, der erwartete Ton braucht weniger */
+  const v=(M.votes.get(m)||0)+1;M.votes.set(m,v);
+  if(v>=(w?2:4)&&(w||r>th*1.5))accept(m,nmo(m));
+  return;
+ }
+ /* Ohne neuen Anschlag zählen nur erwartete Töne (Nachhall und Raum sollen keine Fehler erzeugen) */
  if(m===M.cand)M.n++;else{M.cand=m;M.n=1}
- const go=M.fresh?M.n>=3:(M.n>=4&&m!==M.cur&&!(micIgnore.get(m)>now));
- if(go){if(M.cur!=null)noteOff(M.cur);M.cur=m;M.fresh=false;M.until=0;$('#micNote').textContent='Erkannt: '+nmo(m);noteOn(m,.7,'mic')}
+ if(w&&M.n>=4&&m!==M.cur&&!(micIgnore.get(m)>now))accept(m,nmo(m));
 }
 async function toggleMic(){
  if(mic){clearInterval(mic.timer);mic.stream.getTracks().forEach(t=>t.stop());mic=null;set.micOn=false;save();$('#micBtn').textContent='Mikrofon einschalten';$('#micNote').textContent='';updateInput();return}
@@ -611,8 +638,9 @@ async function toggleMic(){
  try{
   const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
   const an=ctx.createAnalyser(),an2=ctx.createAnalyser(),src=ctx.createMediaStreamSource(stream);
-  an.fftSize=2048;an2.fftSize=8192;an2.smoothingTimeConstant=0;src.connect(an);src.connect(an2);
-  mic={stream,an,an2,buf:new Float32Array(2048),spec:new Float32Array(4096),cur:null,cand:null,n:0,env:0,quiet:0,fresh:false,until:0,pre:null,h:[],lastAtk:0};
+  const hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=65;lp.type='lowpass';lp.frequency.value=3500;
+  an.fftSize=2048;an.smoothingTimeConstant=0;an2.fftSize=8192;an2.smoothingTimeConstant=0;src.connect(hp);hp.connect(lp);lp.connect(an);hp.connect(an2);
+  mic={stream,an,an2,buf:new Float32Array(2048),spec:new Float32Array(4096),cur:null,cand:null,n:0,env:0,quiet:0,fresh:false,until:0,pre:null,h:[],lastAtk:0,nf:null,votes:new Map(),fd:new Float32Array(1024),mags:[],flux:0};
   mic.timer=setInterval(micStep,20);$('#micBtn').textContent='Mikrofon ausschalten';$('#micNote').textContent='Spiel einen Ton …';set.micOn=true;save();
  }catch(err){$('#micNote').textContent=blockedMsg('Das Mikrofon')}
  updateInput();
@@ -866,7 +894,7 @@ function tick(now){
  }
 }
 function onInput(m,src){
- if(!S.song)return;
+ if(!S.song||!$('#setDlg').hidden||!$('#res').hidden)return;
  if(S.les.quiz){quizInput(m);return}
  if(S.mode==='listen')return;
  if(S.mode==='wait'){
