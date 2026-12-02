@@ -637,7 +637,11 @@ function setTargets(list){
 
 /* ---------- Eingabe ---------- */
 const held=new Map(),sustained=new Map();let pedal=false;
+const lastOn=new Map();let lastOther=-1e9;
 function noteOn(m,vel,src){
+ const now=performance.now();
+ if(now-(lastOn.get(m)||-1e9)<60)return;
+ lastOn.set(m,now);if(src!=='mic')lastOther=now;
  ensureAudio();
  if(held.has(m))noteOff(m,src);
  let v=null;
@@ -685,7 +689,7 @@ function shiftOct(d){for(let i=0;i<KEYMAP.length;i++)noteOff(pcBase+i);pcBase=cl
 $('#octDn').onclick=()=>shiftOct(-12);$('#octUp').onclick=()=>shiftOct(12);
 
 /* MIDI */
-let midiAcc=null,midiNames=[];
+let midiAcc=null,midiReq=null,midiNames=[];
 const embedded=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const blockedMsg=what=>embedded?`${what} ist in dieser eingebetteten Ansicht gesperrt. Öffne die Datei klavierschule.html direkt in Chrome oder Edge.`:`${what} wurde nicht freigegeben. Erlaube den Zugriff über das Symbol links in der Adresszeile und versuche es noch einmal.`;
@@ -701,9 +705,11 @@ function bindMIDI(){
 }
 async function connectMIDI(quiet){
  if(!navigator.requestMIDIAccess){if(!quiet)$('#midiInfo').textContent=iOS?'Safari und Chrome auf dem iPad können kein MIDI. Öffne die Klavierschule in der App „MIDIWeb Browser“ oder „Web MIDI Browser“ (beide kostenlos im App Store).':'Dieser Browser kann kein Web-MIDI (Safari zum Beispiel nicht). Öffne die Klavierschule in Chrome oder Edge.';return}
- try{midiAcc=await navigator.requestMIDIAccess();midiAcc.onstatechange=bindMIDI;bindMIDI();
+ try{
+  if(!midiReq)midiReq=navigator.requestMIDIAccess();
+  const acc=await midiReq;if(acc!==midiAcc){midiAcc=acc;midiAcc.onstatechange=bindMIDI}bindMIDI();
   if(!quiet)$('#midiInfo').textContent=midiNames.length?'Verbunden: '+midiNames.join(', '):'MIDI ist bereit, aber kein Gerät gefunden. Steck das Keyboard an und schalte es ein, es erscheint dann automatisch.';
- }catch(err){if(!quiet)$('#midiInfo').textContent=blockedMsg('MIDI')}
+ }catch(err){midiReq=null;if(!quiet)$('#midiInfo').textContent=blockedMsg('MIDI')}
 }
 if(iOS&&navigator.requestMIDIAccess)connectMIDI(true);
 else try{navigator.permissions&&navigator.permissions.query({name:'midi'}).then(p=>{if(p.state==='granted')connectMIDI(true)}).catch(()=>{})}catch(e){}
@@ -736,6 +742,7 @@ function micStep(){
  const M=mic;M.an.getFloatTimeDomainData(M.buf);
  let r=0;for(const v of M.buf)r+=v*v;r=Math.sqrt(r/M.buf.length);
  const now=ctx.currentTime;
+ if(midiNames.length||performance.now()-lastOther<4000){$('#micLvl').style.width='0%';$('#micNote').textContent=midiNames.length?'Pausiert, solange ein MIDI-Gerät verbunden ist':'Pausiert, weil gerade anders gespielt wird';M.fresh=false;return}
  /* Grundrauschen laufend schätzen: Schwelle relativ dazu statt fest */
  const k=5*Math.pow(.3,set.micSens/100);
  if(M.nf==null)M.nf=r;else if(r<M.nf)M.nf=M.nf*.7+r*.3;else M.nf*=r>M.nf*k?1.0003:1.0015;
@@ -752,11 +759,15 @@ function micStep(){
  let flux=0;const pm=M.mags.length>1?M.mags[0]:null;
  if(pm)for(let i=0;i<mag.length;i++){const d=mag[i]-pm[i];if(d>0)flux+=d}
  flux=tot>0?flux/tot:0;M.mags.push(mag);if(M.mags.length>2)M.mags.shift();
+ if(M.acc){const f0=440*2**((M.acc.m-69)/12),pk=c=>{let v=0;for(let k=c-1;k<=c+1;k++)if(k>0&&k<M.fd.length)v=Math.max(v,Math.pow(10,M.fd[k]/20));return v};
+  const v=[1,2,3].map(k=>pk(Math.round(k*f0/bh)));M.acc.h.push(v);if(M.acc.h.length>8)M.acc.h.shift();
+  if(M.acc.atk&&now-M.acc.atk<.08)M.acc.mx=M.acc.mx.map((x,k)=>Math.max(x,v[k]))}
  M.flux=flux;
- const attack=r>th&&(r>base*1.5||flux>.4)&&now-M.lastAtk>.1;if(attack)M.lastAtk=now;
+ const attack=r>th&&(r>base*1.5||flux>.4)&&now-M.lastAtk>.1;
+ if(attack){M.lastAtk=now;if(M.acc){const h=M.acc.h.slice(-5,-1);M.acc.pre=[0,1,2].map(k=>h.length?Math.min(...h.map(x=>x[k])):Infinity);M.acc.atk=now;M.acc.mx=(M.acc.h[M.acc.h.length-1]||[0,0,0]).slice()}}
  appNotes=appNotes.filter(a=>a.e>now);
  if(appNotes.some(a=>a.s<now+.03&&now<a.s+.1))return;
- if(r<th*.7){if(++M.quiet>2&&M.cur!=null){noteOff(M.cur);M.cur=null}M.cand=null;return}
+ if(r<th*.7){if(++M.quiet>2){if(M.cur!=null){noteOff(M.cur);M.cur=null}M.acc=null}M.cand=null;return}
  M.quiet=0;if(r<th&&!M.fresh)return;
  /* Was wird gerade erwartet? Danach richtet sich die Erkennung, wie bei Lern-Apps üblich. */
  const st=S.les&&!S.les.quiz&&S.state!=='done'&&S.state!=='pause'?curStep():null;
@@ -764,7 +775,10 @@ function micStep(){
  if(attack){M.fresh=true;M.votes=new Map();M.until=now+.45;M.pre=new Map(need.length?specSal(need).map(o=>[o.p,o.v]):[])}
  if(M.fresh&&now>M.until)M.fresh=false;
  const rose=o=>o.ok&&o.v>(M.pre&&M.pre.has(o.p)?M.pre.get(o.p):-300)+2;
- const accept=(m,txt)=>{if(M.cur!=null)noteOff(M.cur);M.cur=m;M.fresh=false;M.until=0;$('#micNote').textContent='Erkannt: '+txt;noteOn(m,.7,'mic')};
+ /* Derselbe Ton zählt erst wieder, wenn er wirklich neu angeschlagen wurde:
+    seine eigene Energie muss innerhalb von ~0,1 s deutlich steigen (Nachklang, Resonanzen und Schwebungen tun das nicht) */
+ const again=m=>{if(!M.acc||M.acc.m!==m)return false;if(now-M.acc.t<.15)return true;if(!(M.acc.atk>M.acc.t))return true;const big=Math.max(...M.acc.mx)*.3,up=M.acc.mx.map((x,k)=>x>M.acc.pre[k]*1.4&&x>=big&&x>0);return !(up[0]||up.filter(Boolean).length>=2)};
+ const accept=(m,txt)=>{if(again(m))return;M.acc={m,t:now,h:[],atk:0,mx:[0,0,0],pre:[Infinity,Infinity,Infinity]};if(M.cur!=null)noteOff(M.cur);M.cur=m;M.fresh=false;M.until=0;$('#micNote').textContent='Erkannt: '+txt;noteOn(m,.7,'mic')};
  /* Akkorde und beide Hände: im Spektrum nach den erwarteten Tönen suchen, die gerade neu angeschlagen wurden */
  if(need.length>1){
   if(M.fresh){const pres=specSal(need).filter(rose).map(o=>o.p);if(pres.length&&pres.length>=need.length-1)accept(pres[0],pres.map(nmo).join(' + '))}
@@ -779,6 +793,8 @@ function micStep(){
  if(need.length===1&&m!==need[0]&&(m-need[0])%12===0&&Math.abs(m-need[0])<=24)m=need[0];
  const w=wanted(m);
  if(!w&&(m<kbLo||m>kbHi))return;
+ /* Halbton neben dem erwarteten Ton: beim Übergang zweier Töne oft eine Fehlmessung, daher weder Fehler noch Treffer */
+ if(!w&&need.length===1&&Math.abs(m-need[0])===1)return;
  if(!w&&([...micIgnore].some(([q,t])=>t>now&&rel(m,q))||appNotes.some(a=>a.s<now&&rel(m,a.m))))return;
  if(M.fresh){
   /* Nach einem Anschlag: Stimmen sammeln, der erwartete Ton braucht weniger */
