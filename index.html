@@ -162,6 +162,25 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
 .meter b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);left:50%}
 .meter i{display:block;height:100%;width:0;background:var(--ok);border-radius:5px}
 .danger{color:var(--bad)}
+#lock{position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,#1d1e23,#0b0b0d);color:#f2f0eb;display:grid;place-items:center;padding:16px}
+#lock[hidden]{display:none}
+.lk{width:min(340px,100%);text-align:center}
+.lk h2{font:700 40px/1.05 "Bodoni Moda",Georgia,serif;margin:0 0 6px}
+.lk p{margin:0 0 18px;color:#c9c7c1}
+.pins{display:flex;justify-content:center;gap:12px;height:18px;margin-bottom:22px}
+.pins i{width:14px;height:14px;border-radius:50%;border:2px solid #8a8c93}
+.pins i.f{background:#f2f0eb;border-color:#f2f0eb}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pad button{min-height:62px;border-radius:16px;border:1px solid #3a3b42;background:#1a1b20;color:#f2f0eb;font:500 24px/1 Inter,sans-serif}
+.pad button:active{background:#2c2d33}
+.pad .ok{background:#f2f0eb;color:#111;font-size:17px;font-weight:600}
+.pad .del{font-size:15px}
+#lkErr{min-height:24px;margin-top:14px;color:#ff8a8a;font-weight:600}
+.lk label{display:inline-flex;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:#c9c7c1}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+.codeline{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);padding:8px 10px;border-radius:8px;overflow-wrap:anywhere;margin:8px 0}
 @media (max-width:860px){
  .app{grid-template-columns:minmax(0,1fr)}
  #menuBtn{display:inline-flex}
@@ -186,6 +205,18 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
 </style>
 </head>
 <body>
+<div id="lock" role="dialog" aria-modal="true" aria-labelledby="lkT"><div class="lk">
+ <h2 id="lkT">Klavierschule</h2><p>Zugangscode eingeben</p>
+ <div class="pins" id="pins" aria-live="polite"></div>
+ <div class="pad" id="pad">
+  <button data-d="1">1</button><button data-d="2">2</button><button data-d="3">3</button>
+  <button data-d="4">4</button><button data-d="5">5</button><button data-d="6">6</button>
+  <button data-d="7">7</button><button data-d="8">8</button><button data-d="9">9</button>
+  <button class="del" data-d="del" aria-label="Löschen">Löschen</button><button data-d="0">0</button><button class="ok" data-d="ok">Öffnen</button>
+ </div>
+ <label><input type="checkbox" id="lkKeep" checked>Auf diesem Gerät merken</label>
+ <div id="lkErr" aria-live="assertive"></div>
+</div></div>
 <header class="top">
  <button class="tbtn" id="menuBtn" aria-controls="course">Kurs</button>
  <div class="brand">Klavierschule</div>
@@ -253,6 +284,16 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
  <label for="vol">Lautstärke <input type="range" id="vol" min="0" max="100" step="5"></label>
  <label for="lat"><span>Latenzausgleich <b id="latTxt"></b></span><input type="range" id="lat" min="-100" max="250" step="10"></label>
  <label class="tog" style="width:fit-content"><input type="checkbox" id="oPc">PC-Tasten auf der Klaviatur zeigen</label>
+ <h3>Zugangscode</h3>
+ <p class="small">Beim Öffnen fragt die App nach dem Code. Auf Geräten mit „Auf diesem Gerät merken“ nur einmal.</p>
+ <div class="row" style="margin-top:6px"><button class="sec" id="lockNow">Jetzt sperren</button></div>
+ <details style="margin-top:10px"><summary style="cursor:pointer;min-height:32px">Code ändern</summary>
+  <p class="small">Neuen Code zweimal eingeben. Die App zeigt dir dann eine Zeile, die du in der index.html bei GitHub gegen die Zeile mit <b>PIN_HASH</b> austauschst.</p>
+  <label for="newPin1">Neuer Code <input id="newPin1" type="password" inputmode="numeric" autocomplete="off" style="width:150px;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)"></label>
+  <label for="newPin2">Wiederholen <input id="newPin2" type="password" inputmode="numeric" autocomplete="off" style="width:150px;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)"></label>
+  <div class="row" style="margin-top:6px"><button class="sec" id="mkPin">Zeile erzeugen</button><button class="sec" id="cpPin" hidden>Kopieren</button></div>
+  <div class="codeline" id="pinOut" hidden></div>
+ </details>
  <h3>Fortschritt</h3>
  <p class="small">Sterne und Übungszeit werden nur in diesem Browser gespeichert.</p>
  <div class="row" style="margin-top:6px"><button class="sec danger" id="resetBtn">Fortschritt zurücksetzen</button></div>
@@ -261,6 +302,28 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
 
 <script>
 {
+/* ---------- Zugangscode ---------- */
+/* Hinweis: Das ist ein Sichtschutz. Der Code steht nur als Prüfsumme in der Datei, aber wer die Datei hat, kann die Sperre umgehen. */
+const PIN_HASH='e75ccdc2fe7c2bade94ee22f394ec33056948ce3affb6364ba6033f14acfa2f8';
+function sha256(str){
+ const b=new TextEncoder().encode(str),K=[],H=[],fr=x=>(x-Math.floor(x))*4294967296|0;
+ for(let p=2,n=0;n<64;p++){let pr=true;for(let d=2;d*d<=p;d++)if(p%d===0){pr=false;break}if(pr){if(n<8)H[n]=fr(Math.sqrt(p));K[n++]=fr(Math.cbrt(p))}}
+ const l=b.length,w=new Uint8Array(((l+9+63)>>6)<<6),dv=new DataView(w.buffer);w.set(b);w[l]=0x80;
+ dv.setUint32(w.length-4,(l*8)>>>0);dv.setUint32(w.length-8,Math.floor(l*8/4294967296));
+ const W=new Int32Array(64),r=(x,n)=>(x>>>n)|(x<<(32-n));
+ for(let i=0;i<w.length;i+=64){
+  for(let t=0;t<16;t++)W[t]=dv.getInt32(i+t*4);
+  for(let t=16;t<64;t++){const a=W[t-15],c=W[t-2];W[t]=(W[t-16]+(r(a,7)^r(a,18)^(a>>>3))+W[t-7]+(r(c,17)^r(c,19)^(c>>>10)))|0}
+  let [a,bb,c,d,e,f,g,h]=H;
+  for(let t=0;t<64;t++){const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[t]+W[t])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&c)^(bb&c)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
+  H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+ }
+ return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
+function pinHash(pin){let h=sha256('klavierschule|'+pin);for(let i=0;i<1000;i++)h=sha256(h+pin);return h}
+let locked=true,pinBuf='',pinFails=0,pinWait=0;
+{let ok=false;try{ok=localStorage.getItem('klavierschule-zugang')===PIN_HASH}catch(e){}if(ok){locked=false;document.getElementById('lock').hidden=true}}
+
 /* ---------- Grundlagen ---------- */
 const $=s=>document.querySelector(s);
 const NAMES=['C','Cis','D','Dis','E','F','Fis','G','Gis','A','Ais','H'];
@@ -639,6 +702,7 @@ function setTargets(list){
 const held=new Map(),sustained=new Map();let pedal=false;
 const lastOn=new Map();let lastOther=-1e9;
 function noteOn(m,vel,src){
+ if(locked)return;
  const now=performance.now();
  if(now-(lastOn.get(m)||-1e9)<60)return;
  lastOn.set(m,now);if(src!=='mic')lastOther=now;
@@ -675,6 +739,7 @@ keysEl.addEventListener('pointerup',pUp);keysEl.addEventListener('pointercancel'
 keysEl.addEventListener('contextmenu',e=>e.preventDefault());
 
 addEventListener('keydown',e=>{
+ if(locked){if(/^[0-9]$/.test(e.key))pinPress(e.key);else if(e.key==='Backspace')pinPress('del');else if(e.key==='Enter')pinPress('ok');e.preventDefault();return}
  if(e.target.closest&&e.target.closest('input,select,textarea'))return;
  if(e.metaKey||e.ctrlKey||e.altKey)return;
  if(!$('#res').hidden||!$('#setDlg').hidden){if(e.code==='Escape'){$('#res').hidden=true;$('#setDlg').hidden=true}return}
@@ -1326,6 +1391,37 @@ const unlock=()=>{ensureAudio();if(ctx&&ctx.state==='running'){removeEventListen
 addEventListener('pointerdown',unlock,true);addEventListener('keydown',unlock,true);
 const micAuto=()=>{removeEventListener('pointerdown',micAuto,true);removeEventListener('keydown',micAuto,true);if(set.micOn&&!mic)toggleMic()};
 addEventListener('pointerdown',micAuto,true);addEventListener('keydown',micAuto,true);
+/* Sperrbildschirm */
+function pinDots(){$('#pins').innerHTML=Array.from({length:Math.max(6,pinBuf.length)},(_,i)=>`<i class="${i<pinBuf.length?'f':''}"></i>`).join('')}
+function unlockApp(){
+ locked=false;$('#lock').hidden=true;pinBuf='';$('#lkErr').textContent='';
+ try{if($('#lkKeep').checked)localStorage.setItem('klavierschule-zugang',PIN_HASH);else localStorage.removeItem('klavierschule-zugang')}catch(e){}
+ layout();
+}
+function pinPress(d){
+ if(!locked)return;
+ if(Date.now()<pinWait){$('#lkErr').textContent=`Zu viele Versuche. Warte ${Math.ceil((pinWait-Date.now())/1000)} s.`;return}
+ if(d==='del')pinBuf=pinBuf.slice(0,-1);
+ else if(d==='ok'){
+  if(pinBuf.length&&pinHash(pinBuf)===PIN_HASH){unlockApp();return}
+  pinFails++;pinBuf='';$('#lkErr').textContent='Falscher Code';
+  const pd=$('#pins');pd.classList.remove('shake');void pd.offsetWidth;pd.classList.add('shake');
+  if(pinFails>=5){pinWait=Date.now()+30000;pinFails=0}
+ }
+ else if(pinBuf.length<12){pinBuf+=d;$('#lkErr').textContent='';if(pinBuf.length>=4&&pinHash(pinBuf)===PIN_HASH){pinDots();unlockApp();return}}
+ pinDots();
+}
+$('#pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pinPress(b.dataset.d)});
+$('#lockNow').onclick=()=>{try{localStorage.removeItem('klavierschule-zugang')}catch(e){}$('#setDlg').hidden=true;locked=true;pinBuf='';pinDots();$('#lock').hidden=false};
+$('#mkPin').onclick=()=>{
+ const a=$('#newPin1').value.trim(),b=$('#newPin2').value.trim(),o=$('#pinOut');o.hidden=false;
+ if(!/^[0-9]{4,12}$/.test(a)){o.textContent='Der Code muss aus 4 bis 12 Ziffern bestehen.';$('#cpPin').hidden=true;return}
+ if(a!==b){o.textContent='Die beiden Eingaben sind verschieden.';$('#cpPin').hidden=true;return}
+ o.textContent=`const PIN_HASH='${pinHash(a)}';`;$('#cpPin').hidden=false;$('#newPin1').value='';$('#newPin2').value='';
+};
+$('#cpPin').onclick=()=>{try{navigator.clipboard.writeText($('#pinOut').textContent).then(()=>$('#cpPin').textContent='Kopiert',()=>$('#cpPin').textContent='Bitte von Hand kopieren')}catch(e){$('#cpPin').textContent='Bitte von Hand kopieren'}};
+pinDots();
+
 readColors();renderStats();updateInput();
 const hm=location.hash.match(/^#lektion-(\d+)$/);
 let first=hm?+hm[1]-1:L.findIndex(l=>!(P.stars[l.id]>0));if(first<0)first=0;
