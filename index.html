@@ -183,6 +183,29 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
 @keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @media (prefers-reduced-motion:reduce){.shake{animation:none}}
 .codeline{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);padding:8px 10px;border-radius:8px;overflow-wrap:anywhere;margin:8px 0}
+.warm{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 6px;display:grid;gap:9px}
+.warm .wt{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.warm .wt b{font:500 19px/1.2 "Bodoni Moda",Georgia,serif}
+.warm .wt span{font-size:13px;color:var(--mute);white-space:nowrap}
+.warm .wt span.ok{color:var(--ok);font-weight:600}
+.warm p{margin:0}
+.warm .seg{display:flex}
+.warm .seg button{flex:1;min-height:34px;padding:0 6px}
+.warm .pri{width:100%}
+.warm ol .les{min-height:38px;font-size:14px;gap:8px;grid-template-columns:26px minmax(0,1fr)}
+.warm ol .les .no{width:24px;height:24px;font-size:12px}
+.wban{margin:12px max(16px,2.4vw) 0;padding:10px 12px 10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.wban span{flex:1 1 260px;font-size:15px}
+.wban button{min-height:40px}
+.loose{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:safe center;gap:10px;padding:30px max(16px,4vw) 12px;overflow:auto}
+.loose ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-width:680px}
+.loose li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;font-size:16px;line-height:1.3;color:var(--mute);padding:6px 12px;border-radius:12px;transition:background .25s,color .25s}
+.loose li span{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px}
+.loose li.on{color:var(--ink);background:var(--panel);font-weight:600}
+.loose li.on span{border-color:var(--ink)}
+.loose li.done span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lbar{height:6px;border-radius:3px;background:var(--line);max-width:680px;overflow:hidden;flex:none;margin:0 12px 4px}
+.lbar i{display:block;height:100%;width:0;background:var(--felt);transition:width .2s linear}
 @media (max-width:860px){
  .app{grid-template-columns:minmax(0,1fr)}
  #menuBtn{display:inline-flex}
@@ -229,6 +252,7 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
 <div class="app">
  <aside class="course" id="course" aria-label="Kurs"></aside>
  <main class="main">
+  <div class="wban" id="wBan" hidden><span>Heute noch nicht aufgewärmt. Ein paar Minuten Lockern und Fingerübungen machen den Einstieg leichter.</span><button class="pri" id="wBanGo">Aufwärmen</button><button class="sec" id="wBanNo">Heute nicht</button></div>
   <section class="head">
    <div class="where" id="where"></div>
    <h1 id="ttl">Klavierschule</h1>
@@ -237,7 +261,7 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
    <p id="txt"></p>
   </section>
   <section class="ctl" id="ctl">
-   <div class="grp"><button class="pri" id="play">Start</button><button class="sec" id="restart">Neu</button></div>
+   <div class="grp"><button class="pri" id="play">Start</button><button class="sec" id="restart">Neu</button><button class="sec" id="wSkip" hidden>Überspringen</button><button class="sec" id="wEnd" hidden>Aufwärmen beenden</button></div>
    <div class="grp" id="gMode"><span class="lab">Modus</span><div class="seg" id="mode"><button data-v="wait">Warten</button><button data-v="rhythm">Im Takt</button><button data-v="listen">Anhören</button></div></div>
    <div class="grp" id="gHand"><span class="lab">Hände</span><div class="seg" id="hand"><button data-v="R">Rechts</button><button data-v="L">Links</button><button data-v="RL">Beide</button></div></div>
    <div class="grp" id="gTempo"><label class="lab" for="tempo">Tempo <b id="tempoTxt">100 %</b></label><input type="range" id="tempo" min="30" max="200" step="5" value="100"></div>
@@ -253,6 +277,7 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
   <section class="stage" id="stage">
    <div class="sheet" id="sheet"><svg id="lines" aria-hidden="true"></svg><div id="notes" class="mv" role="img" aria-label="Noten"></div><svg id="holdL" aria-hidden="true"></svg><svg id="over" aria-hidden="true"></svg></div>
    <canvas id="fall" hidden></canvas>
+   <div class="loose" id="loose" hidden><div class="lbar"><i id="looseBar"></i></div><ol id="looseL"></ol></div>
    <div class="hud"><span class="hint" id="hint"></span><span id="fb"></span><span id="prog"></span></div>
    <div class="count" id="count"></div>
   </section>
@@ -287,6 +312,8 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
  <label for="vol">Lautstärke <input type="range" id="vol" min="0" max="100" step="5"></label>
  <label for="lat"><span>Latenzausgleich <b id="latTxt"></b></span><input type="range" id="lat" min="-100" max="250" step="10"></label>
  <label class="tog" style="width:fit-content"><input type="checkbox" id="oPc">PC-Tasten auf der Klaviatur zeigen</label>
+ <h3>Aufwärmen</h3>
+ <label class="tog" style="width:fit-content"><input type="checkbox" id="oWarmAsk">Einmal am Tag ans Aufwärmen erinnern</label>
  <h3>Zugangscode</h3>
  <p class="small">Beim Öffnen fragt die App nach dem Code. Auf Geräten mit „Auf diesem Gerät merken“ nur einmal.</p>
  <div class="row" style="margin-top:6px"><button class="sec" id="lockNow">Jetzt sperren</button></div>
@@ -348,11 +375,20 @@ const L=[
 {ch:0,title:'C, D und E',hands:'R',bpm:80,
  text:'Lege Daumen (1), Zeigefinger (2) und Mittelfinger (3) auf C, D und E. Die Zahlen über den Noten zeigen dir den Finger. Jede Note steht eine Stufe höher als die vorige: Hilfslinie, Zwischenraum, Linie.',
  R:'C4q@1 D4q@2 E4q@3 Rq | E4q@3 D4q@2 C4h@1 | C4q@1 D4q@2 E4q@3 D4q@2 | C4w@1 | E4q@3 D4q@2 C4q@1 D4q@2 | E4h@3 C4h@1'},
+{ch:0,id:'wegweiser',title:'Wegweiser: D und F',hands:'R',bpm:80,mark:[62,65],
+ text:'Die schwarzen Tasten helfen dir, dich zurechtzufinden. Das D liegt genau zwischen den zwei schwarzen Tasten, das F direkt links neben den drei schwarzen Tasten. Beide sind auf der Klaviatur markiert.',
+ R:'D4q@2 Rq D4q Rq | F4q@4 Rq F4q Rq | C4q@1 D4q@2 E4q@3 F4q@4 | D4h@2 F4h@4 | E4q@3 D4q@2 F4q@4 D4q@2 | C4w@1'},
 {ch:0,title:'Fünf Finger: C bis G',hands:'R',bpm:80,
  text:'Jetzt liegt jeder Finger auf einer eigenen Taste, von C bis G. Das ist die C-Lage. Halte die Finger leicht gebogen, als hieltest du einen kleinen Ball, und spiele mit den Fingerkuppen.',
  R:'C4q@1 D4q@2 E4q@3 F4q@4 | G4w@5 | G4q@5 F4q@4 E4q@3 D4q@2 | C4w@1 | C4q@1 E4q@3 G4h@5 | G4q@5 E4q@3 C4h@1'},
+{ch:0,id:'schritte',title:'Schritte und Sprünge',hands:'R',bpm:80,
+ text:'Steht die nächste Note gleich daneben, von der Linie in den Zwischenraum, ist es ein Schritt zur Nachbartaste. Springt sie von Linie zu Linie, überspringst du eine Taste, zum Beispiel von C nach E. Lies zuerst, wie weit die Note springt, dann wo sie genau steht.',
+ R:'C4q@1 E4q@3 G4h@5 | G4q@5 E4q@3 C4h@1 | C4q@1 D4q@2 E4q@3 G4q@5 | E4q@3 D4q@2 C4h@1 | D4q@2 F4q@4 E4q@3 G4q@5 | F4q@4 D4q@2 C4h@1 | E4q@3 C4q@1 G4q@5 E4q@3 | C4w@1'},
 {ch:0,title:'Notenquiz: Violinschlüssel',quiz:{pool:['C4','D4','E4','F4','G4'],n:12},
  text:'Welche Taste ist das? Spiele die Note, die du siehst. Das C hat eine eigene Hilfslinie unter dem System. Das G liegt auf der zweiten Linie von unten, um die sich der Violinschlüssel schlingt, deshalb heißt er auch G-Schlüssel.'},
+{ch:0,id:'mary',title:'Mary Had a Little Lamb',hands:'R',bpm:96,
+ text:'Ein englisches Kinderlied mit nur vier Tönen: C, D, E und G. Achte auf die Tonwiederholungen und schlag jede Note neu an, auch wenn sie gleich bleibt.',
+ R:'E4q@3 D4q@2 C4q@1 D4q@2 | E4q@3 E4q E4h | D4q@2 D4q D4h | E4q@3 G4q@5 G4h | E4q@3 D4q@2 C4q@1 D4q@2 | E4q@3 E4q E4q E4q | D4q@2 D4q E4q@3 D4q@2 | C4w@1'},
 {ch:0,title:'Alle meine Entchen',hands:'R',bpm:92,
  text:'Neu ist das A, eine Stufe über dem G: Strecke dafür den kleinen Finger kurz nach rechts. Hohle Noten klingen länger. Die Halbe (mit Hals) dauert zwei Schläge, die Ganze (ohne Hals) vier.',
  R:'C4q@1 D4q@2 E4q@3 F4q@4 | G4h@5 G4h | A4q@5 A4q A4q A4q | G4w@5 | A4q@5 A4q A4q A4q | G4w@5 | F4q@4 F4q F4q F4q | E4h@3 E4h | D4q@2 D4q D4q D4q | C4w@1'},
@@ -362,35 +398,75 @@ const L=[
 {ch:1,title:'Ganze Noten und Pausen',hands:'R',bpm:84,mode:'rhythm',
  text:'Die ganze Note dauert vier Schläge. Pausen sind genauso wichtig wie Töne: Bei einer Pause hebst du die Hand an und zählst einfach weiter. Die Viertelpause sieht aus wie ein kleiner Blitz.',
  R:'C4w@1 | E4q@3 Rq E4q Rq | G4h@5 Rh | G4q@5 Rq E4h@3 | D4q@2 Rq D4q Rq | C4w@1'},
+{ch:1,id:'dreiviertel',title:'Der Dreivierteltakt',hands:'R',bpm:88,mode:'rhythm',time:[3,4],
+ text:'Im 3/4-Takt hat jeder Takt drei Schläge: 1, 2, 3. Die Betonung liegt auf der 1, wie beim Walzer. Neu ist die punktierte Halbe: Sie dauert drei Schläge, also einen ganzen Takt.',
+ R:'C4q@1 E4q@3 G4q@5 | C4q@1 E4q@3 G4q@5 | F4h@4 E4q@3 | D4h.@2 | D4q@2 F4q@4 A4q@5 | G4h@5 E4q@3 | D4q@2 E4q@3 D4q@2 | C4h.@1'},
 {ch:1,title:'Hänschen klein',hands:'R',bpm:96,
  text:'Ein Lied fast nur aus Vierteln und Halben. Bei den Sprüngen von G nach E und von F nach D bleibt die Hand ruhig in der C-Lage, nur die Finger bewegen sich.',
  R:'G4q@5 E4q@3 E4h | F4q@4 D4q@2 D4h | C4q@1 D4q E4q F4q | G4q G4q G4h | G4q E4q E4h | F4q D4q D4h | C4q E4q G4q G4q | C4w'},
+{ch:1,id:'achtel',title:'Achtelnoten',hands:'R',bpm:76,mode:'rhythm',
+ text:'Eine Achtel dauert einen halben Schlag. Zwei Achtel sind mit einem Balken verbunden und passen zusammen in einen Schlag. Zähle „1 und 2 und 3 und 4 und“: Die erste Achtel kommt auf die Zahl, die zweite auf das „und“.',
+ R:'C4q@1 C4q D4q@2 D4q | E4e@3 E4e E4e E4e E4h | D4e@2 D4e E4e@3 E4e F4q@4 F4q | G4w@5 | G4e@5 F4e@4 E4e@3 D4e@2 C4h@1 | E4e@3 D4e@2 E4e@3 F4e@4 G4h@5 | G4e@5 F4e@4 E4e@3 D4e@2 E4q@3 D4q@2 | C4w@1'},
+{ch:1,id:'jakob',title:'Bruder Jakob',hands:'R',bpm:96,
+ text:'Ein Kanon, den fast jeder kennt. Neu sind die Achtel bei „Hörst du nicht die Glocken“ und das tiefe G unter dem mittleren C. Bei „Ding, dang, dong“ springt die Hand kurz nach unten und wieder zurück.',
+ R:'C4q@1 D4q@2 E4q@3 C4q@1 | C4q@1 D4q@2 E4q@3 C4q@1 | E4q@3 F4q@4 G4h@5 | E4q@3 F4q@4 G4h@5 | G4e@4 A4e@5 G4e@4 F4e@3 E4q@2 C4q@1 | G4e@4 A4e@5 G4e@4 F4e@3 E4q@2 C4q@1 | C4q G3q C4h | C4q G3q C4h'},
 {ch:1,title:'Freude, schöner Götterfunken',hands:'R',bpm:90,
  text:'Beethovens Melodie aus der 9. Sinfonie. Neu ist die punktierte Viertel: Der Punkt verlängert eine Note um die Hälfte, hier also auf eineinhalb Schläge. Die Achtel danach ist entsprechend kurz.',
  R:'E4q@3 E4q F4q@4 G4q@5 | G4q F4q E4q D4q@2 | C4q@1 C4q D4q E4q | E4q. D4e D4h | E4q@3 E4q F4q G4q | G4q F4q E4q D4q | C4q C4q D4q E4q | D4q. C4e C4h'},
+{ch:1,id:'london',title:'London Bridge',hands:'R',bpm:100,
+ text:'Ein englisches Kinderlied mit punktierten Vierteln. Zähle „1 – und 2“: Die punktierte Viertel nimmt den ersten Schlag und noch das „und“, die Achtel kommt kurz davor auf den nächsten Schlag. Die Hand liegt hier einen Ton höher: Daumen auf D, kleiner Finger auf A.',
+ R:'G4q.@4 A4e@5 G4q@4 F4q@3 | E4q@2 F4q@3 G4h@4 | D4q@1 E4q@2 F4h@3 | E4q@2 F4q@3 G4h@4 | G4q.@4 A4e@5 G4q@4 F4q@3 | E4q@2 F4q@3 G4h@4 | D4h@1 G4h@4 | E4q@2 C4h.@1'},
 {ch:2,title:'Bassschlüssel: C bis G',hands:'L',bpm:80,mark:[48],
  text:'Die linke Hand liest meist den Bassschlüssel. Ihr C (C3) liegt eine Oktave unter dem mittleren C. Achtung, gespiegelt: Hier spielt der kleine Finger (5) das C und der Daumen (1) das G.',
  L:'C3q@5 D3q@4 E3q@3 F3q@2 | G3w@1 | G3q@1 F3q@2 E3q@3 D3q@4 | C3w@5 | C3q@5 E3q@3 G3h@1 | G3q@1 E3q@3 C3h@5'},
 {ch:2,title:'Notenquiz: Bassschlüssel',quiz:{pool:['C3','D3','E3','F3','G3'],n:12},
  text:'Im Bassschlüssel stehen die Noten an anderen Stellen als im Violinschlüssel. Die zwei Punkte des Schlüssels umschließen die F-Linie (F3). Das C3 sitzt im zweiten Zwischenraum von unten.'},
+{ch:2,id:'linksceg',title:'Linke Hand: C, E und G',hands:'L',bpm:80,
+ text:'Jetzt springt auch die linke Hand. C3, E3 und G3 liegen im Bassschlüssel alle in Zwischenräumen: C im zweiten, E im dritten, G im obersten. Kleiner Finger auf C, Mittelfinger auf E, Daumen auf G.',
+ L:'C3q@5 E3q@3 G3h@1 | G3q@1 E3q@3 C3h@5 | C3q@5 G3q@1 E3q@3 G3q@1 | C3w@5 | E3q@3 G3q@1 E3q@3 C3q@5 | D3q@4 F3q@2 E3h@3 | G3q@1 E3q@3 D3q@4 F3q@2 | C3w@5'},
 {ch:2,title:'Frage und Antwort',hands:'RL',bpm:84,
  text:'Rechte und linke Hand wechseln sich ab wie in einem Gespräch. Oben im Violinschlüssel spielt die rechte Hand, unten im Bassschlüssel die linke.',
  R:'C4q@1 D4q E4q F4q | G4w@5 | Rw | Rw | E4q@3 F4q G4q E4q | C4w@1 | Rw | Rw',
  L:'Rw | Rw | C3q@5 D3q E3q F3q | G3w@1 | Rw | Rw | G3q@1 F3q E3q D3q | C3w@5'},
+{ch:2,id:'parallel',title:'Beide Hände parallel',hands:'RL',bpm:72,
+ text:'Beide Hände spielen dieselbe Melodie, die linke eine Oktave tiefer. Die Finger sind gespiegelt: Rechts beginnt der Daumen auf C, links der kleine Finger. Spiel langsam und schlag beide Tasten genau gleichzeitig an.',
+ R:'C4q@1 D4q@2 E4q@3 F4q@4 | G4w@5 | G4q@5 F4q@4 E4q@3 D4q@2 | C4w@1 | C4q@1 E4q@3 G4h@5 | E4q@3 D4q@2 C4h@1',
+ L:'C3q@5 D3q@4 E3q@3 F3q@2 | G3w@1 | G3q@1 F3q@2 E3q@3 D3q@4 | C3w@5 | C3q@5 E3q@3 G3h@1 | E3q@3 D3q@4 C3h@5'},
+{ch:2,id:'gegen',title:'Gegenbewegung',hands:'RL',bpm:72,
+ text:'Jetzt laufen die Hände auseinander und wieder zusammen. Beide Daumen beginnen innen: rechts auf C4, links auf G3. Rechts geht es nach oben, links nach unten, in beiden Händen mit den Fingern 1 bis 5.',
+ R:'C4q@1 D4q@2 E4q@3 F4q@4 | G4w@5 | G4q@5 F4q@4 E4q@3 D4q@2 | C4w@1 | C4q@1 E4q@3 G4h@5 | G4q@5 E4q@3 C4h@1',
+ L:'G3q@1 F3q@2 E3q@3 D3q@4 | C3w@5 | C3q@5 D3q@4 E3q@3 F3q@2 | G3w@1 | G3q@1 E3q@3 C3h@5 | C3q@5 E3q@3 G3h@1'},
 {ch:2,title:'Götterfunken mit Bass',hands:'RL',bpm:80,
  text:'Jetzt spielen beide Hände gleichzeitig. Die linke Hand hält lange Basstöne, die rechte spielt die Melodie. Übe zuerst im Modus „Warten“, danach im Takt.',
  R:'E4q E4q F4q G4q | G4q F4q E4q D4q | C4q C4q D4q E4q | E4q. D4e D4h | E4q E4q F4q G4q | G4q F4q E4q D4q | C4q C4q D4q E4q | D4q. C4e C4h',
  L:'C3w | G2w | C3w | C3h G2h | C3w | G2w | C3w | G2h C3h'},
+{ch:2,id:'haenschenbass',title:'Hänschen klein mit Bass',hands:'RL',bpm:88,
+ text:'Das Lied kennst du schon. Jetzt spielt die linke Hand lange Basstöne dazu: C und G. Der Basston bleibt liegen, während die rechte Hand weiterspielt.',
+ R:'G4q@5 E4q@3 E4h | F4q@4 D4q@2 D4h | C4q@1 D4q E4q F4q | G4q G4q G4h | G4q E4q E4h | F4q D4q D4h | C4q E4q G4q G4q | C4w',
+ L:'C3w@5 | G3w@1 | C3w@5 | C3w | C3w | G3w@1 | C3h@5 G3h@1 | C3w@5'},
 {ch:2,id:'halten',title:'Töne aushalten',hands:'R',bpm:72,hold:true,
  text:'Bisher hat ein kurzer Druck gereicht. Ab jetzt prüft die App auch, wie lange du eine Taste hältst: Unter der Note läuft ein Balken mit, halte die Taste, bis er voll ist. Eine Halbe hältst du zwei Schläge, eine Ganze vier. Lässt du zu früh los, wird die Note violett. Mit „Notenlänge“ schaltest du das jederzeit aus und ein.',
  R:'C4w@1 | E4h@3 G4h@5 | F4q@4 E4q@3 D4h@2 | C4w@1 | G4h@5 E4h@3 | D4q@2 E4q@3 C4h@1 | E4h@3 D4h@2 | C4w@1'},
 {ch:3,title:'C-Dur-Tonleiter',hands:'R',bpm:76,
  text:'Acht Töne, aber nur fünf Finger: Nach dem E schlüpft der Daumen unter dem Mittelfinger hindurch auf das F, der Daumenuntersatz. Abwärts kreuzt der Mittelfinger über den Daumen vom F auf das E.',
  R:'C4q@1 D4q@2 E4q@3 F4q@1 | G4q@2 A4q@3 B4q@4 C5q@5 | C5q@5 B4q@4 A4q@3 G4q@2 | F4q@1 E4q@3 D4q@2 C4q@1 | C4w@1'},
+{ch:3,id:'gdur',title:'G-Dur-Tonleiter',hands:'R',bpm:76,key:1,
+ text:'Die G-Dur-Tonleiter beginnt auf G und braucht eine schwarze Taste: das Fis. Statt vor jedes F ein Kreuz zu schreiben, steht es einmal vorne als Vorzeichen und gilt für alle F im Stück. Der Fingersatz ist wie bei C-Dur: 1 2 3, Daumen untersetzen, 1 2 3 4 5.',
+ R:'G4q@1 A4q@2 B4q@3 C5q@1 | D5q@2 E5q@3 F#5q@4 G5q@5 | G5q@5 F#5q@4 E5q@3 D5q@2 | C5q@1 B4q@3 A4q@2 G4q@1 | G4w@1'},
 {ch:3,title:'Drei Akkorde: C, F und G',hands:'R',bpm:72,
  text:'Drei Töne gleichzeitig ergeben einen Akkord. Mit C-, F- und G-Dur kannst du schon viele Lieder begleiten. Der Daumen bleibt beim C und F auf dem C und rutscht beim G-Akkord eine Taste tiefer auf das H.',
  R:'C4+E4+G4h@135 C4+E4+G4h | C4+F4+A4h@135 C4+F4+A4h | B3+D4+G4h@125 B3+D4+G4h | C4+E4+G4w@135 | C4+E4+G4q C4+E4+G4q C4+F4+A4q C4+F4+A4q | B3+D4+G4q B3+D4+G4q C4+E4+G4h',
  L:'C3w | F3w | G2w | C3w | C3h F3h | G2h C3h'},
+{ch:3,id:'gebrochen',title:'Gebrochene Akkorde',hands:'R',bpm:80,
+ text:'Spielt man die Töne eines Akkords nacheinander, heißt das gebrochener Akkord oder Arpeggio. Die Finger liegen wie beim Akkord bereit, du schlägst die Tasten nur einzeln an: unten, Mitte, oben, Mitte.',
+ R:'C4e@1 E4e@3 G4e@5 E4e@3 C4e@1 E4e G4e E4e | C4e@1 F4e@3 A4e@5 F4e@3 C4e@1 F4e A4e F4e | B3e@1 D4e@2 G4e@5 D4e@2 B3e@1 D4e G4e D4e | C4e@1 E4e@3 G4e@5 E4e@3 C4h@1 | C4e E4e G4e E4e C4e F4e A4e F4e | B3e D4e G4e D4e C4h@1'},
+{ch:3,id:'akkordelinks',title:'Akkorde mit links',hands:'L',bpm:72,
+ text:'Jetzt übernimmt die linke Hand die Akkorde C, F und G, eine Oktave tiefer. Beim C-Akkord liegen kleiner Finger, Mittelfinger und Daumen auf C, E und G. Beim F-Akkord bleibt der kleine Finger auf C, Zeigefinger und Daumen gehen auf F und A. Beim G-Akkord rutscht der kleine Finger auf H.',
+ L:'C3+E3+G3h@531 C3+E3+G3h | C3+F3+A3h@521 C3+F3+A3h | B2+D3+G3h@531 B2+D3+G3h | C3+E3+G3w@531 | C3+E3+G3q C3+E3+G3q C3+F3+A3q C3+F3+A3q | B2+D3+G3q B2+D3+G3q C3+E3+G3h'},
+{ch:3,id:'entchenakk',title:'Alle meine Entchen mit Akkorden',hands:'RL',bpm:84,
+ text:'Die Melodie kennst du aus Kapitel 1. Jetzt begleitet die linke Hand mit den Akkorden C, F und G. Fang mit „Rechts“ an und lass die App begleiten, dann übe die linke Hand allein, und am Ende spielst du beide zusammen.',
+ R:'C4q@1 D4q@2 E4q@3 F4q@4 | G4h@5 G4h | A4q@5 A4q A4q A4q | G4w@5 | A4q@5 A4q A4q A4q | G4w@5 | F4q@4 F4q F4q F4q | E4h@3 E4h | D4q@2 D4q D4q D4q | C4w@1',
+ L:'C3+E3+G3w@531 | C3+E3+G3w | C3+F3+A3w@521 | C3+E3+G3w | C3+F3+A3w | C3+E3+G3w | B2+D3+G3w@531 | C3+E3+G3w | B2+D3+G3w | C3+E3+G3w'},
 {ch:3,title:'Morgen kommt der Weihnachtsmann',hands:'RL',bpm:90,
  text:'Mozart schrieb zu dieser Melodie zwölf Variationen („Ah, vous dirai-je, Maman“). Die linke Hand spielt die Grundtöne C, F und G. Wenn dir beide Hände zu viel sind, wähle „Rechts“ und lass die App begleiten.',
  R:'C4q C4q G4q G4q | A4q A4q G4h | F4q F4q E4q E4q | D4q D4q C4h | G4q G4q F4q F4q | E4q E4q D4h | G4q G4q F4q F4q | E4q E4q D4h | C4q C4q G4q G4q | A4q A4q G4h | F4q F4q E4q E4q | D4q D4q C4h',
@@ -401,6 +477,19 @@ const L=[
  L:'C3w | C3w | C3w | C3w | F3w | C3w | G2w | G2w | C3w | C3w | C3w | C3w | F3w | C3w | G2w | C3w'},
 {ch:4,title:'Notenquiz: beide Schlüssel',quiz:{pool:['C3','D3','E3','F3','G3','A3','B3','C4','D4','E4','F4','G4','A4','B4','C5'],n:15,grand:1},
  text:'Jetzt gemischt, vom C3 bis zum C5. Schau zuerst auf den Schlüssel, dann auf die Linie. Das mittlere C kann in beiden Systemen stehen, hier steht es oben auf seiner Hilfslinie.'},
+{ch:4,id:'quizkreuze',title:'Notenquiz: Kreuze',quiz:{pool:['C#4','D#4','F#4','G#4','A#4','C4','D4','F4','G4','A4'],n:15},
+ text:'Ein Kreuz ♯ vor der Note heißt: einen Halbton höher, also die schwarze Taste rechts daneben. Fis ist die schwarze Taste zwischen F und G, Cis die zwischen C und D. Schau genau hin, ob vor der Note ein Kreuz steht.'},
+{ch:4,id:'kanon',title:'Kanon in D (Pachelbel)',hands:'RL',bpm:60,key:2,
+ text:'Die berühmte Bassmelodie von Pachelbel wiederholt sich immer wieder: D, A, H, Fis, G, D, G, A. Darüber spielt die rechte Hand lange, absteigende Töne. Neu sind zwei Kreuze vorne, D-Dur: Jedes F ist hier ein Fis und jedes C ein Cis.',
+ R:'F#5h E5h | D5h C#5h | B4h A4h | B4h C#5h | D5h C#5h | B4h A4h | G4h F#4h | G4h E4h | F#4w',
+ L:'D3h A2h | B2h F#2h | G2h D2h | G2h A2h | D3h A2h | B2h F#2h | G2h D2h | G2h A2h | D3w'},
+{ch:4,id:'menuett',title:'Menuett in G (Petzold)',hands:'R',bpm:84,time:[3,4],key:1,
+ text:'Lange Bach zugeschrieben, heute Christian Petzold: eines der bekanntesten Anfängerstücke. 3/4-Takt, G-Dur mit Fis als Vorzeichen. Die Achtel laufen gleichmäßig, die Viertel danach ganz ruhig. Hier die ersten acht Takte der rechten Hand.',
+ R:'D5q@5 G4e@1 A4e@2 B4e@3 C5e@4 | D5q@5 G4q@1 G4q@1 | E5q@5 C5e@1 D5e@2 E5e@3 F#5e@4 | G5q@5 G4q@1 G4q@1 | C5q@4 D5e@5 C5e@4 B4e@3 A4e@2 | B4q@3 C5e@4 B4e@3 A4e@2 G4e@1 | F#4q@2 G4e@1 A4e@2 B4e@3 G4e@1 | A4h.@2'},
+{ch:4,id:'praeludium',title:'Präludium in C (Bach)',hands:'R',bpm:66,
+ text:'Der Anfang von Bachs Präludium C-Dur aus dem Wohltemperierten Klavier, vereinfacht: Jeder Takt ist ein gebrochener Akkord, den das Original zweimal in Sechzehnteln spielt, hier einmal in Achteln. Die zwei tiefen Töne am Taktanfang gehören der linken Hand, die spielt zuerst die App.',
+ R:'Rq G4e C5e E5e G4e C5e E5e | Rq A4e D5e F5e A4e D5e F5e | Rq G4e D5e F5e G4e D5e F5e | Rq G4e C5e E5e G4e C5e E5e | Rq A4e E5e A5e A4e E5e A5e | Rq F#4e A4e D5e F#4e A4e D5e | Rq G4e D5e G5e G4e D5e G5e | Rq E4e G4e C5e E4e G4e C5e | E4+G4+C5w',
+ L:'C4e E4e Rq Rh | C4e D4e Rq Rh | B3e D4e Rq Rh | C4e E4e Rq Rh | C4e E4e Rq Rh | C4e D4e Rq Rh | B3e D4e Rq Rh | B3e C4e Rq Rh | C3w'},
 {ch:4,title:'Für Elise',hands:'R',bpm:72,time:[3,4],pickup:1,
  text:'Der berühmte Anfang von Beethovens „Für Elise“, vereinfacht und mit doppelten Notenwerten (Achtel statt Sechzehntel). Neu ist das Kreuz ♯: Es erhöht die Note um einen Halbton. Dis ist die schwarze Taste rechts neben dem D. Die linke Hand spielt zuerst die App.',
  R:'E5e@5 D#5e@4 | E5e@5 D#5e@4 E5e@5 B4e@2 D5e@4 C5e@3 | A4q@1 Re C4e@1 E4e@2 A4e@3 | B4q@4 Re E4e@1 G#4e@2 B4e@3 | C5q@4 Re E4e@1 E5e@5 D#5e@4 | E5e@5 D#5e@4 E5e@5 B4e@2 D5e@4 C5e@3 | A4q@1 Re C4e@1 E4e@2 A4e@3 | B4q@4 Re E4e@1 C5e@4 B4e@3 | A4h.@2',
@@ -410,6 +499,29 @@ const L=[
 /* Ab der Lektion „Töne aushalten“ wird die Notenlänge standardmäßig geprüft */
 {const hi=L.findIndex(l=>l.id==='halten');L.forEach((l,i)=>{if(i>=hi&&!l.quiz&&l.hold===undefined)l.hold=true})}
 const LB=L.length;
+/* ---------- Aufwärmen ---------- */
+const WX=[
+{id:'w-lockern',title:'Hände lockern',
+ text:'Bevor die Finger arbeiten, lockerst du Schultern, Handgelenke und Hände. Folge der Anzeige: Jede Bewegung dauert zehn Sekunden, ein Klick kündigt die nächste an. Nichts davon soll wehtun.',
+ loose:['Schultern hochziehen, kurz halten und locker fallen lassen.','Handgelenke langsam kreisen lassen, erst links herum, dann rechts herum.','Hände zur lockeren Faust schließen und die Finger weit öffnen, im Wechsel.','Hände locker ausschütteln und dann entspannt auf die Tasten legen.']},
+{id:'w-lauf',title:'Fünf-Finger-Lauf',bpm:84,
+ text:'Daumen rechts auf C, kleiner Finger links auf C, jeder Finger bekommt eine Taste. Erst gleichmäßig hoch und runter, dann im Zickzack. Die Finger bleiben rund und nah an den Tasten, das Handgelenk bleibt locker.',
+ R:'C4e@1 D4e@2 E4e@3 F4e@4 G4e@5 F4e@4 E4e@3 D4e@2 | C4e D4e E4e F4e G4e F4e E4e D4e | C4e@1 E4e@3 D4e@2 F4e@4 E4e@3 G4e@5 F4e@4 D4e@2 | C4e E4e D4e F4e E4e G4e F4e D4e | C4w@1',
+ L:'C3e@5 D3e@4 E3e@3 F3e@2 G3e@1 F3e@2 E3e@3 D3e@4 | C3e D3e E3e F3e G3e F3e E3e D3e | C3e@5 E3e@3 D3e@4 F3e@2 E3e@3 G3e@1 F3e@2 D3e@4 | C3e E3e D3e F3e E3e G3e F3e D3e | C3w@5'},
+{id:'w-paare',title:'Fingerpaare',bpm:84,
+ text:'Immer zwei Nachbarfinger im Wechsel: 1 und 2, dann 2 und 3, 3 und 4, 4 und 5. Ring- und kleiner Finger sind von Natur aus die schwächsten, darum lohnt sich hier ruhiges, gleichmäßiges Spielen besonders. Zum Schluss ein C-Dur-Akkord.',
+ R:'C4e@1 D4e@2 C4e D4e C4e D4e C4e D4e | D4e@2 E4e@3 D4e E4e D4e E4e D4e E4e | E4e@3 F4e@4 E4e F4e E4e F4e E4e F4e | F4e@4 G4e@5 F4e G4e F4e G4e F4e G4e | C4+E4+G4w@135',
+ L:'C3e@5 D3e@4 C3e D3e C3e D3e C3e D3e | D3e@4 E3e@3 D3e E3e D3e E3e D3e E3e | E3e@3 F3e@2 E3e F3e E3e F3e E3e F3e | F3e@2 G3e@1 F3e G3e F3e G3e F3e G3e | C3+E3+G3w@531'},
+{id:'w-hanon',title:'Hanon-Übung',bpm:72,
+ text:'Nach der ersten Übung aus „Der Klavier-Virtuose“ von Charles-Louis Hanon. Dasselbe Muster wandert Ton für Ton nach oben und wieder zurück, die Hand behält ihre Form und rutscht als Ganzes weiter. Fingersatz rechts 1 2 3 4 5 4 3 2, links 5 4 3 2 1 2 3 4.',
+ R:'C4e@1 E4e@2 F4e@3 G4e@4 A4e@5 G4e@4 F4e@3 E4e@2 | D4e F4e G4e A4e B4e A4e G4e F4e | E4e G4e A4e B4e C5e B4e A4e G4e | F4e A4e B4e C5e D5e C5e B4e A4e | E4e G4e A4e B4e C5e B4e A4e G4e | D4e F4e G4e A4e B4e A4e G4e F4e | C4e E4e F4e G4e A4e G4e F4e E4e | C4w@1',
+ L:'C3e@5 E3e@4 F3e@3 G3e@2 A3e@1 G3e@2 F3e@3 E3e@4 | D3e F3e G3e A3e B3e A3e G3e F3e | E3e G3e A3e B3e C4e B3e A3e G3e | F3e A3e B3e C4e D4e C4e B3e A3e | E3e G3e A3e B3e C4e B3e A3e G3e | D3e F3e G3e A3e B3e A3e G3e F3e | C3e E3e F3e G3e A3e G3e F3e E3e | C3w@5'},
+{id:'w-leiter',title:'C-Dur-Tonleiter',bpm:80,
+ text:'Die Tonleiter erst in Vierteln, dann doppelt so schnell in Achteln. Rechts geht der Daumen nach dem E unter der Hand durch, links kommt der Mittelfinger nach dem G über den Daumen. Achte darauf, dass dabei kein Ton lauter wird.',
+ R:'C4q@1 D4q@2 E4q@3 F4q@1 | G4q@2 A4q@3 B4q@4 C5q@5 | B4q@4 A4q@3 G4q@2 F4q@1 | E4q@3 D4q@2 C4h@1 | C4e@1 D4e E4e F4e@1 G4e A4e B4e C5e@5 | B4e A4e G4e F4e@1 E4e@3 D4e C4q@1',
+ L:'C3q@5 D3q@4 E3q@3 F3q@2 | G3q@1 A3q@3 B3q@2 C4q@1 | B3q@2 A3q@3 G3q@1 F3q@2 | E3q@3 D3q@4 C3h@5 | C3e@5 D3e E3e F3e G3e@1 A3e@3 B3e C4e@1 | B3e A3e@3 G3e@1 F3e E3e D3e C3q@5'}
+];
+WX.forEach(w=>{w.warm=true;w.mode='wait'});
 
 function pitch(s){
  const m=s.match(/^([A-G])([#b]?)(-?\d)$/);
@@ -441,7 +553,7 @@ function buildSong(l){
  notes.forEach((n,i)=>{const k=Math.round(n.t*1000);if(!map.has(k))map.set(k,{t:n.t,ns:[]});map.get(k).ns.push(i)});
  const steps=[...map.values()].sort((a,b)=>a.t-b.t);
  const time=l.time||[4,4];
- return {notes,events,steps,len,hs,bpb:time[0]*4/time[1],unit:time[1],tsN:time[0],tsD:time[1],pickup:l.pickup||0,minDur:Math.min(...events.map(e=>e.d)),lo:Math.min(...notes.map(n=>n.m)),hi:Math.max(...notes.map(n=>n.m))};
+ return {notes,events,steps,len,hs,bpb:time[0]*4/time[1],unit:time[1],tsN:time[0],tsD:time[1],key:l.key||0,clefs:l.clefs,pickup:l.pickup||0,minDur:Math.min(...events.map(e=>e.d)),lo:Math.min(...notes.map(n=>n.m)),hi:Math.max(...notes.map(n=>n.m))};
 }
 
 /* ---------- MusicXML ---------- */
@@ -609,6 +721,25 @@ function streak(){
  for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(!s.has(k))break;n++;d.setDate(d.getDate()-1)}
  return n;
 }
+const warmOk=()=>!!(P.warm&&P.warm.day===today()&&P.warm.fin);
+const warmDid=id=>!!(P.warm&&P.warm.day===today()&&P.warm.done.includes(id));
+function markWarm(id,fin){
+ if(!P.warm||P.warm.day!==today())P.warm={day:today(),done:[],fin:false};
+ if(id&&!P.warm.done.includes(id))P.warm.done.push(id);
+ if(fin)P.warm.fin=true;
+ save();
+}
+/* Hände beim Aufwärmen: zusammen, sobald „Beide Hände parallel“ geschafft ist, sonst nacheinander */
+const warmBoth=()=>set.warmBoth!=null?set.warmBoth:(P.stars.parallel||0)>0;
+function warmSteps(){
+ const st=[{ex:WX[0]}];
+ for(const ex of WX.slice(1)){if(warmBoth())st.push({ex,hands:'RL'});else st.push({ex,hands:'R'},{ex,hands:'L'})}
+ return st;
+}
+function warmLes(stp){
+ const ex=stp.ex,h=stp.hands;if(ex.loose)return ex;
+ return {...ex,R:h.includes('R')?ex.R:null,L:h.includes('L')?ex.L:null,hands:h,hsuf:h==='R'?', rechte Hand':h==='L'?', linke Hand':''};
+}
 function renderStats(){
  const tot=L.slice(0,LB).reduce((a,l)=>a+(P.stars[l.id]||0),0),st=streak(),min=Math.round(P.sec/60);
  $('#stats').innerHTML=`<span><b>${tot}</b> von ${LB*3} Sternen</span><span><b>${st}</b> ${st===1?'Tag':'Tage'} in Folge</span><span><b>${min}</b> min geübt</span>`;
@@ -667,7 +798,7 @@ function click(when,accent){
 }
 
 /* ---------- Zustand ---------- */
-const S={li:0,les:null,song:null,mode:'wait',hands:'R',tempo:1,state:'idle',clock:0,disp:0,lastT:0,sched:0,stepI:0,curI:-1,hit:new Set(),ok:0,wrong:0,quiz:null,secAcc:0,v:0,est:0,lastDone:null,short:0,hold:false};
+const S={li:0,wi:-1,wSteps:null,les:null,song:null,mode:'wait',hands:'R',tempo:1,state:'idle',clock:0,disp:0,lastT:0,sched:0,stepI:0,curI:-1,hit:new Set(),ok:0,wrong:0,quiz:null,secAcc:0,v:0,est:0,lastDone:null,short:0,hold:false};
 /* Warte-Modus: Die Linie läuft im Tempo, wird aber schneller, wenn du schneller spielst */
 const speed=()=>S.mode==='wait'&&S.v?S.v:bps();
 const holdMap=new Map(),relList=[];
@@ -694,8 +825,8 @@ function labelKeys(){
  const mark=new Set((S.les&&S.les.mark)||[]);
  for(const k in keyEl){
   const m=+k,e=keyEl[m];
-  const showName=(m%12===0&&!isB(m))||(set.names&&!(S.les&&S.les.quiz));
-  e.querySelector('.nm').textContent=showName?(m%12===0?nmo(m):nm(m)):'';
+  const showName=(m%12===0&&!isB(m))||mark.has(m)||(set.names&&!(S.les&&S.les.quiz));
+  e.querySelector('.nm').textContent=showName?(m%12===0||mark.has(m)?nmo(m):nm(m)):'';
   const off=m-pcBase;
   e.querySelector('.pc').textContent=set.pcLab&&off>=0&&off<KEYMAP.length?KEYLAB[KEYMAP[off]]:'';
   e.classList.toggle('mk',mark.has(m));
@@ -919,13 +1050,17 @@ function buildX(s){
  G.X=t=>{if(t<=ts[0])return xs[0]+(t-ts[0])*slope;if(t>=ts[n])return xs[n]+(t-ts[n])*slope;let lo=0,hi=n;while(hi-lo>1){const m=(lo+hi)>>1;if(ts[m]<=t)lo=m;else hi=m}return xs[lo]+(xs[hi]-xs[lo])*(t-ts[lo])/(ts[hi]-ts[lo])};
 }
 function layout(){
- const s=S.song,el=$('#stage'),W=el.clientWidth,H=el.clientHeight;if(!W||!H||!s)return;
+ const s=S.song,el=$('#stage'),W=el.clientWidth,H=el.clientHeight;if(!W||!H||!s||S.les.loose)return;
  const quiz=!!S.les.quiz,grand=s.hs.length===2,cl=s.clefs||{R:'T',L:'B'};
  /* Platz über und unter den Systemen nach dem Tonumfang des Stücks */
  const clefOf=h=>cl[h]||(h==='R'?'T':'B'),ext=h=>{const d=s.notes.filter(n=>n.h===h).map(n=>n.dg);const c=clefOf(h),tl=c==='T'?38:26,bl=c==='T'?30:18;return d.length?[(Math.max(...d)-tl)/2,(bl-Math.min(...d))/2]:[0,0]};
  let above,below,gap=0;
  if(grand){const r=ext('R'),l=ext('L');above=clamp(r[0]+4,4.5,10);below=clamp(l[1]+4,4.5,10);gap=clamp(7+Math.max(0,r[1]-1)+Math.max(0,l[0]-1),7,13)}
  else{const e=ext(s.hs[0]);above=quiz?4.5:clamp(e[0]+4,4.5,10);below=quiz?5.5:clamp(e[1]+4,5.5,10)}
+ const maxF=quiz?0:Math.max(0,...s.events.map(e=>e.ns.filter(j=>s.notes[j]&&s.notes[j].f&&s.notes[j].h===(grand?'R':s.hs[0])).length));
+ if(maxF>1)above=Math.max(above,2.6+maxF*1.1);
+ if(grand&&!quiz){const maxFL=Math.max(0,...s.events.map(e=>e.ns.filter(j=>s.notes[j]&&s.notes[j].f&&s.notes[j].h==='L').length)),l=ext('L');
+  if(maxFL)below=Math.max(below,Math.max(2.1,l[1]+4.4)+1.3+(maxFL-1)*1.05)}
  const units=above+4+(grand?gap+4:0)+below;
  const hud=30,sp=Math.max(7,Math.min(quiz?22:15,(H-hud-4)/units)),y0=hud+(H-hud-units*sp)/2,staves={};
  if(grand){staves.R={clef:clefOf('R'),top:y0+above*sp};staves.L={clef:clefOf('L'),top:y0+(above+4+gap)*sp}}
@@ -993,7 +1128,7 @@ function drawMoving(){
  }
  const CW=2000,ch=[];
  for(const [x,v] of items){const k=Math.max(0,Math.floor(x/CW));(ch[k]=ch[k]||[]).push(v)}
- svgN.innerHTML=ch.map((c,k)=>c?`<svg data-k="${k}" style="left:${k*CW}px;width:${CW}px" viewBox="${k*CW} 0 ${CW} ${H}" aria-hidden="true">${c.join('')}</svg>`:'').join('');
+ svgN.innerHTML=ch.map((c,k)=>c?`<svg data-k="${k}" style="left:${k*CW}px;width:${CW}px;overflow:visible" viewBox="${k*CW} 0 ${CW} ${H}" aria-hidden="true">${c.join('')}</svg>`:'').join('');
  G.chunks=[...svgN.children];G.CW=CW;G.visK=null;
  G.evEl=s.events.map((_,i)=>document.getElementById('e'+i));
  s.events.forEach(e=>e._c=undefined);
@@ -1039,7 +1174,11 @@ function evSvg(ev,i,bm,accMap){
   if(nf&&!bm){const v=up?1:-1;for(let q=0;q<nf;q++){const ty=tip+v*q*.8*sp;g+=`<path class="flag" d="M${sx} ${ty}c${.15*sp} ${v*1.2*sp} ${1.35*sp} ${v*1.5*sp} ${.95*sp} ${v*3*sp}c${.15*sp} ${-v*1.1*sp} ${-.6*sp} ${-v*1.6*sp} ${-.95*sp} ${-v*2*sp}z"/>`}}
  }
  const fs=Math.max(12,.95*sp);
- if(ns.some(n=>n.f)){const y=Math.min(st.top-2.1*sp,Math.min(...ns.map(n=>staffY(n.dg,h)))-(up&&!whole?4.4:1.4)*sp);ns.forEach((n,k)=>{if(n.f)g+=`<text class="fgn" x="${cx}" y="${y-k*1.08*fs}" font-size="${fs}">${n.f}</text>`})}
+ if(ns.some(n=>n.f)&&h==='L'&&S.song.hs.length===2){
+  /* linke Hand im Klaviersystem: Fingersatz unter dem Bassschlüssel, oberster Ton oben */
+  const fN=ns.filter(n=>n.f).length,y=Math.max(st.top+6.1*sp+.75*fs,Math.max(...ns.map(n=>staffY(n.dg,h)))+(!up&&!whole?4.4:1.4)*sp+.75*fs);let i=0;
+  ns.forEach(n=>{if(n.f){g+=`<text class="fgn" x="${cx}" y="${y+(fN-1-i)*1.08*fs}" font-size="${fs}">${n.f}</text>`;i++}})
+ }else if(ns.some(n=>n.f)){const y=Math.min(st.top-2.1*sp,Math.min(...ns.map(n=>staffY(n.dg,h)))-(up&&!whole?4.4:1.4)*sp);ns.forEach((n,k)=>{if(n.f)g+=`<text class="fgn" x="${cx}" y="${y-k*1.08*fs}" font-size="${fs}">${n.f}</text>`})}
  if(set.names&&!G.quiz){const y=bot+(G.grand&&h==='R'?2.9:3.1)*sp;[...ns].reverse().forEach((n,k)=>{if(!n.tie)g+=`<text class="nm" x="${cx}" y="${y+k*1.08*fs}" font-size="${fs}">${nm(n.m)}</text>`})}
  return [cx,g+'</g>'];
 }
@@ -1101,6 +1240,7 @@ function drawFall(){
 function resetPlay(){
  if(!S.song)return;
  if(S.les.quiz){startQuiz();return}
+ if(S.les.loose){looseReset();return}
  for(const n of S.song.notes){n.st=0;n.hold=undefined}
  holdMap.clear();relList.length=0;S.short=0;S.est=0;S.lastDone=null;S.v=0;
  S.state='idle';S.stepI=nextActive(0);S.hit.clear();S.ok=0;S.wrong=0;S.curI=-1;
@@ -1111,13 +1251,14 @@ function resetPlay(){
 function hint(){
  const h=$('#hint');
  if(S.les.quiz)h.textContent=S.state==='quiz'?'Drück die passende Taste':'';
+ else if(S.les.loose)h.textContent=S.state==='idle'?'Drück „Los“ oder eine beliebige Taste':S.state==='lpause'?'Pause':S.state==='done'?'Fertig. Weiter mit „Weiter“ oder einer beliebigen Taste':'';
  else if(S.state==='idle')h.textContent=S.mode==='wait'?'Spiel die erste Note, um zu beginnen':S.mode==='rhythm'?'Start drücken: ein Takt wird vorgezählt':'Start drücken und zuhören';
  else if(S.state==='pause')h.textContent='Pause: Leertaste zum Weiterspielen';
  else h.textContent='';
  h.hidden=!h.textContent;
 }
 function start(){
- ensureAudio();if(S.les.quiz)return;
+ ensureAudio();if(S.les.quiz||S.les.loose)return;
  if(S.state==='done'||S.state==='idle')resetPlay();
  if(S.mode==='rhythm'){const ci=S.song.pickup?S.song.bpb-S.song.pickup:S.song.bpb;S.clock=-ci}
  else if(S.mode==='listen')S.clock=-.6;
@@ -1128,6 +1269,7 @@ function start(){
 }
 function togglePlay(){
  if(S.les.quiz){startQuiz();return}
+ if(S.les.loose){looseToggle();return}
  if(S.state==='play'){S.state='pause';$('#play').textContent='Weiter';hint()}
  else if(S.state==='pause'){S.state='play';S.lastT=performance.now();$('#play').textContent='Pause';hint()}
  else start();
@@ -1183,7 +1325,7 @@ function tick(now){
   const cnt=$('#count');
   if(S.clock<0&&S.mode==='rhythm'){const ci=S.song.pickup?S.song.bpb-S.song.pickup:S.song.bpb;cnt.textContent=Math.floor(S.clock+ci)+1;cnt.classList.add('show')}else cnt.classList.remove('show');
  }
- if(S.song&&G){
+ if(S.song&&G&&!S.les.loose){
   /* Im Warte-Modus gleitet die Anzeige zügig nach, statt zu springen */
   const diff=S.clock-S.disp;
   if(S.mode==='wait'&&S.state==='play'&&diff>0)S.disp=Math.min(S.clock,S.disp+Math.max(fdt*speed(),diff*(1-Math.exp(-fdt/.18))));
@@ -1197,6 +1339,7 @@ function tick(now){
 function onInput(m,src){
  if(!S.song||!$('#setDlg').hidden||!$('#res').hidden)return;
  if(S.les.quiz){quizInput(m);return}
+ if(S.les.loose){if(S.state==='done')warmNext();else if(S.state==='idle')looseToggle();return}
  if(S.mode==='listen')return;
  if(S.mode==='wait'){
   if(S.state==='idle'||S.state==='done'){const st=pending();if(!st||!st.ns.some(j=>S.song.notes[j].m===m&&isAct(S.song.notes[j])))return;start()}
@@ -1290,6 +1433,20 @@ function finish(){
  showResult(st,pct,facts,h);
 }
 function showResult(st,pct,facts,h){
+ if(S.les.warm){
+  markWarm(S.les.id);renderCourse();
+  $('#resT').textContent=pct>=85?'Gut gemacht!':'Geschafft!';
+  $('#resS').innerHTML='';
+  $('#resP').textContent=`Aufwärmen · Schritt ${S.wi+1} von ${S.wSteps.length}`;
+  $('#resF').innerHTML=facts.map(([k,v])=>`<div><b>${v}</b>${k}</div>`).join('');
+  const wh=pct<85?'Beim Aufwärmen ist ruhig und gleichmäßig wichtiger als schnell.':'Lief locker? Dann stell das Tempo beim nächsten Mal etwas höher.';
+  $('#resH').textContent=wh;$('#resH').hidden=false;
+  $('#rRhythm').hidden=true;$('#rNext').hidden=false;
+  $('#rNext').textContent=S.wi<S.wSteps.length-1?'Nächste Übung':'Zur Lektion';
+  $('#res').hidden=false;$('#rNext').focus();
+  return;
+ }
+ $('#rNext').textContent='Nächste Lektion';
  const id=S.les.id,old=P.stars[id]||0;
  P.stars[id]=Math.max(old,st);P.best[id]=Math.max(P.best[id]||0,pct);save();renderStats();renderCourse();renderHead();
  $('#resT').textContent=st===3?'Hervorragend!':st===2?'Sehr gut!':st===1?'Geschafft!':'Fast. Noch einmal?';
@@ -1301,6 +1458,52 @@ function showResult(st,pct,facts,h){
  $('#rNext').hidden=S.li>=L.length-1;
  $('#res').hidden=false;$('#rNext').hidden?$('#rAgain').focus():$('#rNext').focus();
 }
+
+/* ---------- Lockern ---------- */
+const LOOSE_SEC=10;let looseT=0,looseEl=0;
+function looseReset(){
+ clearInterval(looseT);S.state='idle';looseEl=0;setTargets([]);
+ $('#play').textContent='Los';looseDraw();hint();
+}
+function looseDraw(){
+ const mv=S.les.loose,tot=mv.length*LOOSE_SEC,el=Math.min(looseEl,tot),cur=Math.min(mv.length-1,Math.floor(el/LOOSE_SEC)),run=S.state==='loose'||S.state==='lpause';
+ $('#looseL').innerHTML=mv.map((m,i)=>`<li class="${S.state==='done'||(run&&i<cur)?'done':run&&i===cur?'on':''}"><span>${i+1}</span>${esc(m)}</li>`).join('');
+ $('#looseBar').style.width=(100*el/tot).toFixed(1)+'%';
+ $('#prog').textContent=S.state==='done'?'Fertig':run?`noch ${Math.max(0,Math.ceil(tot-el))} s`:`${tot} Sekunden`;
+}
+function looseToggle(){
+ ensureAudio();
+ if(S.state==='done'){warmNext();return}
+ if(S.state==='loose'){S.state='lpause';clearInterval(looseT);$('#play').textContent='Weiter';looseDraw();hint();return}
+ if(!P.days.includes(today())){P.days.push(today());P.days=P.days.slice(-400);save();renderStats()}
+ const tot=S.les.loose.length*LOOSE_SEC;
+ if(S.state==='idle'&&ctx)click(ctx.currentTime+.02,true);
+ S.state='loose';$('#play').textContent='Pause';hint();
+ let last=performance.now();clearInterval(looseT);
+ looseT=setInterval(()=>{
+  const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=now;
+  const before=Math.floor(looseEl/LOOSE_SEC);looseEl+=dt;P.sec+=dt;
+  if(looseEl>=tot){
+   clearInterval(looseT);S.state='done';markWarm(S.les.id);renderStats();renderCourse();
+   if(ctx){click(ctx.currentTime+.02,true);click(ctx.currentTime+.18,true)}
+   $('#play').textContent='Weiter';hint();
+  }else if(Math.floor(looseEl/LOOSE_SEC)>before&&ctx)click(ctx.currentTime+.02,true);
+  looseDraw();
+ },200);
+}
+
+/* ---------- Aufwärm-Ablauf ---------- */
+function openWarm(k){
+ S.wSteps=warmSteps();k=clamp(k|0,0,S.wSteps.length-1);S.wi=k;
+ loadLes(warmLes(S.wSteps[k]));
+ if(location.hash!=='#aufwaermen'){try{history.replaceState(null,'','#aufwaermen')}catch(e){location.hash='aufwaermen'}}
+}
+function warmNext(){
+ if(S.wi<0)return;
+ if(S.wi<S.wSteps.length-1)openWarm(S.wi+1);
+ else{markWarm(null,true);openLesson(S.li);fb('Aufgewärmt! Jetzt kann es losgehen.','ok')}
+}
+const warmFirst=id=>Math.max(0,warmSteps().findIndex(s=>s.ex.id===id));
 
 /* ---------- Notenquiz ---------- */
 function startQuiz(){
@@ -1336,25 +1539,36 @@ function quizFinish(){
 
 /* ---------- Oberfläche ---------- */
 function renderCourse(){
- let h='';
+ const wOn=S.wi>=0,wOk=warmOk(),both=warmBoth();
+ let h=`<section class="warm" aria-label="Aufwärmen"><div class="wt"><b>Aufwärmen</b><span class="${wOk?'ok':''}">${wOk?'✓ Heute erledigt':both?'ca. 3 Minuten':'ca. 5 Minuten'}</span></div>
+  <p class="small">Hände lockern, dann Fingerübungen und die C-Dur-Tonleiter. Die Hände spielen nacheinander oder zusammen.</p>
+  <div class="seg" id="wHands" role="group" aria-label="Hände beim Aufwärmen"><button data-v="seq" class="${both?'':'on'}">Nacheinander</button><button data-v="both" class="${both?'on':''}">Zusammen</button></div>
+  <button class="pri" id="wStart">${wOn?'Von vorn beginnen':wOk?'Nochmal aufwärmen':'Aufwärmen starten'}</button>
+  <ol>${WX.map((w,i)=>{const d=warmDid(w.id),on=wOn&&S.les.id===w.id;return `<li><button class="les${on?' on':''}" data-w="${w.id}"><span class="no${d?' done':''}">${d?'✓':i+1}</span><span>${esc(w.title)}</span></button></li>`}).join('')}</ol></section>`;
  CH.forEach((c,ci)=>{
   if(ci===5){h+=`<h3>Eigene Noten<span>${c}</span></h3><div class="imp"><button class="sec" id="impBtn">Stück importieren</button><input type="file" id="impFile" hidden><p class="small" id="impMsg">MusicXML-Datei (.musicxml, .xml oder .mxl), zum Beispiel aus MuseScore.</p></div><ol>`}
   else h+=`<h3>Kapitel ${ci+1}<span>${c}</span></h3><ol>`;
   L.forEach((l,i)=>{if(l.ch!==ci)return;const st=P.stars[l.id]||0;
-   h+=`<li><button class="les${S.li===i?' on':''}" data-i="${i}"><span class="no${st?' done':''}">${l.piece?'♪':i+1}</span><span>${esc(l.title)}${l.quiz?'<small>Notenquiz</small>':''}${l.piece?`<small>${esc(keyName(l.piece))}</small>`:''}</span><span class="stars" aria-label="${st} von 3 Sternen">${stars(st)}</span></button></li>`});
+   h+=`<li><button class="les${S.wi<0&&S.li===i?' on':''}" data-i="${i}"><span class="no${st?' done':''}">${l.piece?'♪':i+1}</span><span>${esc(l.title)}${l.quiz?'<small>Notenquiz</small>':''}${l.piece?`<small>${esc(keyName(l.piece))}</small>`:''}</span><span class="stars" aria-label="${st} von 3 Sternen">${stars(st)}</span></button></li>`});
   h+='</ol>';
  });
  $('#course').innerHTML=h;
 }
 function renderHead(){
- const l=S.les;$('#where').textContent=l.piece?`Meine Stücke · ${l.piece.src}`:`Kapitel ${l.ch+1}: ${CH[l.ch]} · Lektion ${l.no} von ${LB}`;
+ const l=S.les,w=S.wi>=0;
+ $('#where').textContent=w?`Aufwärmen · Schritt ${S.wi+1} von ${S.wSteps.length}`:l.piece?`Meine Stücke · ${l.piece.src}`:`Kapitel ${l.ch+1}: ${CH[l.ch]} · Lektion ${l.no} von ${LB}`;
  $('#delRow').hidden=!l.piece;
- $('#ttl').textContent=l.title;$('#txt').textContent=l.text;$('#hstars').innerHTML=stars(P.stars[l.id]||0);
+ $('#ttl').textContent=l.title+(l.hsuf||'');$('#txt').textContent=l.text;
+ $('#hstars').hidden=w;if(!w)$('#hstars').innerHTML=stars(P.stars[l.id]||0);
+ $('#wSkip').hidden=$('#wEnd').hidden=!w;
+ renderBanner();
 }
+function renderBanner(){$('#wBan').hidden=!(set.warmAsk!==false&&S.wi<0&&!warmOk()&&P.warmSkip!==today())}
 function segSet(id,v){for(const b of document.querySelectorAll('#'+id+' button'))b.classList.toggle('on',b.dataset.v===v)}
 function syncControls(){
- const l=S.les,q=!!l.quiz;
+ const l=S.les,lo=!!l.loose,q=!!l.quiz||lo;
  for(const id of ['gMode','gHand','gTempo','gView','gOpt'])$('#'+id).hidden=q;
+ $('#loose').hidden=!lo;
  if(!q){
   segSet('mode',S.mode);segSet('hand',S.hands);segSet('view',set.view);
   const hs=S.song.hs;for(const b of document.querySelectorAll('#hand button'))b.disabled=!b.dataset.v.split('').every(h=>hs.includes(h));
@@ -1365,14 +1579,21 @@ function syncControls(){
  $('#oMetro').checked=set.metro;$('#oNames').checked=set.names;$('#oHelp').checked=set.help;$('#oAcc').checked=set.acc;$('#oHold').checked=S.hold;
  $('#tHold').hidden=q||S.mode==='listen';
  $('#restart').hidden=q;
- const fall=set.view==='fall'&&!q;cv.hidden=!fall;$('#sheet').hidden=fall;
+ const fall=set.view==='fall'&&!q;cv.hidden=!fall;$('#sheet').hidden=fall||lo;
 }
 function openLesson(i){
  i=clamp(i,0,L.length-1);
- S.li=i;S.les=L[i];S.state='idle';S.quiz=null;$('#res').hidden=true;
+ S.li=i;S.wi=-1;loadLes(L[i]);
+ const want='lektion-'+(i+1);if(location.hash.slice(1)!==want){try{history.replaceState(null,'','#'+want)}catch(e){location.hash=want}}
+}
+function loadLes(l){
+ clearInterval(looseT);
+ S.les=l;S.state='idle';S.quiz=null;$('#res').hidden=true;
  for(const m of [...held.keys()])noteOff(m);
- const l=S.les;
- if(l.quiz){
+ if(l.loose){
+  S.song={hs:['R'],notes:[],events:[],steps:[],len:1,minDur:4,bpb:4,unit:4,pickup:0,lo:60,hi:71};
+  pcBase=60;buildKeys(48,83);
+ }else if(l.quiz){
   const ps=l.quiz.pool.map(p=>pitch(p).m),lo=Math.floor(Math.min(...ps)/12)*12,hi=Math.max(Math.ceil((Math.max(...ps)+1)/12)*12-1,lo+23);
   pcBase=lo;buildKeys(lo,hi);
   S.song={hs:['R'],notes:[],events:[],steps:[],len:1,minDur:4,bpb:4,unit:4,pickup:0};
@@ -1388,12 +1609,21 @@ function openLesson(i){
   buildKeys(Math.max(21,lo),Math.min(108,hi));
  }
  renderHead();renderCourse();syncControls();
- if(l.quiz)startQuiz();else{layout();resetPlay()}
+ if(l.loose)looseReset();else if(l.quiz)startQuiz();else{layout();resetPlay()}
  $('#course').classList.remove('open');
- const want='lektion-'+(i+1);if(location.hash.slice(1)!==want){try{history.replaceState(null,'','#'+want)}catch(e){location.hash=want}}
 }
 
-$('#course').addEventListener('click',e=>{if(e.target.id==='impBtn'){$('#impFile').value='';$('#impFile').click();return}const b=e.target.closest('.les');if(b)openLesson(+b.dataset.i)});
+$('#course').addEventListener('click',e=>{
+ if(e.target.id==='impBtn'){$('#impFile').value='';$('#impFile').click();return}
+ if(e.target.id==='wStart'){openWarm(0);return}
+ const hb=e.target.closest('#wHands button');
+ if(hb){set.warmBoth=hb.dataset.v==='both';save();if(S.wi>=0)openWarm(warmFirst(S.les.id));else renderCourse();return}
+ const wb=e.target.closest('[data-w]');if(wb){openWarm(warmFirst(wb.dataset.w));return}
+ const b=e.target.closest('.les');if(b)openLesson(+b.dataset.i)});
+$('#wSkip').onclick=()=>warmNext();
+$('#wEnd').onclick=()=>openLesson(S.li);
+$('#wBanGo').onclick=()=>openWarm(0);
+$('#wBanNo').onclick=()=>{P.warmSkip=today();save();renderBanner()};
 $('#course').addEventListener('change',e=>{if(e.target.id==='impFile')importFile(e.target.files[0])});
 let delArm=false;
 $('#delPiece').onclick=e=>{
@@ -1417,7 +1647,7 @@ $('#oAcc').onchange=e=>{set.acc=e.target.checked;save()};
 $('#oHold').onchange=e=>{S.hold=e.target.checked;set.holdL[S.les.id]=S.hold;save();resetPlay()};
 $('#rAgain').onclick=()=>{$('#res').hidden=true;S.les.quiz?startQuiz():(resetPlay(),S.mode==='wait'||start())};
 $('#rRhythm').onclick=()=>{$('#res').hidden=true;S.mode='rhythm';syncControls();resetPlay()};
-$('#rNext').onclick=()=>openLesson(S.li+1);
+$('#rNext').onclick=()=>{if(S.wi>=0)warmNext();else openLesson(S.li+1)};
 $('#res').addEventListener('click',e=>{if(e.target.id==='res')$('#res').hidden=true});
 
 /* Einstellungen */
@@ -1428,6 +1658,7 @@ $('#setDlg').addEventListener('click',e=>{if(e.target.id==='setDlg')$('#setDlg')
 $('#midiBtn').onclick=()=>connectMIDI(false);
 $('#micBtn').onclick=()=>toggleMic();
 $('#oEcho').checked=set.midiEcho;$('#oEcho').onchange=e=>{set.midiEcho=e.target.checked;save()};
+$('#oWarmAsk').checked=set.warmAsk!==false;$('#oWarmAsk').onchange=e=>{set.warmAsk=e.target.checked;save();renderBanner()};
 $('#oPc').checked=set.pcLab;$('#oPc').onchange=e=>{set.pcLab=e.target.checked;save();labelKeys()};
 $('#micSens').value=set.micSens;$('#micSens').oninput=e=>{set.micSens=+e.target.value;save()};
 $('#vol').value=set.vol;$('#vol').oninput=e=>{set.vol=+e.target.value;if(master)master.gain.value=set.vol/100;save()};
@@ -1436,11 +1667,11 @@ $('#lat').value=set.lat;latT();$('#lat').oninput=e=>{set.lat=+e.target.value;lat
 let resetArm=false;
 $('#resetBtn').onclick=e=>{
  if(!resetArm){resetArm=true;e.target.textContent='Wirklich alles löschen?';setTimeout(()=>{resetArm=false;e.target.textContent='Fortschritt zurücksetzen'},4000);return}
- P.stars={};P.best={};P.days=[];P.sec=0;save();renderStats();renderCourse();renderHead();resetArm=false;e.target.textContent='Fortschritt gelöscht';
+ P.stars={};P.best={};P.days=[];P.sec=0;P.warm=null;P.warmSkip=null;save();renderStats();renderCourse();renderHead();resetArm=false;e.target.textContent='Fortschritt gelöscht';
 };
 
 addEventListener('visibilitychange',()=>{if(document.hidden&&S.state==='play'){S.state='pause';$('#play').textContent='Weiter';hint()}});
-addEventListener('hashchange',()=>{const m=location.hash.match(/^#lektion-(\d+)$/);if(m&&+m[1]-1!==S.li)openLesson(+m[1]-1)});
+addEventListener('hashchange',()=>{if(location.hash==='#aufwaermen'){if(S.wi<0)openWarm(0);return}const m=location.hash.match(/^#lektion-(\d+)$/);if(m&&(+m[1]-1!==S.li||S.wi>=0))openLesson(+m[1]-1)});
 let rz=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{if(S.les&&S.les.quiz&&S.quiz&&S.quiz.cur){layout();svgN.style.transform=`translateX(${G.playX-(G.X(0)+G.off)}px)`}else layout()})});
 ro.observe($('#stage'));
 const mo=new MutationObserver(readColors);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
@@ -1484,7 +1715,9 @@ pinDots();
 readColors();renderStats();updateInput();
 const hm=location.hash.match(/^#lektion-(\d+)$/);
 let first=hm?+hm[1]-1:L.findIndex(l=>!(P.stars[l.id]>0));if(first<0)first=0;
+const wantWarm=location.hash==='#aufwaermen';
 openLesson(first);
+if(wantWarm)openWarm(0);
 requestAnimationFrame(tick);
 }
 </script>
