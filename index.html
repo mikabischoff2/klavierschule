@@ -206,6 +206,31 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
 .loose li.done span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .lbar{height:6px;border-radius:3px;background:var(--line);max-width:680px;overflow:hidden;flex:none;margin:0 12px 4px}
 .lbar i{display:block;height:100%;width:0;background:var(--felt);transition:width .2s linear}
+.info{padding:4px max(16px,2.4vw) 32px;display:grid;gap:22px;max-width:920px}
+.info .blk{display:grid;gap:10px}
+.info h2{font:500 23px/1.2 "Bodoni Moda",Georgia,serif;margin:4px 0 0}
+.info p{margin:0;max-width:70ch}
+.info .fig{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 26px;overflow-x:auto}
+.info figure{margin:0;display:grid;gap:6px;justify-items:start}
+.info figcaption{font-size:14px;color:var(--mute)}
+.info svg.mini{max-width:100%;height:auto;color:var(--ink);overflow:visible}
+.info .play{min-height:36px;font-size:14px;padding:0 14px}
+.info .tip{border-left:3px solid var(--felt);padding:4px 0 4px 12px;color:var(--ink)}
+.info .next{display:flex;gap:10px;flex-wrap:wrap;padding-top:4px}
+.main.infoMode>.ctl,.main.infoMode>.stage,.main.infoMode>.felt,.main.infoMode>.kb,.main.infoMode>.kbbar{display:none}
+.main:not(.infoMode)>.info{display:none}
+.les .no.inf{font:italic 600 14px Georgia,serif}
+.mkw{fill:#fbfaf6;stroke:#3a3a40;stroke-width:1}
+.mkb{fill:#1d1d22}
+.mkw.on{fill:color-mix(in srgb,var(--felt) 28%,#fbfaf6)}
+.mkb.on{fill:var(--felt)}
+.mkl{font:600 11px Inter,system-ui,sans-serif;fill:#55555c;text-anchor:middle}
+.mkl.on{fill:#1d1d22}
+.mkl.bl{fill:#fff}
+.mhand{fill:color-mix(in srgb,var(--ink) 7%,var(--paper));stroke:var(--ink);stroke-width:1.3}
+.mhn{fill:var(--ink)}
+.mht{font:700 12px Inter,system-ui,sans-serif;fill:var(--paper);text-anchor:middle;dominant-baseline:central}
+.mhc{font:500 13px Inter,system-ui,sans-serif;fill:var(--mute);text-anchor:middle}
 @media (max-width:860px){
  .app{grid-template-columns:minmax(0,1fr)}
  #menuBtn{display:inline-flex}
@@ -251,7 +276,7 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
 </header>
 <div class="app">
  <aside class="course" id="course" aria-label="Kurs"></aside>
- <main class="main">
+ <main class="main" id="main">
   <div class="wban" id="wBan" hidden><span>Heute noch nicht aufgewärmt. Ein paar Minuten Lockern und Fingerübungen machen den Einstieg leichter.</span><button class="pri" id="wBanGo">Aufwärmen</button><button class="sec" id="wBanNo">Heute nicht</button></div>
   <section class="head">
    <div class="where" id="where"></div>
@@ -274,6 +299,7 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
    </div>
    <div class="grp" id="gView"><div class="seg" id="view"><button data-v="score">Noten</button><button data-v="fall">Wasserfall</button></div></div>
   </section>
+  <section class="info" id="info" aria-live="polite"></section>
   <section class="stage" id="stage">
    <div class="sheet" id="sheet"><svg id="lines" aria-hidden="true"></svg><div id="notes" class="mv" role="img" aria-label="Noten"></div><svg id="holdL" aria-hidden="true"></svg><svg id="over" aria-hidden="true"></svg></div>
    <canvas id="fall" hidden></canvas>
@@ -414,7 +440,7 @@ const L=[
  text:'Beethovens Melodie aus der 9. Sinfonie. Neu ist die punktierte Viertel: Der Punkt verlängert eine Note um die Hälfte, hier also auf eineinhalb Schläge. Die Achtel danach ist entsprechend kurz.',
  R:'E4q@3 E4q F4q@4 G4q@5 | G4q F4q E4q D4q@2 | C4q@1 C4q D4q E4q | E4q. D4e D4h | E4q@3 E4q F4q G4q | G4q F4q E4q D4q | C4q C4q D4q E4q | D4q. C4e C4h'},
 {ch:1,id:'london',title:'London Bridge',hands:'R',bpm:100,
- text:'Ein englisches Kinderlied mit punktierten Vierteln. Zähle „1 – und 2“: Die punktierte Viertel nimmt den ersten Schlag und noch das „und“, die Achtel kommt kurz davor auf den nächsten Schlag. Die Hand liegt hier einen Ton höher: Daumen auf D, kleiner Finger auf A.',
+ text:'Ein englisches Kinderlied mit punktierten Vierteln. Zähle „1 und 2 und“: Die punktierte Viertel klingt von der 1 bis über die 2, die Achtel kommt auf das „und“ nach der 2. Die Hand liegt hier einen Ton höher: Daumen auf D, kleiner Finger auf A.',
  R:'G4q.@4 A4e@5 G4q@4 F4q@3 | E4q@2 F4q@3 G4h@4 | D4q@1 E4q@2 F4h@3 | E4q@2 F4q@3 G4h@4 | G4q.@4 A4e@5 G4q@4 F4q@3 | E4q@2 F4q@3 G4h@4 | D4h@1 G4h@4 | E4q@2 C4h.@1'},
 {ch:2,title:'Bassschlüssel: C bis G',hands:'L',bpm:80,mark:[48],
  text:'Die linke Hand liest meist den Bassschlüssel. Ihr C (C3) liegt eine Oktave unter dem mittleren C. Achtung, gespiegelt: Hier spielt der kleine Finger (5) das C und der Daumen (1) das G.',
@@ -503,14 +529,156 @@ const L=[
  R:'Rq G4e C5e E5e G4e C5e E5e | Rq A4e D5e F5e A4e D5e F5e | Rq G4e D5e F5e G4e D5e F5e | Rq G4e C5e E5e G4e C5e E5e | Rq A4e E5e A5e A4e E5e A5e | Rq F#4e A4e D5e F#4e A4e D5e | Rq G4e D5e G5e G4e D5e G5e | Rq E4e G4e C5e E4e G4e C5e | E4+G4+C5w',
  L:'C4e E4e Rq Rh | C4e D4e Rq Rh | B3e D4e Rq Rh | C4e E4e Rq Rh | C4e E4e Rq Rh | C4e D4e Rq Rh | B3e D4e Rq Rh | B3e C4e Rq Rh | C3w'},
 {ch:4,title:'Für Elise',hands:'R',bpm:72,time:[3,4],pickup:1,
- text:'Der berühmte Anfang von Beethovens „Für Elise“, vereinfacht und mit doppelten Notenwerten (Achtel statt Sechzehntel). Neu ist das Kreuz ♯: Es erhöht die Note um einen Halbton. Dis ist die schwarze Taste rechts neben dem D. Die linke Hand spielt zuerst die App.',
+ text:'Der berühmte Anfang von Beethovens „Für Elise“, vereinfacht und mit doppelten Notenwerten (Achtel statt Sechzehntel). Es beginnt mit einem Auftakt. Das Dis, also D mit Kreuz, ist die schwarze Taste rechts neben dem D. Die linke Hand spielt zuerst die App.',
  R:'E5e@5 D#5e@4 | E5e@5 D#5e@4 E5e@5 B4e@2 D5e@4 C5e@3 | A4q@1 Re C4e@1 E4e@2 A4e@3 | B4q@4 Re E4e@1 G#4e@2 B4e@3 | C5q@4 Re E4e@1 E5e@5 D#5e@4 | E5e@5 D#5e@4 E5e@5 B4e@2 D5e@4 C5e@3 | A4q@1 Re C4e@1 E4e@2 A4e@3 | B4q@4 Re E4e@1 C5e@4 B4e@3 | A4h.@2',
  L:'Rq | Rh. | A2e E3e A3e Rq. | E2e E3e G#3e Rq. | A2e E3e A3e Rq. | Rh. | A2e E3e A3e Rq. | E2e E3e G#3e Rq. | A2e E3e A3e Rq.'}
 ];
-{let k=0;L.forEach((l,i)=>{if(!l.id){k++;l.id='l'+k}l.no=i+1})}
+/* ---------- Erklärseiten ----------
+   Jeweils vor der Lektion, in der etwas Neues zum ersten Mal vorkommt. Hier wird nichts gespielt,
+   die Beispiele lassen sich aber anhören. */
+const INFO=[
+{before:'Das C finden',id:'i-start',title:'Willkommen am Klavier',
+ text:'Bevor es losgeht: ein kurzer Blick auf die Tasten und darauf, wie die App funktioniert. Hier musst du noch nichts spielen.',
+ page:[
+ {h:'Weiße und schwarze Tasten',p:'Die schwarzen Tasten liegen abwechselnd in Zweier- und Dreiergruppen. An diesem Muster orientierst du dich, denn jede weiße Taste hat darin ihren festen Platz. Die weißen Tasten heißen C, D, E, F, G, A und H, danach beginnt es wieder mit C.',
+  fig:[{kb:{from:48,to:71,names:'all',mark:{60:'C'}}}],
+  tip:'Im Deutschen heißt die Taste nach dem A nicht B, sondern H.'},
+ {h:'Das mittlere C',p:'Das C liegt immer direkt links neben den zwei schwarzen Tasten. Das C ungefähr in der Mitte deines Klaviers heißt mittleres C oder C4. Von dort zählt die App die Oktaven: C3 liegt eine Oktave tiefer, C5 eine höher.',
+  fig:[{kb:{from:48,to:72,names:'none',mark:{48:'C3',60:'C4',72:'C5'}}}]},
+ {h:'So übst du mit der App',p:'Jede Lektion hat drei Modi. Bei <b>Warten</b> hält die Musik an, bis du die richtige Taste triffst. Bei <b>Im Takt</b> läuft sie wie echte Musik weiter, das Metronom gibt den Schlag vor. Bei <b>Anhören</b> spielt die App das Stück vor. Im Modus „Warten“ bekommst du bis zu zwei Sterne, den dritten gibt es im Takt.',
+  tip:'Oben rechts wählst du, wie du spielst: über dein E-Piano per MIDI, über die Tasten auf dem Bildschirm oder über die PC-Tastatur.'}
+ ]},
+{before:'Das C finden',id:'i-finger',title:'Fingernummern und Handhaltung',
+ text:'Damit du weißt, welcher Finger welche Taste spielt, hat jeder Finger eine Nummer.',
+ page:[
+ {h:'Jeder Finger hat eine Zahl',p:'Der Daumen ist 1, der Zeigefinger 2, der Mittelfinger 3, der Ringfinger 4 und der kleine Finger 5. Das gilt für beide Hände. Weil die Hände spiegelbildlich sind, liegt der Daumen rechts ganz links und links ganz rechts.',
+  fig:[{hands:1}]},
+ {h:'Die Zahlen über den Noten',p:'Steht eine Zahl an einer Note, zeigt sie dir den Finger. Das nennt man Fingersatz. Er sorgt dafür, dass die Hand so liegt, dass die nächsten Töne bequem erreichbar sind.',
+  fig:[{score:{R:'C4q@1 D4q@2 E4q@3 F4q@4 | G4w@5',bpm:84},cap:'Rechte Hand: C bis G mit den Fingern 1 bis 5'}]},
+ {h:'Die Handhaltung',p:'Halte die Finger leicht gebogen, als würdest du einen kleinen Ball umfassen, und spiel mit den Fingerkuppen. Das Handgelenk bleibt locker und etwa auf Höhe der Tasten, die Schultern bleiben unten. Lieber langsam und entspannt als schnell und verkrampft.'}
+ ]},
+{before:'C, D und E',id:'i-noten',title:'Noten lesen: Linien und Zwischenräume',
+ text:'Ab jetzt liest du mehrere Töne aus den Noten. So funktioniert das Notensystem.',
+ page:[
+ {h:'Das Notensystem',p:'Noten stehen auf fünf Linien. Eine Note sitzt entweder auf einer Linie oder in einem Zwischenraum. Je höher sie steht, desto höher klingt der Ton und desto weiter rechts liegt die Taste.',
+  fig:[{score:{R:'C4q D4q E4q F4q | G4q A4q B4q C5q',names:1,bpm:92},cap:'Von C4 bis C5: Linie, Zwischenraum, Linie …'}]},
+ {h:'Der Violinschlüssel',p:'Das Zeichen am Anfang ist der Violinschlüssel, auch G-Schlüssel genannt. Er schlingt sich um die zweite Linie von unten, und genau dort steht das G. Die rechte Hand liest fast immer im Violinschlüssel.',
+  fig:[{score:{R:'G4w',names:1,noTime:1},cap:'G auf der zweiten Linie'}]},
+ {h:'Hilfslinien',p:'Für Töne unter oder über den fünf Linien bekommt die Note eine kurze eigene Linie, eine Hilfslinie. Das mittlere C hat so eine Hilfslinie unter dem System.',
+  fig:[{score:{R:'C4h D4h | A5h C6h',names:1,noTime:1},cap:'Hilfslinien unten und oben'}],
+  tip:'Schritt oder Sprung? Von einer Linie in den nächsten Zwischenraum ist es ein Schritt zur Nachbartaste. Von Linie zu Linie überspringst du eine Taste.'}
+ ]},
+{before:'Viertel und Halbe',id:'i-takt',title:'Rhythmus: Schlag, Takt und Notenwerte',
+ text:'In diesem Kapitel geht es nicht mehr nur darum, welche Taste du spielst, sondern auch wann und wie lange.',
+ page:[
+ {h:'Der Schlag',p:'Musik hat einen gleichmäßigen Puls, den Schlag. Das Metronom macht ihn hörbar. Wie lange ein Ton dauert, zählst du in Schlägen.'},
+ {h:'Notenwerte',p:'Eine <b>Viertel</b> (schwarz mit Hals) dauert einen Schlag, eine <b>Halbe</b> (hohl mit Hals) zwei und eine <b>Ganze</b> (hohl ohne Hals) vier.',
+  fig:[{score:{R:'C4q C4q C4q C4q | C4h C4h | C4w',bpm:80,click:1},cap:'Viertel · Halbe · Ganze, mit Metronom'}]},
+ {h:'Takt und Taktangabe',p:'Die senkrechten Striche teilen die Musik in Takte. Die zwei Zahlen am Anfang sind die Taktangabe: 4/4 heißt, jeder Takt hat vier Viertel. Du zählst „1, 2, 3, 4“ und fängst in jedem Takt wieder bei 1 an. Die 1 ist leicht betont.'},
+ {h:'Im Takt spielen',p:'Ab jetzt lohnt sich der Modus „Im Takt“. Das Metronom zählt einen Takt vor, danach läuft die Musik weiter, ohne auf dich zu warten. Ein Ton zählt als Treffer, wenn du ihn ungefähr auf dem Schlag spielst.',
+  tip:'Wird es zu schnell, stell das Tempo herunter. Sauber und langsam bringt mehr als schnell und ungenau.'}
+ ]},
+{before:'Ganze Noten und Pausen',id:'i-pausen',title:'Pausen',
+ text:'Auch Stille gehört zur Musik. Pausen haben feste Längen, genau wie Noten.',
+ page:[
+ {h:'Stille mit fester Länge',p:'An einer Pause klingt nichts, aber sie wird mitgezählt. Heb die Hand leicht an und zähl einfach weiter, bis die nächste Note kommt.',
+  fig:[{score:{R:'C4q Rq C4q Rq | C4h Rh | Rw | C4w',bpm:80,click:1},cap:'Viertelpausen, eine halbe und eine ganze Pause'}]},
+ {h:'Drei Pausen',p:'Die <b>Viertelpause</b> sieht aus wie ein kleiner Blitz und dauert einen Schlag. Die <b>halbe Pause</b> sitzt wie ein Hut auf der mittleren Linie und dauert zwei Schläge. Die <b>ganze Pause</b> hängt unter der vierten Linie und füllt einen ganzen Takt.',
+  tip:'Merkhilfe: Die ganze Pause ist so schwer, dass sie hängt. Die halbe ist leichter und sitzt.'}
+ ]},
+{before:'Der Dreivierteltakt',id:'i-dreiviertel',title:'Der Dreivierteltakt und der Punkt',
+ text:'Nicht jeder Takt hat vier Schläge. Und ein kleiner Punkt kann eine Note verlängern.',
+ page:[
+ {h:'Der 3/4-Takt',p:'Bei 3/4 hat jeder Takt nur drei Viertel. Du zählst „1, 2, 3“, die Betonung liegt auf der 1. So klingen Walzer und Menuett.',
+  fig:[{score:{R:'C4q E4q G4q | G4q E4q C4q | D4q F4q A4q | G4h.',time:[3,4],bpm:100,click:1},cap:'Drei Schläge pro Takt'}]},
+ {h:'Der Punkt',p:'Ein Punkt rechts neben einer Note verlängert sie um die Hälfte ihres Werts. Eine Halbe dauert zwei Schläge, die punktierte Halbe also 2 + 1 = 3 Schläge, genau einen 3/4-Takt.',
+  fig:[{score:{R:'C4h C4q | C4h.',time:[3,4],bpm:90,click:1},cap:'Halbe plus Viertel klingt so lang wie eine punktierte Halbe'}]}
+ ]},
+{before:'Achtelnoten',id:'i-achtel',title:'Achtelnoten',
+ text:'Jetzt wird es schneller: Achtel sind halb so lang wie Viertel.',
+ page:[
+ {h:'Halbe Schläge',p:'Eine Achtel dauert einen halben Schlag. Allein hat sie ein Fähnchen am Hals, mehrere Achtel werden mit einem Balken verbunden. Zwei Achtel zusammen dauern so lange wie eine Viertel.',
+  fig:[{score:{R:'C4q C4e C4e C4q C4e C4e | E4e D4e C4e D4e E4h',bpm:76,click:1},cap:'Viertel und Achtel gemischt'}]},
+ {h:'Zählen mit „und“',p:'Zähl „1 und 2 und 3 und 4 und“. Die erste Achtel kommt auf die Zahl, die zweite auf das „und“ dazwischen. Das Metronom klickt nur auf den Zahlen, die „und“ liegen genau in der Mitte.'}
+ ]},
+{before:'Freude, schöner Götterfunken',id:'i-punktviertel',title:'Die punktierte Viertel',
+ text:'Lang, kurz: Mit dem Punkt bekommt eine Melodie Schwung.',
+ page:[
+ {h:'Lang und kurz',p:'Den Punkt kennst du schon: Er verlängert eine Note um die Hälfte. Eine punktierte Viertel dauert also eineinhalb Schläge. Meistens folgt ihr eine Achtel, damit der Schlag wieder voll wird.',
+  fig:[{score:{R:'E4q. D4e D4h | E4q D4q D4h',bpm:80,click:1},cap:'Takt 1 punktiert, Takt 2 zum Vergleich gerade'}]},
+ {h:'Zählen',p:'Zähl „1 und 2 und“: Die punktierte Viertel beginnt auf der 1 und klingt bis über die 2. Die Achtel kommt auf das „und“ nach der 2, kurz vor dem nächsten Schlag.'}
+ ]},
+{before:'Bassschlüssel: C bis G',id:'i-bass',title:'Der Bassschlüssel',
+ text:'Jetzt kommt die linke Hand dazu, und mit ihr ein neuer Schlüssel für die tiefen Töne.',
+ page:[
+ {h:'Ein Schlüssel für tiefe Töne',p:'Die linke Hand spielt meist tiefere Töne. Damit die Noten nicht weit unter dem System auf vielen Hilfslinien stehen, gibt es den Bassschlüssel. Er sieht aus wie ein geschwungener Haken mit zwei Punkten.'},
+ {h:'Die F-Linie',p:'Die zwei Punkte umschließen die vierte Linie von unten, dort steht das F (F3). Deshalb heißt er auch F-Schlüssel. Von dort aus findest du die Nachbartöne.',
+  fig:[{score:{L:'C3q D3q E3q F3q | G3q A3q B3q C4q',names:1,bpm:92},cap:'Von C3 bis zum mittleren C'}]},
+ {h:'Gleicher Platz, anderer Ton',p:'Vorsicht: Im Bassschlüssel bedeuten die Linien etwas anderes als im Violinschlüssel. Eine Note im zweiten Zwischenraum von unten ist im Violinschlüssel ein A, im Bassschlüssel ein C.',
+  fig:[{score:{R:'A4w',names:1,noTime:1},cap:'Violinschlüssel: A'},{score:{L:'C3w',names:1,noTime:1},cap:'Bassschlüssel: C'}],
+  tip:'Das mittlere C kann in beiden Schlüsseln stehen: auf einer Hilfslinie unter dem Violinschlüssel oder auf einer Hilfslinie über dem Bassschlüssel. Es ist dieselbe Taste.'}
+ ]},
+{before:'Frage und Antwort',id:'i-system',title:'Das Klaviersystem',
+ text:'Wenn beide Hände spielen, stehen zwei Notensysteme übereinander.',
+ page:[
+ {h:'Zwei Systeme, eine Klammer',p:'Oben steht der Violinschlüssel für die rechte Hand, unten der Bassschlüssel für die linke. Eine Klammer am Anfang zeigt, dass beide zusammengehören.',
+  fig:[{score:{R:'E4q D4q C4h | G4q F4q E4h',L:'C3w | C3h G3h',bpm:80},cap:'Rechte Hand oben, linke Hand unten'}]},
+ {h:'Gleichzeitig lesen',p:'Du liest beide Systeme von links nach rechts. Noten, die genau übereinanderstehen, spielst du gleichzeitig, auch wenn sie in verschiedenen Systemen stehen.'},
+ {h:'Hände einzeln üben',p:'In Lektionen mit beiden Händen wählst du bei „Hände“ zwischen Rechts, Links und Beide. Übst du nur eine Hand, spielt die App die andere als Begleitung mit.',
+  tip:'Eine bewährte Reihenfolge: erst jede Hand allein, dann beide zusammen, und zuerst im Modus „Warten“.'}
+ ]},
+{before:'Töne aushalten',id:'i-halten',title:'Töne aushalten',
+ text:'Ab der nächsten Lektion achtet die App darauf, wie lange du eine Taste gedrückt hältst.',
+ page:[
+ {h:'Lang heißt lang',p:'Eine Halbe klingt zwei Schläge, eine Ganze vier, aber nur, wenn du die Taste so lange gedrückt hältst. Lässt du früher los, wird der Ton kürzer, auch wenn du ihn richtig getroffen hast.',
+  fig:[{score:{R:'C4w | E4h G4h',bpm:72,click:1},cap:'Halte jeden Ton, bis der nächste kommt'}]},
+ {h:'So prüft die App',p:'Unter jeder längeren Note läuft beim Spielen ein Balken mit. Halte die Taste, bis er voll ist. Lässt du vorher los, wird die Note violett und zählt als „zu kurz“.'},
+ {h:'An- und ausschalten',p:'Mit „Notenlänge“ schaltest du die Prüfung in jeder Lektion aus oder ein. Mit dem Mikrofon wird sie nicht geprüft, weil das Mikrofon das Loslassen nicht zuverlässig hört.'}
+ ]},
+{before:'C-Dur-Tonleiter',id:'i-tonleiter',title:'Tonleitern und Daumenuntersatz',
+ text:'Eine Tonleiter braucht mehr Töne, als du Finger hast. Hier steht, wie das geht.',
+ page:[
+ {h:'Ganzton und Halbton',p:'Von einer Taste zur direkten Nachbartaste, egal ob weiß oder schwarz, ist es ein Halbton. Zwei Halbtöne ergeben einen Ganzton. Zwischen E und F und zwischen H und C liegt keine schwarze Taste, dort ist der Schritt nur ein Halbton.',
+  fig:[{kb:{from:60,to:72,names:'all',mark:{64:'E',65:'F',71:'H',72:'C'}},cap:'Halbtonschritte ohne schwarze Taste dazwischen'}]},
+ {h:'Die Tonleiter',p:'Eine Tonleiter läuft Stufe für Stufe vom Grundton bis zum nächsten Ton gleichen Namens. Die C-Dur-Tonleiter nutzt nur weiße Tasten: C, D, E, F, G, A, H, C. Die Halbtöne liegen zwischen der 3. und 4. und zwischen der 7. und 8. Stufe, das macht den Dur-Klang aus.',
+  fig:[{score:{R:'C4q@1 D4q@2 E4q@3 F4q@1 | G4q@2 A4q@3 B4q@4 C5q@5',names:1,bpm:88},cap:'C-Dur aufwärts mit Fingersatz'}]},
+ {h:'Daumenuntersatz',p:'Acht Töne, fünf Finger: Nach dem E schlüpft der Daumen unter der Hand hindurch auf das F, danach reichen die Finger wieder bis zum C. Abwärts kreuzt der Mittelfinger über den Daumen. Die Hand bleibt dabei ruhig, nur der Daumen wandert.'}
+ ]},
+{before:'G-Dur-Tonleiter',id:'i-vorzeichen',title:'Vorzeichen: Kreuz, Be und Auflöser',
+ text:'Jetzt kommen die schwarzen Tasten ins Spiel. Dafür gibt es drei Zeichen.',
+ page:[
+ {h:'Das Kreuz ♯',p:'Ein Kreuz vor einer Note erhöht sie um einen Halbton. Du spielst also die Taste direkt rechts daneben, meistens eine schwarze. An den Namen hängst du „-is“ an: Aus F wird Fis, aus C wird Cis.',
+  fig:[{score:{R:'F4h F#4h | C4h C#4h',names:1,noTime:1,bpm:72},cap:'F und Fis, C und Cis'},{kb:{from:60,to:67,names:'all',mark:{65:'F',66:'Fis'}}}]},
+ {h:'Das Be ♭',p:'Ein Be senkt die Note um einen Halbton, also die Taste links daneben. Hier hängst du „-es“ an: Aus E wird Es, aus A wird As. Eine Ausnahme gibt es: Das H mit Be heißt einfach B.',
+  fig:[{score:{R:'E4h Eb4h | B4h Bb4h',noTime:1,bpm:72},cap:'E und Es, H und B'}]},
+ {h:'Der Auflöser ♮',p:'Ein Kreuz oder Be gilt bis zum Ende des Takts für alle gleichen Noten danach. Soll eine Note im selben Takt wieder normal klingen, steht davor ein Auflösungszeichen ♮.',
+  fig:[{score:{R:'F#4q F#4q F4q F4q | F#4q F4q F#4h',names:1,bpm:84},cap:'Im ersten Takt gilt das Kreuz auch für die zweite Note'}]},
+ {h:'Vorzeichen am Anfang',p:'Kommt ein Kreuz in einem Stück sehr oft vor, steht es nur einmal vorne hinter dem Schlüssel. Dann gilt es für das ganze Stück und in jeder Oktave. Bei G-Dur steht ein Kreuz auf der F-Linie: Jedes F ist ein Fis, ohne dass das Kreuz noch einmal davorsteht.',
+  fig:[{score:{R:'G4q A4q B4q C5q | D5q E5q F#5q G5q',key:1,names:1,bpm:88},cap:'G-Dur: Das F wird durch das Vorzeichen zum Fis'}]}
+ ]},
+{before:'Drei Akkorde: C, F und G',id:'i-akkorde',title:'Akkorde',
+ text:'Bisher hast du einzelne Töne gespielt. Jetzt klingen mehrere auf einmal.',
+ page:[
+ {h:'Drei Töne gleichzeitig',p:'Ein Akkord besteht aus mehreren Tönen, die zusammen klingen. Die Grundform ist der Dreiklang: der Grundton, der übernächste Ton darüber (die Terz) und noch einmal der übernächste (die Quinte). In den Noten stehen sie übereinander wie ein Schneemann, alle auf Linien oder alle in Zwischenräumen.',
+  fig:[{score:{R:'C4+E4+G4w',names:1,noTime:1,bpm:60},cap:'C-Dur: C, E und G'}]},
+ {h:'C, F und G',p:'Mit den Dreiklängen auf C, F und G begleitest du sehr viele Lieder, sie sind die Hauptakkorde von C-Dur. Damit die Hand nicht springen muss, stellt man die Töne um: F-Dur wird zu C, F, A und G-Dur zu H, D, G. Das nennt man Umkehrung. Es bleibt derselbe Akkord, er klingt nur etwas anders gefärbt.',
+  fig:[{score:{R:'C4+E4+G4h C4+F4+A4h | B3+D4+G4h C4+E4+G4h',bpm:72},cap:'C, F, G und zurück zu C, ohne dass die Hand springt'}],
+  tip:'Drück alle Tasten eines Akkords genau gleichzeitig und gleich stark. Im Modus „Warten“ geht es erst weiter, wenn alle Töne liegen.'}
+ ]},
+{before:'Für Elise',id:'i-auftakt',title:'Der Auftakt',
+ text:'Manche Stücke fangen nicht auf der Eins an, sondern ein bisschen davor.',
+ page:[
+ {h:'Musik vor der Eins',p:'Beginnt ein Stück mit ein paar Tönen vor dem ersten vollen Takt, heißt dieser unvollständige Anfang Auftakt. Der erste Taktstrich markiert die erste richtige Eins.',
+  fig:[{score:{R:'G4q | C5q C5q D5q E5q | C5h.',pickup:1,bpm:88,click:1},cap:'Ein Viertel Auftakt am Anfang, dafür nur drei Viertel im letzten Takt'}]},
+ {h:'Zählen',p:'Vor dem Auftakt zählst du im Kopf den Takt an. Steht ein Viertel Auftakt in einem 4/4-Takt, zählst du „1, 2, 3“ und spielst auf der „4“. Im Modus „Im Takt“ zählt die App vor, danach beginnst du direkt mit dem Auftakt.'},
+ {h:'Der Ausgleich am Ende',p:'Oft ist dafür der letzte Takt um genauso viel kürzer. Auftakt und Schlusstakt ergeben zusammen einen ganzen Takt.'}
+ ]}
+];
+for(const pg of INFO){const i=L.findIndex(l=>l.title===pg.before);if(i<0)continue;const {before,...rest}=pg;L.splice(i,0,{...rest,ch:L[i].ch,info:true})}
+{let k=0,n=0;L.forEach(l=>{if(!l.id){k++;l.id='l'+k}if(!l.info)l.no=++n})}
 /* Ab der Lektion „Töne aushalten“ wird die Notenlänge standardmäßig geprüft */
-{const hi=L.findIndex(l=>l.id==='halten');L.forEach((l,i)=>{if(i>=hi&&!l.quiz&&l.hold===undefined)l.hold=true})}
-const LB=L.length;
+{const hi=L.findIndex(l=>l.id==='halten');L.forEach((l,i)=>{if(i>=hi&&!l.quiz&&!l.info&&l.hold===undefined)l.hold=true})}
+const LB=L.length,LBN=L.filter(l=>!l.info).length;
 /* ---------- Aufwärmen ---------- */
 const WX=[
 {id:'w-lockern',title:'Hände lockern',
@@ -700,7 +868,7 @@ function lessonOf(pc){
  return {ch:5,id:'u'+pc.id,title:pc.title,piece:pc,bpm:pc.bpm,hold:true,hands:hs.includes('R')?'R':'L',
   text:`${pc.bars.length+1} Takte · ${keyName(pc)} · ${pc.beats}/${pc.beatType}-Takt · ${pc.notes.length} Noten.${pc.hasRep?' Wiederholungen werden einmal durchgespielt, nicht wiederholt.':''} Fang mit einer Hand im Modus „Warten“ an und lass die App die andere Hand spielen.`};
 }
-function syncLessons(){L.splice(LB);for(const pc of MY)L.push(lessonOf(pc));L.forEach((l,i)=>l.no=i+1)}
+function syncLessons(){L.splice(LB);for(const pc of MY)L.push(lessonOf(pc));let n=0;L.forEach(l=>{if(!l.info)l.no=++n})}
 syncLessons();
 const saveMy=()=>{try{localStorage.setItem(MYKEY,JSON.stringify(MY));return true}catch(e){return false}};
 async function importFile(f){
@@ -720,7 +888,7 @@ async function importFile(f){
 /* ---------- Speicher ---------- */
 const KEY='klavierschule-v1';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
-const P=Object.assign({stars:{},best:{},days:[],sec:0,set:{}},load());
+const P=Object.assign({stars:{},best:{},days:[],sec:0,set:{},read:{}},load());
 const set=Object.assign({vol:80,midiEcho:true,lat:0,micSens:70,pcLab:true,names:false,help:true,metro:true,acc:true,view:'score',tempo:{},holdL:{}},P.set);
 if(!set.holdL)set.holdL={};
 P.set=set;
@@ -753,8 +921,8 @@ function warmLes(stp){
  return {...ex,R:h.includes('R')?ex.R:null,L:h.includes('L')?ex.L:null,hands:h,hsuf:h==='R'?', rechte Hand':h==='L'?', linke Hand':''};
 }
 function renderStats(){
- const tot=L.slice(0,LB).reduce((a,l)=>a+(P.stars[l.id]||0),0),st=streak(),min=Math.round(P.sec/60);
- $('#stats').innerHTML=`<span><b>${tot}</b> von ${LB*3} Sternen</span><span><b>${st}</b> ${st===1?'Tag':'Tage'} in Folge</span><span><b>${min}</b> min geübt</span>`;
+ const tot=L.slice(0,LB).reduce((a,l)=>a+(l.info?0:P.stars[l.id]||0),0),st=streak(),min=Math.round(P.sec/60);
+ $('#stats').innerHTML=`<span><b>${tot}</b> von ${LBN*3} Sternen</span><span><b>${st}</b> ${st===1?'Tag':'Tage'} in Folge</span><span><b>${min}</b> min geübt</span>`;
 }
 
 /* ---------- Klang ---------- */
@@ -1074,7 +1242,7 @@ function buildX(s){
  G.X=t=>{if(t<=ts[0])return xs[0]+(t-ts[0])*slope;if(t>=ts[n])return xs[n]+(t-ts[n])*slope;let lo=0,hi=n;while(hi-lo>1){const m=(lo+hi)>>1;if(ts[m]<=t)lo=m;else hi=m}return xs[lo]+(xs[hi]-xs[lo])*(t-ts[lo])/(ts[hi]-ts[lo])};
 }
 function layout(){
- const s=S.song,el=$('#stage'),W=el.clientWidth,H=el.clientHeight;if(!W||!H||!s||S.les.loose)return;
+ const s=S.song,el=$('#stage'),W=el.clientWidth,H=el.clientHeight;if(!W||!H||!s||S.les.loose||S.les.info)return;
  const quiz=!!S.les.quiz,grand=s.hs.length===2,cl=s.clefs||{R:'T',L:'B'};
  /* Platz über und unter den Systemen nach dem Tonumfang des Stücks */
  const clefOf=h=>cl[h]||(h==='R'?'T':'B'),ext=h=>{const d=s.notes.filter(n=>n.h===h).map(n=>n.dg);const c=clefOf(h),tl=c==='T'?38:26,bl=c==='T'?30:18;return d.length?[(Math.max(...d)-tl)/2,(bl-Math.min(...d))/2]:[0,0]};
@@ -1112,8 +1280,8 @@ function drawStatic(){
  svgO.setAttribute('viewBox',`0 0 ${W} ${H}`);svgO.style.width=W+'px';svgO.innerHTML=o;
  holdL.setAttribute('viewBox',`0 0 ${W} ${H}`);holdL.style.width=W+'px';
 }
-function drawMoving(){
- const s=S.song,{sp,off,H,staves,quiz}=G,X=G.X,items=[],add=(x,v)=>items.push([x,v]);
+function scoreItems(s){
+ const {sp,off,H,staves,quiz}=G,X=G.X,items=[],add=(x,v)=>items.push([x,v]);
  const ys=Object.values(staves),y1=Math.min(...ys.map(v=>v.top)),y2=Math.max(...ys.map(v=>v.top))+4*sp;
  if(!quiz){
   for(const tb of barTimes(s)){const bx=G.barX.get(rT(tb))??X(tb);add(bx,`<line class="bl" x1="${bx}" x2="${bx}" y1="${y1}" y2="${y2}"/>`)}
@@ -1150,6 +1318,10 @@ function drawMoving(){
   const x1=X(o.t)+off+.75*sp,x2=X(n.t)+off-.75*sp,y=staffY(n.dg,n.h)+dy*.6*sp;
   if(x2>x1)add(x1,`<path class="tie" stroke-width="${.16*sp}" d="M${x1} ${y}Q${(x1+x2)/2} ${y+dy*sp} ${x2} ${y}"/>`);
  }
+ return items;
+}
+function drawMoving(){
+ const s=S.song,{H}=G,items=scoreItems(s);
  const CW=2000,ch=[];
  for(const [x,v] of items){const k=Math.max(0,Math.floor(x/CW));(ch[k]=ch[k]||[]).push(v)}
  svgN.innerHTML=ch.map((c,k)=>c?`<svg data-k="${k}" style="left:${k*CW}px;width:${CW}px;overflow:visible" viewBox="${k*CW} 0 ${CW} ${H}" aria-hidden="true">${c.join('')}</svg>`:'').join('');
@@ -1229,6 +1401,94 @@ function updateMarks(){
  setTargets(tg);
 }
 
+/* ---------- Kleine Notenbeispiele für die Erklärseiten ----------
+   Nutzt denselben Notensatz wie die Lektionen, nur ohne Bewegung. */
+function miniScore(spec){
+ const s=buildSong({R:spec.R,L:spec.L,time:spec.time,key:spec.key,pickup:spec.pickup});
+ const keep=[G,S.song,S.mode,set.names];
+ try{
+  S.song=s;S.mode='wait';set.names=!!spec.names;
+  const sp=10,grand=s.hs.length===2,clefOf=h=>h==='R'?'T':'B';
+  const ext=h=>{const d=s.notes.filter(n=>n.h===h).map(n=>n.dg);const c=clefOf(h),tl=c==='T'?38:26,bl=c==='T'?30:18;return d.length?[(Math.max(...d)-tl)/2,(bl-Math.min(...d))/2]:[0,0]};
+  const fing=s.notes.some(n=>n.f),maxN=Math.max(1,...s.events.map(e=>e.ns.length)),nmB=spec.names?3.4+maxN*1.15:0;
+  let above,below,gap=0;
+  if(grand){const r=ext('R'),q=ext('L');above=clamp(r[0]+(fing?4.4:2.4),2.4,10);below=clamp(q[1]+2.4,2.4,10);gap=clamp(6+Math.max(0,r[1]-1)+Math.max(0,q[0]-1),6,13)}
+  else{const e=ext(s.hs[0]);above=clamp(e[0]+(fing?4.4:2.4),2.4,10);below=Math.max(clamp(e[1]+2.4,2.4,10),nmB)}
+  const H=(above+4+(grand?gap+4:0)+below)*sp,staves={};
+  if(grand){staves.R={clef:'T',top:above*sp};staves.L={clef:'B',top:(above+4+gap)*sp}}
+  else{const h=s.hs[0];staves[h]={clef:clefOf(h),top:above*sp}}
+  const ks=Math.abs(s.key||0),acc0=s.notes.some(n=>n.t<1e-6&&n.acc);
+  G={W:0,H,sp,staves,grand,quiz:false,ks,panel:0,L:((spec.noTime?3.6:6.2)+ks*.95+(acc0?1.3:0))*sp,off:2.1*sp,playX:0};
+  buildX(s);
+  const W=G.X(s.len)+1.4*sp;let a='';
+  for(const h in staves){
+   const st=staves[h],bot=st.top+4*sp;
+   for(let i=0;i<5;i++){const y=st.top+i*sp;a+=`<line class="sl" x1="0" x2="${W}" y1="${y}" y2="${y}"/>`}
+   a+=`<text class="clef" x="${.8*sp}" y="${bot}" font-size="${4*sp}">${st.clef==='T'?'\u{1D11E}':'\u{1D122}'}</text>`;
+   if(ks){const t=s.key>0?'#':'b',A=ACC[t];KS[st.clef][t].slice(0,ks).forEach((dg,i)=>{a+=`<text class="clef" x="${(3.55+i*.95)*sp}" y="${staffY(dg,h)+A[2]*sp}" font-size="${4*sp}">${A[0]}</text>`})}
+   if(!spec.noTime){const x=(5.4+ks*.95)*sp;a+=`<text class="tsig" x="${x}" y="${st.top+sp}" font-size="${2.9*sp}">${s.tsN}</text><text class="tsig" x="${x}" y="${st.top+3*sp}" font-size="${2.9*sp}">${s.tsD}</text>`}
+  }
+  if(grand)a+=`<line class="bl" x1="${.3*sp}" x2="${.3*sp}" y1="${staves.R.top}" y2="${staves.L.top+4*sp}"/><path d="M${.3*sp} ${staves.R.top}h-${.15*sp}v${staves.L.top+4*sp-staves.R.top}h${.15*sp}" class="brace" stroke-width="${.35*sp}"/>`;
+  const body=scoreItems(s).map(v=>v[1]).join('').replace(/ id="e\d+"/g,'');
+  return {svg:`<svg class="mini" viewBox="${grand?-.6*sp:0} 0 ${W+(grand?.6*sp:0)} ${H}" width="${W+(grand?.6*sp:0)}" height="${H}" role="img" aria-label="Notenbeispiel">${a}${body}</svg>`,song:s};
+ }finally{[G,S.song,S.mode,set.names]=keep}
+}
+function miniKb(o){
+ const ww=26,wh=88,bw=16,bh=54,wx={};let x=0,a='',b='';
+ for(let m=o.from;m<=o.to;m++)if(!isB(m)){wx[m]=x;x+=ww}
+ const lab=m=>o.mark&&o.mark[m]!=null?o.mark[m]:isB(m)?'':o.names==='all'?nm(m):o.names==='c'&&m%12===0?nmo(m):'';
+ for(let m=o.from;m<=o.to;m++){
+  const on=!!(o.mark&&o.mark[m]!=null),t=lab(m);
+  if(!isB(m)){a+=`<rect class="mkw${on?' on':''}" x="${wx[m]+.5}" y=".5" width="${ww-1}" height="${wh}" rx="3"/>`;if(t)a+=`<text class="mkl${on?' on':''}" x="${wx[m]+ww/2}" y="${wh-9}">${esc(t)}</text>`}
+  else{const bx=wx[m-1]+ww-bw/2;b+=`<rect class="mkb${on?' on':''}" x="${bx}" y=".5" width="${bw}" height="${bh}" rx="2"/>`;if(t)b+=`<text class="mkl bl" x="${bx+bw/2}" y="${bh-8}" style="font-size:9px">${esc(t)}</text>`}
+ }
+ return `<svg class="mini" viewBox="0 0 ${x+1} ${wh+1}" width="${x+1}" height="${wh+1}" role="img" aria-label="Klaviatur">${a}${b}</svg>`;
+}
+function miniHands(){
+ const fw=22,g=5,hgt={1:42,2:70,3:78,4:72,5:56},pt=96,pw=5*fw+4*g;let o='';
+ const hand=(x0,order,label)=>{
+  o+=`<rect class="mhand" x="${x0-4}" y="${pt}" width="${pw+8}" height="58" rx="22"/>`;
+  order.forEach((f,i)=>{
+   const thumb=f===1,x=x0+i*(fw+g)+(thumb?(i===0?-10:10):0),h=hgt[f],y=pt-h+(thumb?34:12);
+   o+=`<rect class="mhand" x="${x}" y="${y}" width="${fw}" height="${h}" rx="${fw/2}"/><circle class="mhn" cx="${x+fw/2}" cy="${y+fw/2+2}" r="9.5"/><text class="mht" x="${x+fw/2}" y="${y+fw/2+2.5}">${f}</text>`;
+  });
+  o+=`<text class="mhc" x="${x0+pw/2}" y="${pt+80}">${label}</text>`;
+ };
+ hand(16,[5,4,3,2,1],'linke Hand');hand(16+pw+56,[1,2,3,4,5],'rechte Hand');
+ const W=16+2*pw+56+16;
+ return `<svg class="mini" viewBox="0 0 ${W} ${pt+88}" width="${W}" height="${pt+88}" role="img" aria-label="Fingernummern beider Hände">${o}</svg>`;
+}
+const infoPlays=[];
+function figHTML(f){
+ return `<div class="fig">${f.map(it=>{
+  let v='';
+  if(it.kb)v=miniKb(it.kb);
+  else if(it.hands)v=miniHands();
+  else if(it.score){const r=miniScore(it.score);v=r.svg;infoPlays.push({song:r.song,bpm:it.score.bpm||80,click:!!it.score.click});v+=`<button class="sec play" data-play="${infoPlays.length-1}">▶ Anhören</button>`}
+  return `<figure>${v}${it.cap?`<figcaption>${esc(it.cap)}</figcaption>`:''}</figure>`;
+ }).join('')}</div>`;
+}
+function renderInfo(){
+ const l=S.les;infoPlays.length=0;
+ let h=l.page.map(b=>`<div class="blk">${b.h?`<h2>${b.h}</h2>`:''}${b.p?`<p>${b.p}</p>`:''}${b.fig?figHTML(b.fig):''}${b.tip?`<p class="tip">${b.tip}</p>`:''}</div>`).join('');
+ const nx=L[S.li+1];
+ h+=`<div class="next"><button class="pri" id="infoNext">${!nx?'Weiter':nx.info?'Weiter: '+esc(nx.title):'Weiter zur Lektion: '+esc(nx.title)}</button></div>`;
+ $('#info').innerHTML=h;$('#main').scrollTop=0;
+}
+let infoBusy=0;
+function playInfo(i,btn){
+ const p=infoPlays[i];if(!p)return;ensureAudio();if(!ctx)return;
+ const spb=60/p.bpm,t0=ctx.currentTime+.12,s=p.song;
+ for(const n of s.notes){if(n.tieFrom!=null)continue;let d=n.d,k=n;while(k.tieTo!=null){k=s.notes[k.tieTo];d+=k.d}voice(n.m,.6,t0+n.t*spb).stop(t0+(n.t+d)*spb*.97+.05)}
+ if(p.click){const bars=new Set(barTimes(s).map(rT));bars.add(0);for(let b=0;b<s.len-1e-6;b++)click(t0+b*spb,bars.has(rT(b))&&!(s.pickup&&b<s.pickup))}
+ const ms=(s.len*spb+.6)*1000;btn.disabled=true;btn.textContent='♪ spielt …';
+ clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.disabled=false;btn.textContent='▶ Anhören'},ms);
+}
+$('#info').addEventListener('click',e=>{
+ const b=e.target.closest('[data-play]');if(b){playInfo(+b.dataset.play,b);return}
+ if(e.target.id==='infoNext')openLesson(S.li+1);
+});
+
 /* ---------- Wasserfall ---------- */
 const cv=$('#fall');let col={};
 function readColors(){
@@ -1265,6 +1525,7 @@ function resetPlay(){
  if(!S.song)return;
  if(S.les.quiz){startQuiz();return}
  if(S.les.loose){looseReset();return}
+ if(S.les.info)return;
  for(const n of S.song.notes){n.st=0;n.hold=undefined}
  holdMap.clear();relList.length=0;S.short=0;S.est=0;S.lastDone=null;S.v=0;
  S.state='idle';S.stepI=nextActive(0);S.hit.clear();S.ok=0;S.wrong=0;S.curI=-1;
@@ -1282,7 +1543,7 @@ function hint(){
  h.hidden=!h.textContent;
 }
 function start(){
- ensureAudio();if(S.les.quiz||S.les.loose)return;
+ ensureAudio();if(S.les.quiz||S.les.loose||S.les.info)return;
  if(S.state==='done'||S.state==='idle')resetPlay();
  if(S.mode==='rhythm'){const ci=S.song.pickup?S.song.bpb-S.song.pickup:S.song.bpb;S.clock=-ci}
  else if(S.mode==='listen')S.clock=-.6;
@@ -1292,6 +1553,7 @@ function start(){
  $('#play').textContent='Pause';hint();updateMarks();
 }
 function togglePlay(){
+ if(S.les.info)return;
  if(S.les.quiz){startQuiz();return}
  if(S.les.loose){looseToggle();return}
  if(S.state==='play'){S.state='pause';$('#play').textContent='Weiter';hint()}
@@ -1349,7 +1611,7 @@ function tick(now){
   const cnt=$('#count');
   if(S.clock<0&&S.mode==='rhythm'){const ci=S.song.pickup?S.song.bpb-S.song.pickup:S.song.bpb;cnt.textContent=Math.floor(S.clock+ci)+1;cnt.classList.add('show')}else cnt.classList.remove('show');
  }
- if(S.song&&G&&!S.les.loose){
+ if(S.song&&G&&!S.les.loose&&!S.les.info){
   /* Im Warte-Modus gleitet die Anzeige zügig nach, statt zu springen */
   const diff=S.clock-S.disp;
   if(S.mode==='wait'&&S.state==='play'&&diff>0)S.disp=Math.min(S.clock,S.disp+Math.max(fdt*speed(),diff*(1-Math.exp(-fdt/.18))));
@@ -1362,6 +1624,7 @@ function tick(now){
 }
 function onInput(m,src){
  if(!S.song||!$('#setDlg').hidden||!$('#res').hidden)return;
+ if(S.les.info)return;
  if(S.les.quiz){quizInput(m);return}
  if(S.les.loose){if(S.state==='done')warmNext();else if(S.state==='idle')looseToggle();return}
  if(S.mode==='listen')return;
@@ -1572,25 +1835,28 @@ function renderCourse(){
  CH.forEach((c,ci)=>{
   if(ci===5){h+=`<h3>Eigene Noten<span>${c}</span></h3><div class="imp"><button class="sec" id="impBtn">Stück importieren</button><input type="file" id="impFile" hidden><p class="small" id="impMsg">MusicXML-Datei (.musicxml, .xml oder .mxl), zum Beispiel aus MuseScore.</p></div><ol>`}
   else h+=`<h3>Kapitel ${ci+1}<span>${c}</span></h3><ol>`;
-  L.forEach((l,i)=>{if(l.ch!==ci)return;const st=P.stars[l.id]||0;
-   h+=`<li><button class="les${S.wi<0&&S.li===i?' on':''}" data-i="${i}"><span class="no${st?' done':''}">${l.piece?'♪':i+1}</span><span>${esc(l.title)}${l.quiz?'<small>Notenquiz</small>':''}${l.piece?`<small>${esc(keyName(l.piece))}</small>`:''}</span><span class="stars" aria-label="${st} von 3 Sternen">${stars(st)}</span></button></li>`});
+  L.forEach((l,i)=>{if(l.ch!==ci)return;
+   if(l.info){const rd=!!P.read[l.id];h+=`<li><button class="les${S.wi<0&&S.li===i?' on':''}" data-i="${i}"><span class="no inf${rd?' done':''}">${rd?'✓':'i'}</span><span>${esc(l.title)}<small>Neu: kurz erklärt</small></span><span></span></button></li>`;return}
+   const st=P.stars[l.id]||0;
+   h+=`<li><button class="les${S.wi<0&&S.li===i?' on':''}" data-i="${i}"><span class="no${st?' done':''}">${l.piece?'♪':l.no}</span><span>${esc(l.title)}${l.quiz?'<small>Notenquiz</small>':''}${l.piece?`<small>${esc(keyName(l.piece))}</small>`:''}</span><span class="stars" aria-label="${st} von 3 Sternen">${stars(st)}</span></button></li>`});
   h+='</ol>';
  });
  $('#course').innerHTML=h;
 }
 function renderHead(){
  const l=S.les,w=S.wi>=0;
- $('#where').textContent=w?`Aufwärmen · Schritt ${S.wi+1} von ${S.wSteps.length}`:l.piece?`Meine Stücke · ${l.piece.src}`:`Kapitel ${l.ch+1}: ${CH[l.ch]} · Lektion ${l.no} von ${LB}`;
+ $('#where').textContent=w?`Aufwärmen · Schritt ${S.wi+1} von ${S.wSteps.length}`:l.piece?`Meine Stücke · ${l.piece.src}`:l.info?`Kapitel ${l.ch+1}: ${CH[l.ch]} · Neu: kurz erklärt`:`Kapitel ${l.ch+1}: ${CH[l.ch]} · Lektion ${l.no} von ${LBN}`;
  $('#delRow').hidden=!l.piece;
  $('#ttl').textContent=l.title+(l.hsuf||'');$('#txt').textContent=l.text;
- $('#hstars').hidden=w;if(!w)$('#hstars').innerHTML=stars(P.stars[l.id]||0);
+ $('#hstars').hidden=w||!!l.info;if(!w&&!l.info)$('#hstars').innerHTML=stars(P.stars[l.id]||0);
  $('#wSkip').hidden=$('#wEnd').hidden=!w;
  renderBanner();
 }
 function renderBanner(){$('#wBan').hidden=!(set.warmAsk!==false&&S.wi<0&&!warmOk()&&P.warmSkip!==today())}
 function segSet(id,v){for(const b of document.querySelectorAll('#'+id+' button'))b.classList.toggle('on',b.dataset.v===v)}
 function syncControls(){
- const l=S.les,lo=!!l.loose,q=!!l.quiz||lo;
+ const l=S.les,lo=!!l.loose,q=!!l.quiz||lo||!!l.info;
+ $('#main').classList.toggle('infoMode',!!l.info);if(!l.info)$('#info').innerHTML='';
  for(const id of ['gMode','gHand','gTempo','gView','gOpt'])$('#'+id).hidden=q;
  $('#loose').hidden=!lo;
  if(!q){
@@ -1614,9 +1880,10 @@ function loadLes(l){
  clearInterval(looseT);
  S.les=l;S.state='idle';S.quiz=null;$('#res').hidden=true;
  for(const m of [...held.keys()])noteOff(m);
- if(l.loose){
+ if(l.loose||l.info){
   S.song={hs:['R'],notes:[],events:[],steps:[],len:1,minDur:4,bpb:4,unit:4,pickup:0,lo:60,hi:71};
   pcBase=60;buildKeys(48,83);
+  if(l.info&&!P.read[l.id]){P.read[l.id]=1;save()}
  }else if(l.quiz){
   const ps=l.quiz.pool.map(p=>pitch(p).m),lo=Math.floor(Math.min(...ps)/12)*12,hi=Math.max(Math.ceil((Math.max(...ps)+1)/12)*12-1,lo+23);
   pcBase=lo;buildKeys(lo,hi);
@@ -1633,7 +1900,7 @@ function loadLes(l){
   buildKeys(Math.max(21,lo),Math.min(108,hi));
  }
  renderHead();renderCourse();syncControls();
- if(l.loose)looseReset();else if(l.quiz)startQuiz();else{layout();resetPlay()}
+ if(l.info)renderInfo();else if(l.loose)looseReset();else if(l.quiz)startQuiz();else{layout();resetPlay()}
  $('#course').classList.remove('open');
 }
 
@@ -1693,7 +1960,7 @@ $('#lat').value=set.lat;latT();$('#lat').oninput=e=>{set.lat=+e.target.value;lat
 let resetArm=false;
 $('#resetBtn').onclick=e=>{
  if(!resetArm){resetArm=true;e.target.textContent='Wirklich alles löschen?';setTimeout(()=>{resetArm=false;e.target.textContent='Fortschritt zurücksetzen'},4000);return}
- P.stars={};P.best={};P.days=[];P.sec=0;P.warm=null;P.warmSkip=null;save();renderStats();renderCourse();renderHead();resetArm=false;e.target.textContent='Fortschritt gelöscht';
+ P.stars={};P.best={};P.days=[];P.sec=0;P.warm=null;P.warmSkip=null;P.read={};save();renderStats();renderCourse();renderHead();resetArm=false;e.target.textContent='Fortschritt gelöscht';
 };
 
 addEventListener('visibilitychange',()=>{if(document.hidden&&S.state==='play'){S.state='pause';$('#play').textContent='Weiter';hint()}});
@@ -1740,7 +2007,8 @@ pinDots();
 
 readColors();renderStats();updateInput();
 const hm=location.hash.match(/^#lektion-(\d+)$/);
-let first=hm?+hm[1]-1:L.findIndex(l=>!(P.stars[l.id]>0));if(first<0)first=0;
+let first=hm?+hm[1]-1:L.findIndex(l=>!l.info&&!(P.stars[l.id]>0));if(first<0)first=0;
+if(!hm)while(first>0&&L[first-1].info&&!P.read[L[first-1].id])first--;
 const wantWarm=location.hash==='#aufwaermen';
 openLesson(first);
 if(wantWarm)openWarm(0);
