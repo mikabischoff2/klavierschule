@@ -24,7 +24,7 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{height:100%}
+html,body{height:100%;overscroll-behavior:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;display:grid;grid-template-rows:auto minmax(0,1fr)}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -73,7 +73,9 @@ h1{font:700 clamp(28px,3.2vw,40px)/1.05 "Bodoni Moda",Georgia,serif;letter-spaci
 .tog input{accent-color:var(--ink);width:16px;height:16px;margin:0}
 .tog:has(input:checked){border-color:var(--ink)}
 input[type=range]{accent-color:var(--ink);width:140px;height:28px}
-.stage{position:relative;flex:1 1 auto;min-height:240px;background:var(--paper);border-top:1px solid var(--line);overflow:hidden}
+.stage{position:relative;flex:1 1 auto;min-height:240px;background:var(--paper);border-top:1px solid var(--line);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage.fallv{touch-action:none}
+.stage.looking{cursor:grabbing}
 .sheet,#fall{position:absolute;inset:0;width:100%;height:100%}
 .sheet svg{position:absolute;left:0;top:0;height:100%;overflow:visible}
 #lines,#over{width:100%}
@@ -292,6 +294,7 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
    <div class="grp" id="gTempo"><label class="lab" for="tempo">Tempo <b id="tempoTxt">100 %</b></label><input type="range" id="tempo" min="30" max="200" step="5" value="100"></div>
    <div class="grp" id="gOpt">
     <label class="tog" id="tMetro"><input type="checkbox" id="oMetro">Metronom</label>
+    <label class="tog" id="tVor" title="Aus: Die Noten laufen nur im Tempo durch. Die App spielt nichts vor und bewertet nichts, du kannst einfach mitspielen."><input type="checkbox" id="oVor">Vorspielen</label>
     <label class="tog"><input type="checkbox" id="oNames">Notennamen</label>
     <label class="tog" id="tHelp"><input type="checkbox" id="oHelp">Tastenhilfe</label>
     <label class="tog" id="tAcc"><input type="checkbox" id="oAcc">Begleitung</label>
@@ -1242,6 +1245,7 @@ function buildX(s){
  G.lin=lin;G.barX=new Map();
  for(let i=1;i<ts.length;i++)if(bs.has(ts[i]))G.barX.set(ts[i],lin?xs[i]+G.off-Math.min(2.1*sp,.47*(xs[i]-xs[i-1])):xs[i]);
  const slope=w(1),n=ts.length-1;
+ G.T=x=>{if(x<=xs[0])return ts[0]+(x-xs[0])/slope;if(x>=xs[n])return ts[n]+(x-xs[n])/slope;let lo=0,hi=n;while(hi-lo>1){const m=(lo+hi)>>1;if(xs[m]<=x)lo=m;else hi=m}return ts[lo]+(ts[hi]-ts[lo])*(x-xs[lo])/(xs[hi]-xs[lo])};
  G.X=t=>{if(t<=ts[0])return xs[0]+(t-ts[0])*slope;if(t>=ts[n])return xs[n]+(t-ts[n])*slope;let lo=0,hi=n;while(hi-lo>1){const m=(lo+hi)>>1;if(ts[m]<=t)lo=m;else hi=m}return xs[lo]+(xs[hi]-xs[lo])*(t-ts[lo])/(ts[hi]-ts[lo])};
 }
 function layout(){
@@ -1532,7 +1536,7 @@ function resetPlay(){
  for(const n of S.song.notes){n.st=0;n.hold=undefined}
  holdMap.clear();relList.length=0;S.short=0;S.est=0;S.lastDone=null;S.v=0;
  S.state='idle';S.stepI=nextActive(0);S.hit.clear();S.ok=0;S.wrong=0;S.curI=-1;
- S.clock=0;S.disp=0;S.sched=0;
+ S.clock=0;S.disp=0;S.sched=0;S.look=null;
  $('#play').textContent='Start';$('#count').classList.remove('show');
  updateMarks();progText();hint();
 }
@@ -1540,7 +1544,8 @@ function hint(){
  const h=$('#hint');
  if(S.les.quiz)h.textContent=S.state==='quiz'?'Drück die passende Taste':'';
  else if(S.les.loose)h.textContent=S.state==='idle'?'Drück „Los“ oder eine beliebige Taste':S.state==='lpause'?'Pause':S.state==='done'?'Fertig. Weiter mit „Weiter“ oder einer beliebigen Taste':'';
- else if(S.state==='idle')h.textContent=S.mode==='wait'?'Spiel die erste Note, um zu beginnen':S.mode==='rhythm'?'Start drücken: ein Takt wird vorgezählt':'Start drücken und zuhören';
+ else if(S.look!=null&&S.state!=='play')h.textContent='Vorschau · Doppeltippen springt zurück';
+ else if(S.state==='idle')h.textContent=S.mode==='wait'?'Spiel die erste Note, um zu beginnen':S.mode==='rhythm'?'Start drücken: ein Takt wird vorgezählt':quiet()?'Start drücken: Die Noten laufen im Tempo durch, nichts wird bewertet':'Start drücken und zuhören';
  else if(S.state==='pause')h.textContent='Pause: Leertaste zum Weiterspielen';
  else h.textContent='';
  h.hidden=!h.textContent;
@@ -1548,7 +1553,8 @@ function hint(){
 function start(){
  ensureAudio();if(S.les.quiz||S.les.loose||S.les.info)return;
  if(S.state==='done'||S.state==='idle')resetPlay();
- if(S.mode==='rhythm'){const ci=S.song.pickup?S.song.bpb-S.song.pickup:S.song.bpb;S.clock=-ci}
+ S.look=null;
+ if(S.mode==='rhythm'||quiet()){const ci=S.song.pickup?S.song.bpb-S.song.pickup:S.song.bpb;S.clock=-ci}
  else if(S.mode==='listen')S.clock=-.6;
  else S.clock=Math.min(0,S.clock);
  S.disp=S.clock;S.sched=S.clock;S.state='play';S.lastT=performance.now();
@@ -1560,15 +1566,16 @@ function togglePlay(){
  if(S.les.quiz){startQuiz();return}
  if(S.les.loose){looseToggle();return}
  if(S.state==='play'){S.state='pause';$('#play').textContent='Weiter';hint()}
- else if(S.state==='pause'){S.state='play';S.lastT=performance.now();$('#play').textContent='Pause';hint()}
+ else if(S.state==='pause'){S.look=null;S.state='play';S.lastT=performance.now();$('#play').textContent='Pause';hint()}
  else start();
 }
+const quiet=()=>S.mode==='listen'&&set.vorsp===false;
 function schedule(upto){
  const s=S.song,b=speed(),now=ctx?ctx.currentTime:0;
  for(const st of s.steps){
   if(st.t<S.sched-1e-9||st.t>=upto)continue;
   for(const j of st.ns){
-   const n=s.notes[j];if(isAct(n)||n.tie||n.t<S.clock-.25)continue;
+   const n=s.notes[j];if(isAct(n)||n.tie||n.t<S.clock-.25||quiet())continue;
    const when=now+Math.max(0,(n.t-S.clock)/b),dur=(n.sd||n.d)/b;
    if(ctx&&(set.acc||S.mode==='listen')){voice(n.m,.62,when).stop(when+dur*.96);if(mic)appNotes.push({m:n.m,s:when,e:when+dur+.25})}
    const dl=Math.max(0,(when-now)*1000);
@@ -1612,12 +1619,13 @@ function tick(now){
   if(S.mode!=='wait')updateCur();
   if(S.clock>S.song.len+.4&&(S.mode!=='wait'||!pending()))finish();
   const cnt=$('#count');
-  if(S.clock<0&&S.mode==='rhythm'){const ci=S.song.pickup?S.song.bpb-S.song.pickup:S.song.bpb;cnt.textContent=Math.floor(S.clock+ci)+1;cnt.classList.add('show')}else cnt.classList.remove('show');
+  if(S.clock<0&&(S.mode==='rhythm'||quiet())){const ci=S.song.pickup?S.song.bpb-S.song.pickup:S.song.bpb;cnt.textContent=Math.floor(S.clock+ci)+1;cnt.classList.add('show')}else cnt.classList.remove('show');
  }
  if(S.song&&G&&!S.les.loose&&!S.les.info){
   /* Im Warte-Modus gleitet die Anzeige zügig nach, statt zu springen */
   const diff=S.clock-S.disp;
-  if(S.mode==='wait'&&S.state==='play'&&diff>0)S.disp=Math.min(S.clock,S.disp+Math.max(fdt*speed(),diff*(1-Math.exp(-fdt/.18))));
+  if(S.state!=='play'&&S.look!=null)S.disp=S.look;
+  else if(S.mode==='wait'&&S.state==='play'&&diff>0)S.disp=Math.min(S.clock,S.disp+Math.max(fdt*speed(),diff*(1-Math.exp(-fdt/.18))));
   else S.disp=S.clock;
   if(!G.quiz){const tx=G.playX-(G.X(S.disp)+G.off);svgN.style.transform=`translateX(${tx}px)`;drawHold(tx);
    const k0=Math.floor((-tx-400)/G.CW),k1=Math.floor((-tx+G.W+400)/G.CW),vk=k0+':'+k1;
@@ -1869,6 +1877,8 @@ function syncControls(){
   $('#tempo').value=Math.round(S.tempo*100);$('#tempoTxt').textContent=`${Math.round(S.tempo*100)} % · ${Math.round(l.bpm*S.tempo)} BPM`;
   $('#tMetro').hidden=S.mode==='wait';
  }
+ $('#tVor').hidden=q||S.mode!=='listen';$('#oVor').checked=set.vorsp!==false;
+ $('#stage').classList.toggle('fallv',set.view==='fall');
  $('#oMetro').checked=set.metro;$('#oNames').checked=set.names;$('#oHelp').checked=set.help;$('#oAcc').checked=set.acc;$('#oHold').checked=S.hold;
  $('#tHold').hidden=q||S.mode==='listen';
  $('#restart').hidden=q;
@@ -1934,9 +1944,39 @@ $('#restart').onclick=()=>resetPlay();
 const modeLayout=()=>{if(S.song&&G&&!S.les.quiz&&!S.les.loose&&G.lin!==(S.mode!=='wait'))layout()};
 $('#mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.v;syncControls();modeLayout();resetPlay()};
 $('#hand').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.hands=b.dataset.v;const act=S.song.notes.filter(isAct).map(n=>n.m);if(act.length)pcBase=Math.floor(Math.min(...act)/12)*12;labelKeys();syncControls();resetPlay()};
+/* Durch die Noten blättern, solange nicht gespielt wird: wischen/ziehen, Mausrad oder Trackpad.
+   Doppeltippen springt zurück an die eigene Stelle. */
+const canLook=()=>!!(S.song&&G&&S.les&&!S.les.quiz&&!S.les.loose&&!S.les.info&&S.state!=='play'&&$('#res').hidden);
+function lookBy(dx,dy){
+ const cur=S.look!=null?S.look:S.disp;let t;
+ if(!cv.hidden)t=cur+dy/(cv.clientHeight/(3.4*bps()));
+ else t=G.T(G.X(cur)-dx);
+ const was=S.look;S.look=clamp(t,Math.min(0,S.clock)-1,S.song.len);
+ if(was==null)hint();
+}
+{
+ const st=$('#stage'),drag={id:null,x:0,y:0};
+ st.addEventListener('pointerdown',e=>{if(!canLook()||(e.pointerType==='mouse'&&e.button!==0))return;drag.id=e.pointerId;drag.x=e.clientX;drag.y=e.clientY});
+ st.addEventListener('pointermove',e=>{
+  if(e.pointerId!==drag.id)return;
+  if(!canLook()){drag.id=null;return}
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!st.hasPointerCapture(e.pointerId)){if(Math.abs(dx)+Math.abs(dy)<4)return;try{st.setPointerCapture(e.pointerId)}catch(_){}st.classList.add('looking')}
+  drag.x=e.clientX;drag.y=e.clientY;lookBy(dx,dy);
+ });
+ const end=e=>{if(e.pointerId!==drag.id)return;drag.id=null;st.classList.remove('looking')};
+ st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
+ st.addEventListener('wheel',e=>{
+  if(!canLook())return;e.preventDefault();
+  const d=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?30:1);
+  if(!cv.hidden)lookBy(0,d);else lookBy(-d,0);
+ },{passive:false});
+ st.addEventListener('dblclick',()=>{if(S.look!=null){S.look=null;hint()}});
+}
 $('#view').onclick=e=>{const b=e.target.closest('button');if(!b)return;set.view=b.dataset.v;save();syncControls();layout()};
 $('#tempo').oninput=e=>{S.tempo=+e.target.value/100;set.tempo[S.les.id]=+e.target.value;save();syncControls()};
 $('#oMetro').onchange=e=>{set.metro=e.target.checked;save()};
+$('#oVor').onchange=e=>{set.vorsp=e.target.checked;save();hint()};
 $('#oNames').onchange=e=>{set.names=e.target.checked;save();labelKeys();if(!S.les.quiz){drawMoving()}};
 $('#oHelp').onchange=e=>{set.help=e.target.checked;save();updateMarks()};
 $('#oAcc').onchange=e=>{set.acc=e.target.checked;save()};
