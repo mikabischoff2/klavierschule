@@ -334,6 +334,9 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
  <label for="micSens">Empfindlichkeit <input type="range" id="micSens" min="0" max="100" step="5"></label>
  <div class="meter"><i id="micLvl"></i><b id="micTh"></b></div>
  <p class="small">Der grüne Balken zeigt die Lautstärke, der Strich die Schwelle. Beim Spielen sollte der Balken deutlich über den Strich gehen.</p>
+ <h3>Notenbild</h3>
+ <label class="tog" style="width:fit-content"><input type="checkbox" id="oFing">Fingersatz anzeigen</label>
+ <p class="small">Die kleinen Zahlen an den Noten und auf den Tasten sagen dir, welcher Finger spielt. Schalte sie aus, wenn du die Noten ohne diese Hilfe lesen willst.</p>
  <h3>Klang und Timing</h3>
  <label for="vol">Lautstärke <input type="range" id="vol" min="0" max="100" step="5"></label>
  <label for="lat"><span>Latenzausgleich <b id="latTxt"></b></span><input type="range" id="lat" min="-100" max="250" step="10"></label>
@@ -1018,7 +1021,7 @@ function flashKey(m,c){const e=keyEl[m];if(!e)return;e.classList.remove('okf','b
 function setTargets(list){
  for(const k in keyEl){const e=keyEl[k];e.classList.remove('tgR','tgL');e.querySelector('.fg').textContent=''}
  if(!set.help)return;
- for(const n of list){const e=keyEl[n.m];if(!e)continue;e.classList.add('tg'+n.h);if(n.f)e.querySelector('.fg').textContent=n.f}
+ for(const n of list){const e=keyEl[n.m];if(!e)continue;e.classList.add('tg'+n.h);if(n.f&&set.fing!==false)e.querySelector('.fg').textContent=n.f}
 }
 
 /* ---------- Eingabe ---------- */
@@ -1249,9 +1252,9 @@ function layout(){
  let above,below,gap=0;
  if(grand){const r=ext('R'),l=ext('L');above=clamp(r[0]+4,4.5,10);below=clamp(l[1]+4,4.5,10);gap=clamp(7+Math.max(0,r[1]-1)+Math.max(0,l[0]-1),7,13)}
  else{const e=ext(s.hs[0]);above=quiz?4.5:clamp(e[0]+4,4.5,10);below=quiz?5.5:clamp(e[1]+4,5.5,10)}
- const maxF=quiz?0:Math.max(0,...s.events.map(e=>e.ns.filter(j=>s.notes[j]&&s.notes[j].f&&s.notes[j].h===(grand?'R':s.hs[0])).length));
+ const maxF=quiz||set.fing===false?0:Math.max(0,...s.events.map(e=>e.ns.filter(j=>s.notes[j]&&s.notes[j].f&&s.notes[j].h===(grand?'R':s.hs[0])).length));
  if(maxF>1)above=Math.max(above,2.6+maxF*1.1);
- if(grand&&!quiz){const maxFL=Math.max(0,...s.events.map(e=>e.ns.filter(j=>s.notes[j]&&s.notes[j].f&&s.notes[j].h==='L').length)),l=ext('L');
+ if(grand&&!quiz&&set.fing!==false){const maxFL=Math.max(0,...s.events.map(e=>e.ns.filter(j=>s.notes[j]&&s.notes[j].f&&s.notes[j].h==='L').length)),l=ext('L');
   if(maxFL)below=Math.max(below,Math.max(2.1,l[1]+4.4)+1.3+(maxFL-1)*1.05)}
  const units=above+4+(grand?gap+4:0)+below;
  const hud=30,sp=Math.max(7,Math.min(quiz?22:15,(H-hud-4)/units)),y0=hud+(H-hud-units*sp)/2,staves={};
@@ -1370,11 +1373,11 @@ function evSvg(ev,i,bm,accMap){
   if(nf&&!bm){const v=up?1:-1;for(let q=0;q<nf;q++){const ty=tip+v*q*.8*sp;g+=`<path class="flag" d="M${sx} ${ty}c${.15*sp} ${v*1.2*sp} ${1.35*sp} ${v*1.5*sp} ${.95*sp} ${v*3*sp}c${.15*sp} ${-v*1.1*sp} ${-.6*sp} ${-v*1.6*sp} ${-.95*sp} ${-v*2*sp}z"/>`}}
  }
  const fs=Math.max(12,.95*sp);
- if(ns.some(n=>n.f)&&h==='L'&&S.song.hs.length===2){
+ if(set.fing!==false&&ns.some(n=>n.f)&&h==='L'&&S.song.hs.length===2){
   /* linke Hand im Klaviersystem: Fingersatz unter dem Bassschlüssel, oberster Ton oben */
   const fN=ns.filter(n=>n.f).length,y=Math.max(st.top+6.1*sp+.75*fs,Math.max(...ns.map(n=>staffY(n.dg,h)))+(!up&&!whole?4.4:1.4)*sp+.75*fs);let i=0;
   ns.forEach(n=>{if(n.f){g+=`<text class="fgn" x="${cx}" y="${y+(fN-1-i)*1.08*fs}" font-size="${fs}">${n.f}</text>`;i++}})
- }else if(ns.some(n=>n.f)){const y=Math.min(st.top-2.1*sp,Math.min(...ns.map(n=>staffY(n.dg,h)))-(up&&!whole?4.4:1.4)*sp);ns.forEach((n,k)=>{if(n.f)g+=`<text class="fgn" x="${cx}" y="${y-k*1.08*fs}" font-size="${fs}">${n.f}</text>`})}
+ }else if(set.fing!==false&&ns.some(n=>n.f)){const y=Math.min(st.top-2.1*sp,Math.min(...ns.map(n=>staffY(n.dg,h)))-(up&&!whole?4.4:1.4)*sp);ns.forEach((n,k)=>{if(n.f)g+=`<text class="fgn" x="${cx}" y="${y-k*1.08*fs}" font-size="${fs}">${n.f}</text>`})}
  if(set.names&&!G.quiz){const y=bot+(G.grand&&h==='R'?2.9:3.1)*sp;[...ns].reverse().forEach((n,k)=>{if(!n.tie)g+=`<text class="nm" x="${cx}" y="${y+k*1.08*fs}" font-size="${fs}">${nm(n.m)}</text>`})}
  return [cx,g+'</g>'];
 }
@@ -1405,9 +1408,9 @@ function updateMarks(){
    Nutzt denselben Notensatz wie die Lektionen, nur ohne Bewegung. */
 function miniScore(spec){
  const s=buildSong({R:spec.R,L:spec.L,time:spec.time,key:spec.key,pickup:spec.pickup});
- const keep=[G,S.song,S.mode,set.names];
+ const keep=[G,S.song,S.mode,set.names,set.fing];
  try{
-  S.song=s;S.mode='wait';set.names=!!spec.names;
+  S.song=s;S.mode='wait';set.names=!!spec.names;set.fing=true;
   const sp=10,grand=s.hs.length===2,clefOf=h=>h==='R'?'T':'B';
   const ext=h=>{const d=s.notes.filter(n=>n.h===h).map(n=>n.dg);const c=clefOf(h),tl=c==='T'?38:26,bl=c==='T'?30:18;return d.length?[(Math.max(...d)-tl)/2,(bl-Math.min(...d))/2]:[0,0]};
   const fing=s.notes.some(n=>n.f),maxN=Math.max(1,...s.events.map(e=>e.ns.length)),nmB=spec.names?3.4+maxN*1.15:0;
@@ -1431,7 +1434,7 @@ function miniScore(spec){
   if(grand)a+=`<line class="bl" x1="${.3*sp}" x2="${.3*sp}" y1="${staves.R.top}" y2="${staves.L.top+4*sp}"/><path d="M${.3*sp} ${staves.R.top}h-${.15*sp}v${staves.L.top+4*sp-staves.R.top}h${.15*sp}" class="brace" stroke-width="${.35*sp}"/>`;
   const body=scoreItems(s).map(v=>v[1]).join('').replace(/ id="e\d+"/g,'');
   return {svg:`<svg class="mini" viewBox="${grand?-.6*sp:0} 0 ${W+(grand?.6*sp:0)} ${H}" width="${W+(grand?.6*sp:0)}" height="${H}" role="img" aria-label="Notenbeispiel">${a}${body}</svg>`,song:s};
- }finally{[G,S.song,S.mode,set.names]=keep}
+ }finally{[G,S.song,S.mode,set.names,set.fing]=keep}
 }
 function miniKb(o){
  const ww=26,wh=88,bw=16,bh=54,wx={};let x=0,a='',b='';
@@ -1952,6 +1955,8 @@ $('#midiBtn').onclick=()=>connectMIDI(false);
 $('#micBtn').onclick=()=>toggleMic();
 $('#oEcho').checked=set.midiEcho;$('#oEcho').onchange=e=>{set.midiEcho=e.target.checked;save()};
 $('#oWarmAsk').checked=set.warmAsk!==false;$('#oWarmAsk').onchange=e=>{set.warmAsk=e.target.checked;save();renderBanner()};
+$('#oFing').checked=set.fing!==false;
+$('#oFing').onchange=e=>{set.fing=e.target.checked;save();if(S.les&&!S.les.quiz&&!S.les.loose&&!S.les.info)layout()};
 $('#oPc').checked=set.pcLab;$('#oPc').onchange=e=>{set.pcLab=e.target.checked;save();labelKeys()};
 $('#micSens').value=set.micSens;$('#micSens').oninput=e=>{set.micSens=+e.target.value;save()};
 $('#vol').value=set.vol;$('#vol').oninput=e=>{set.vol=+e.target.value;if(master)master.gain.value=set.vol/100;save()};
