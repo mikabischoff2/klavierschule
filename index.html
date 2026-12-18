@@ -119,7 +119,7 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
 .count{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(64px,12vw,120px)/1 "Bodoni Moda",Georgia,serif;color:var(--felt);pointer-events:none;opacity:0}
 .count.show{opacity:.85}
 .felt{height:7px;background:linear-gradient(180deg,#6d0c16,#b3202e 45%,#7a0f1a);flex:none}
-.kb{position:relative;height:clamp(116px,23vh,200px);background:#0b0b0d;padding:0 0 7px;flex:none}
+.kb{position:relative;height:var(--kbh,clamp(116px,23vh,200px));background:#0b0b0d;padding:0 0 7px;flex:none}
 .keys{position:relative;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 .k{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:12px;line-height:1}
 .k.w{height:100%;background:linear-gradient(180deg,#e9e6de 0,#fbfaf7 18%,#fff 82%,#e4e1d9 100%);border:1px solid #1b1b1d;border-top:0;border-radius:0 0 6px 6px;color:#5c5a55;padding-bottom:9px;z-index:1}
@@ -233,6 +233,23 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
 .mhn{fill:var(--ink)}
 .mht{font:700 12px Inter,system-ui,sans-serif;fill:var(--paper);text-anchor:middle;dominant-baseline:central}
 .mhc{font:500 13px Inter,system-ui,sans-serif;fill:var(--mute);text-anchor:middle}
+.cfull{display:none}
+@media (min-width:861px){
+ .app{grid-template-rows:auto auto auto minmax(240px,1fr) auto auto auto;overflow:auto}
+ .main{display:contents}
+ .course{grid-column:1;grid-row:1/4;contain:size;border-bottom:1px solid var(--line);padding-top:10px}
+ .main>.wban{grid-column:2;grid-row:1;align-self:start}
+ .main>.head{grid-column:2;grid-row:2}
+ .main>.ctl{grid-column:2;grid-row:3}
+ .main>.stage,.main>.info{grid-column:1/-1;grid-row:4}
+ .main>.info{overflow:auto;min-height:0;max-width:none;padding-left:max(16px,2.4vw);padding-right:max(16px,2.4vw)}
+ .main>.info>*{max-width:920px}
+ .main>.felt{grid-column:1/-1;grid-row:5}
+ .main>.kb{grid-column:1/-1;grid-row:6}
+ .main>.kbbar{grid-column:1/-1;grid-row:7}
+ .app.full .course{grid-row:1/-1;z-index:12;box-shadow:10px 0 40px rgba(0,0,0,.25);border-bottom:0}
+ .cfull{display:flex;position:sticky;top:-10px;z-index:3;width:100%;justify-content:center;align-items:center;gap:6px;min-height:34px;margin:0 0 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+}
 @media (max-width:860px){
  .app{grid-template-columns:minmax(0,1fr)}
  #menuBtn{display:inline-flex}
@@ -340,6 +357,8 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
  <h3>Notenbild</h3>
  <label class="tog" style="width:fit-content"><input type="checkbox" id="oFing">Fingersatz anzeigen</label>
  <p class="small">Die kleinen Zahlen an den Noten und auf den Tasten sagen dir, welcher Finger spielt. Schalte sie aus, wenn du die Noten ohne diese Hilfe lesen willst.</p>
+ <div class="row" style="gap:8px 12px;flex-wrap:wrap;align-items:center"><span class="lab">Notengröße</span><div class="seg" id="oZoom" role="group" aria-label="Notengröße"><button data-v="0.85">Klein</button><button data-v="1">Mittel</button><button data-v="1.25">Groß</button><button data-v="1.5">Sehr groß</button></div></div>
+ <p class="small">Bei „Groß“ und „Sehr groß“ wird die Klaviatur auf dem Bildschirm flacher, damit die Noten mehr Höhe bekommen.</p>
  <h3>Klang und Timing</h3>
  <label for="vol">Lautstärke <input type="range" id="vol" min="0" max="100" step="5"></label>
  <label for="lat"><span>Latenzausgleich <b id="latTxt"></b></span><input type="range" id="lat" min="-100" max="250" step="10"></label>
@@ -1450,7 +1469,7 @@ function layout(){
  if(grand&&!quiz&&set.fing!==false){const maxFL=Math.max(0,...s.events.map(e=>e.ns.filter(j=>s.notes[j]&&s.notes[j].f&&s.notes[j].h==='L').length)),l=ext('L');
   if(maxFL)below=Math.max(below,Math.max(2.1,l[1]+4.4)+1.3+(maxFL-1)*1.05)}
  const units=above+4+(grand?gap+4:0)+below;
- const hud=30,sp=Math.max(7,Math.min(quiz?22:15,(H-hud-4)/units)),y0=hud+(H-hud-units*sp)/2,staves={};
+ const hud=30,sp=Math.max(7,Math.min(quiz?22:15*(set.zoom||1),(H-hud-4)/units)),y0=hud+(H-hud-units*sp)/2,staves={};
  if(grand){staves.R={clef:clefOf('R'),top:y0+above*sp};staves.L={clef:clefOf('L'),top:y0+(above+4+gap)*sp}}
  else{const h=s.hs[0];staves[h]={clef:clefOf(h),top:y0+above*sp}}
  const ks=quiz?0:Math.abs(s.key||0),panel=(quiz?4.2:7.4+ks*.95)*sp;
@@ -1669,7 +1688,7 @@ function renderInfo(){
  let h=l.page.map(b=>`<div class="blk">${b.h?`<h2>${b.h}</h2>`:''}${b.p?`<p>${b.p}</p>`:''}${b.fig?figHTML(b.fig):''}${b.tip?`<p class="tip">${b.tip}</p>`:''}</div>`).join('');
  const nx=L[S.li+1];
  h+=`<div class="next"><button class="pri" id="infoNext">${!nx?'Weiter':nx.info?'Weiter: '+esc(nx.title):'Weiter zur Lektion: '+esc(nx.title)}</button></div>`;
- $('#info').innerHTML=h;$('#main').scrollTop=0;
+ $('#info').innerHTML=h;$('#main').scrollTop=0;$('#info').scrollTop=0;
 }
 let infoBusy=0;
 function playInfo(i,btn){
@@ -2037,8 +2056,8 @@ function quizFinish(){
 /* ---------- Oberfläche ---------- */
 function renderCourse(){
  const wOn=S.wi>=0,wOk=warmOk(),both=warmBoth();
- const pl=ensurePlan(),pk=planNext(),pDone=pl.steps.filter(stepDone).length;
- let h='';
+ const pl=ensurePlan(),pk=planNext(),pDone=pl.steps.filter(stepDone).length,full=$('.app').classList.contains('full');
+ let h=`<button class="cfull" id="cFull" aria-expanded="${full}">${full?'▴ Liste verkleinern':'▾ Ganze Liste anzeigen'}</button>`;
  if(pl.steps.length)h+=`<section class="warm" aria-label="Plan für heute"><div class="wt"><b>Heute</b><span class="${pk<0?'ok':''}">${pk<0?'✓ Alles geschafft':pDone+' von '+pl.steps.length}</span></div>
   <ol>${pl.steps.map((st,k)=>{const d=stepDone(st),l=st.id&&lesById(st.id),on=st.k==='warm'?wOn:S.wi<0&&l&&S.les&&S.les.id===l.id;
    const sub=st.k==='warm'?(both?'ca. 3 Minuten':'ca. 5 Minuten'):l?`Lektion ${l.no}${st.k==='rev'&&!l.quiz&&(P.stars[l.id]||0)>=2?' · diesmal im Takt':''}`:'';
@@ -2162,11 +2181,14 @@ function loadLes(l){
  }
  renderHead();renderCourse();syncControls();
  if(l.info)renderInfo();else if(l.loose)looseReset();else if(l.quiz)startQuiz();else{layout();resetPlay()}
- $('#course').classList.remove('open');
+ $('#course').classList.remove('open');$('.app').classList.remove('full');
+ /* In der kleinen Liste zur aktuellen Lektion scrollen */
+ requestAnimationFrame(()=>{const c=$('#course'),on=c.querySelector('.les.on');if(on&&c.clientHeight){const r=on.offsetTop-c.offsetTop;if(r<c.scrollTop||r>c.scrollTop+c.clientHeight-on.offsetHeight)c.scrollTop=Math.max(0,r-c.clientHeight/3)}});
 }
 
 $('#course').addEventListener('click',e=>{
  if(e.target.id==='impBtn'){$('#impFile').value='';$('#impFile').click();return}
+ if(e.target.closest('#cFull')){$('.app').classList.toggle('full');renderCourse();return}
  if(e.target.id==='wStart'){openWarm(0);return}
  if(e.target.id==='pGo'){const k=planNext();if(k>=0)openPlanStep(k);return}
  const pb=e.target.closest('[data-pk]');if(pb){openPlanStep(+pb.dataset.pk);return}
@@ -2187,7 +2209,8 @@ $('#delPiece').onclick=e=>{
  syncLessons();openLesson(Math.min(S.li,L.length-1));
 };
 $('#menuBtn').onclick=()=>$('#course').classList.toggle('open');
-document.addEventListener('pointerdown',e=>{const c=$('#course');if(c.classList.contains('open')&&!c.contains(e.target)&&!e.target.closest('#menuBtn'))c.classList.remove('open')});
+document.addEventListener('pointerdown',e=>{const c=$('#course');if(c.classList.contains('open')&&!c.contains(e.target)&&!e.target.closest('#menuBtn'))c.classList.remove('open');
+ if($('.app').classList.contains('full')&&!c.contains(e.target)){$('.app').classList.remove('full');renderCourse()}});
 $('#play').onclick=()=>togglePlay();
 $('#restart').onclick=()=>resetPlay();
 /* Beim Wechsel zwischen „Warten“ und den Modi nach der Uhr ändern sich die Notenabstände */
@@ -2248,6 +2271,14 @@ $('#oWarmAsk').checked=set.warmAsk!==false;$('#oWarmAsk').onchange=e=>{set.warmA
  if(P.plan&&P.plan.day===today()){const hasW=P.plan.steps.some(x=>x.k==='warm');if(set.warmAsk&&!hasW)P.plan.steps.unshift({k:'warm'});if(!set.warmAsk&&hasW)P.plan.steps=P.plan.steps.filter(x=>x.k!=='warm')}
  save();renderBanner();renderCourse()};
 $('#oPlanAsk').checked=set.planAsk!==false;$('#oPlanAsk').onchange=e=>{set.planAsk=e.target.checked;save();renderBanner()};
+function applyZoom(){
+ const z=set.zoom||1;
+ document.documentElement.style.setProperty('--kbh',z>=1.5?'clamp(84px,13vh,130px)':z>=1.25?'clamp(96px,17vh,160px)':'clamp(116px,23vh,200px)');
+ for(const b of $('#oZoom').children)b.classList.toggle('on',+b.dataset.v===z);
+}
+applyZoom();
+$('#oZoom').onclick=e=>{const b=e.target.closest('button');if(!b)return;set.zoom=+b.dataset.v;save();applyZoom();
+ requestAnimationFrame(()=>{if(S.les&&!S.les.quiz&&!S.les.loose&&!S.les.info)layout()})};
 $('#oFing').checked=set.fing!==false;
 $('#oFing').onchange=e=>{set.fing=e.target.checked;save();if(S.les&&!S.les.quiz&&!S.les.loose&&!S.les.info)layout()};
 $('#oPc').checked=set.pcLab;$('#oPc').onchange=e=>{set.pcLab=e.target.checked;save();labelKeys()};
