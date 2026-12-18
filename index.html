@@ -420,7 +420,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const stars=(n,max=3)=>Array.from({length:max},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<n?'f':''}">${STAR}</svg>`).join('');
 
 /* ---------- Kurs ---------- */
-const CH=['Erste Töne','Rhythmus','Die linke Hand','Tonleiter und Akkorde','Dein erstes Klassikstück','Meine Stücke'];
+const CH=['Erste Töne','Rhythmus','Die linke Hand','Tonleiter und Akkorde','Höher und tiefer','Dein erstes Klassikstück','Meine Stücke'];
 const L=[
 {ch:0,title:'Das C finden',hands:'R',bpm:76,mark:[48,60,72],
  text:'Das C liegt immer direkt links neben den zwei schwarzen Tasten. Das mittlere C (C4) findest du ungefähr in der Mitte deines Klaviers. Spiele es mit dem Daumen der rechten Hand, Finger 1. Im Modus „Warten“ geht es erst weiter, wenn du die richtige Taste triffst.',
@@ -540,22 +540,50 @@ const L=[
  text:'Der Refrain liegt komplett in der C-Lage. Bei „Jin-gle all the way“ kommt eine punktierte Viertel mit Achtel: zähle „1, 2, 3 und 4“. Die linke Hand spielt die App für dich.',
  R:'E4q@3 E4q E4h | E4q E4q E4h | E4q G4q@5 C4q.@1 D4e@2 | E4w@3 | F4q@4 F4q F4q. F4e | F4q E4q E4q E4e E4e | E4q D4q D4q E4q | D4h G4h@5 | E4q@3 E4q E4h | E4q E4q E4h | E4q G4q@5 C4q.@1 D4e@2 | E4w@3 | F4q@4 F4q F4q F4q | F4q E4q E4q E4e E4e | G4q@5 G4q F4q D4q@2 | C4w@1',
  L:'C3w | C3w | C3w | C3w | F3w | C3w | G2w | G2w | C3w | C3w | C3w | C3w | F3w | C3w | G2w | C3w'},
-{ch:4,title:'Notenquiz: beide Schlüssel',quiz:{pool:['C3','D3','E3','F3','G3','A3','B3','C4','D4','E4','F4','G4','A4','B4','C5'],n:15,grand:1},
+{ch:4,id:'oben-g',title:'Höher hinauf: G bis D',hands:'R',bpm:76,names:1,mark:[67,74],
+ text:'Jetzt wandert die rechte Hand nach oben: Daumen auf das G auf der zweiten Linie, der kleine Finger landet auf dem D auf der vierten Linie. Unter den Noten stehen diesmal die Namen. Schau trotzdem zuerst auf die Note und prüf erst dann mit dem Namen.',
+ R:'G4q@1 A4q@2 B4q@3 C5q@4 | D5w@5 | D5q@5 C5q@4 B4q@3 A4q@2 | G4w@1 | G4q@1 B4q@3 A4q@2 C5q@4 | B4q@3 D5q@5 C5h@4 | B4q@3 A4q@2 B4q@3 C5q@4 | D5h@5 G4h@1'},
+{ch:4,id:'oben-c',title:'Das hohe C bis G',hands:'R',bpm:76,names:1,mark:[72,79],
+ text:'Noch eine Lage höher: Der Daumen liegt auf dem hohen C im dritten Zwischenraum, eine Oktave über dem mittleren C. Von dort reichen die Finger bis zum G über der obersten Linie. Das Muster kennst du aus „Fünf Finger: C bis G“, nur eben oben.',
+ R:'C5q@1 D5q@2 E5q@3 F5q@4 | G5w@5 | G5q@5 F5q@4 E5q@3 D5q@2 | C5w@1 | C5q@1 E5q@3 D5q@2 F5q@4 | E5q@3 G5q@5 F5h@4 | E5q@3 D5q@2 E5q@3 C5q@1 | G5h@5 C5h@1'},
+{ch:4,id:'quiz-oben',title:'Notenquiz: obere Hälfte',quiz:{pool:['G4','A4','B4','C5','D5','E5','F5','G5'],n:16},
+ text:'Jetzt ohne Namen: Erkenne die Töne vom G auf der zweiten Linie bis zum G über dem System. Tipp: Die Zwischenräume heißen von unten nach oben F, A, C, E.'},
+{ch:4,id:'oben-unten',title:'Oben und unten',hands:'R',bpm:80,
+ text:'Dieselbe kleine Melodie zweimal: erst in der Mitte, dann eine Oktave höher. Achte darauf, wie sich die Noten verändern: Was unten auf einer Linie stand, steht eine Oktave höher in einem Zwischenraum. Zwischen den Teilen springt die ganze Hand, nicht nur ein Finger.',
+ R:'C4q@1 E4q@3 G4h@5 | F4q@4 D4q@2 C4h@1 | C5q@1 E5q@3 G5h@5 | F5q@4 D5q@2 C5h@1 | E4q@3 F4q G4q E4q | D4w@2 | E5q@3 F5q G5q E5q | C5w@1'},
+{ch:4,id:'freude-hoch',title:'Götterfunken eine Oktave höher',hands:'R',bpm:84,
+ text:'Die Melodie kennst du schon, jetzt steht sie eine Oktave höher und ohne Namen. Lies die Noten, statt dich auf dein Gedächtnis zu verlassen. Der Daumen liegt auf dem hohen C.',
+ R:'E5q@3 E5q F5q@4 G5q@5 | G5q F5q E5q D5q@2 | C5q@1 C5q D5q E5q | E5q. D5e D5h | E5q E5q F5q G5q | G5q F5q E5q D5q | C5q C5q D5q E5q | D5q. C5e C5h'},
+{ch:4,id:'tief-c',title:'Tief unten: C bis G links',hands:'L',bpm:76,names:1,mark:[36,43],
+ text:'Die linke Hand rutscht eine Oktave tiefer: der kleine Finger auf das tiefe C, der Daumen auf das G auf der untersten Linie. Die Töne darunter bekommen Hilfslinien. Die Namen stehen wieder unter den Noten.',
+ L:'C2q@5 D2q@4 E2q@3 F2q@2 | G2w@1 | G2q@1 F2q@2 E2q@3 D2q@4 | C2w@5 | C2q@5 E2q@3 D2q@4 F2q@2 | E2q@3 G2q@1 F2h@2 | E2q@3 D2q@4 E2q@3 C2q@5 | G2h@1 C2h@5'},
+{ch:4,id:'quiz-unten',title:'Notenquiz: tiefe Töne',quiz:{pool:['C2','D2','E2','F2','G2','A2','B2','C3'],n:16},
+ text:'Erkenne die tiefen Töne jetzt ohne Namen. Tipp: Das G sitzt auf der untersten Linie, darunter geht es mit Hilfslinien weiter bis zum tiefen C.'},
+{ch:4,id:'bass-lagen',title:'Bass in zwei Lagen',hands:'L',bpm:80,
+ text:'Dasselbe Muster erst in der vertrauten Lage, dann eine Oktave tiefer. Auch im Bass wechselt eine Note eine Oktave weiter zwischen Linie und Zwischenraum: Das C im zweiten Zwischenraum wird zum tiefen C auf der zweiten Hilfslinie.',
+ L:'C3q@5 E3q@3 G3h@1 | G3q@1 E3q@3 C3h@5 | C2q@5 E2q@3 G2h@1 | G2q@1 E2q@3 C2h@5 | C3q@5 E3q@3 D3q@4 F3q@2 | E3w@3 | C2q@5 E2q@3 D2q@4 F2q@2 | C2w@5'},
+{ch:4,id:'quiz-alle',title:'Notenquiz: alle Lagen',quiz:{pool:['C2','D2','E2','F2','G2','A2','B2','C3','D3','E3','F3','G3','A3','B3','C4','D4','E4','F4','G4','A4','B4','C5','D5','E5','F5','G5','A5'],n:20,grand:1},
+ text:'Jetzt kommt alles durcheinander, vom tiefen C unter dem Bassschlüssel bis zum hohen A über dem Violinschlüssel. Lass dir Zeit: erst den Schlüssel ansehen, dann Linie oder Zwischenraum, dann von einem Wegweiser aus zählen.'},
+{ch:4,id:'glocken',title:'Abschluss: Glockenspiel',hands:'RL',bpm:84,
+ text:'Zum Abschluss spielen beide Hände in den neuen Lagen: rechts oben um das hohe C, links ganz unten um das tiefe C. Neu ist das hohe A auf der Hilfslinie über dem System: In Takt 6 rutscht die rechte Hand dafür eine Taste höher. Übe zuerst jede Hand allein.',
+ R:'E5q@3 G5q@5 E5q@3 C5q@1 | D5q@2 F5q@4 D5h@2 | E5q@3 G5q@5 E5q@3 C5q@1 | D5q@2 E5q@3 C5h@1 | G5q@5 F5q@4 E5q@3 D5q@2 | F5q@3 G5q@4 A5h@5 | G5q@4 F5q@3 E5q@2 D5q@1 | C5w@1',
+ L:'C2h@5 G2h@1 | G2w@1 | C2h@5 G2h@1 | G2h@1 C2h@5 | C2h@5 E2h@3 | F2w@2 | G2w@1 | C2w@5'},
+{ch:5,title:'Notenquiz: beide Schlüssel',quiz:{pool:['C3','D3','E3','F3','G3','A3','B3','C4','D4','E4','F4','G4','A4','B4','C5'],n:15,grand:1},
  text:'Jetzt gemischt, vom C3 bis zum C5. Schau zuerst auf den Schlüssel, dann auf die Linie. Das mittlere C kann in beiden Systemen stehen, hier steht es oben auf seiner Hilfslinie.'},
-{ch:4,id:'quizkreuze',title:'Notenquiz: Kreuze',quiz:{pool:['C#4','D#4','F#4','G#4','A#4','C4','D4','F4','G4','A4'],n:15},
+{ch:5,id:'quizkreuze',title:'Notenquiz: Kreuze',quiz:{pool:['C#4','D#4','F#4','G#4','A#4','C4','D4','F4','G4','A4'],n:15},
  text:'Ein Kreuz ♯ vor der Note heißt: einen Halbton höher, also die schwarze Taste rechts daneben. Fis ist die schwarze Taste zwischen F und G, Cis die zwischen C und D. Schau genau hin, ob vor der Note ein Kreuz steht.'},
-{ch:4,id:'kanon',title:'Kanon in D (Pachelbel)',hands:'RL',bpm:60,key:2,
+{ch:5,id:'kanon',title:'Kanon in D (Pachelbel)',hands:'RL',bpm:60,key:2,
  text:'Die berühmte Bassmelodie von Pachelbel wiederholt sich immer wieder: D, A, H, Fis, G, D, G, A. Darüber spielt die rechte Hand lange, absteigende Töne. Neu sind zwei Kreuze vorne, D-Dur: Jedes F ist hier ein Fis und jedes C ein Cis.',
  R:'F#5h E5h | D5h C#5h | B4h A4h | B4h C#5h | D5h C#5h | B4h A4h | G4h F#4h | G4h E4h | F#4w',
  L:'D3h A2h | B2h F#2h | G2h D2h | G2h A2h | D3h A2h | B2h F#2h | G2h D2h | G2h A2h | D3w'},
-{ch:4,id:'menuett',title:'Menuett in G (Petzold)',hands:'R',bpm:84,time:[3,4],key:1,
+{ch:5,id:'menuett',title:'Menuett in G (Petzold)',hands:'R',bpm:84,time:[3,4],key:1,
  text:'Lange Bach zugeschrieben, heute Christian Petzold: eines der bekanntesten Anfängerstücke. 3/4-Takt, G-Dur mit Fis als Vorzeichen. Die Achtel laufen gleichmäßig, die Viertel danach ganz ruhig. Hier die ersten acht Takte der rechten Hand.',
  R:'D5q@5 G4e@1 A4e@2 B4e@3 C5e@4 | D5q@5 G4q@1 G4q@1 | E5q@5 C5e@1 D5e@2 E5e@3 F#5e@4 | G5q@5 G4q@1 G4q@1 | C5q@4 D5e@5 C5e@4 B4e@3 A4e@2 | B4q@3 C5e@4 B4e@3 A4e@2 G4e@1 | F#4q@2 G4e@1 A4e@2 B4e@3 G4e@1 | A4h.@2'},
-{ch:4,id:'praeludium',title:'Präludium in C (Bach)',hands:'R',bpm:66,
+{ch:5,id:'praeludium',title:'Präludium in C (Bach)',hands:'R',bpm:66,
  text:'Der Anfang von Bachs Präludium C-Dur aus dem Wohltemperierten Klavier, vereinfacht: Jeder Takt ist ein gebrochener Akkord, den das Original zweimal in Sechzehnteln spielt, hier einmal in Achteln. Die zwei tiefen Töne am Taktanfang gehören der linken Hand, die spielt zuerst die App.',
  R:'Rq G4e C5e E5e G4e C5e E5e | Rq A4e D5e F5e A4e D5e F5e | Rq G4e D5e F5e G4e D5e F5e | Rq G4e C5e E5e G4e C5e E5e | Rq A4e E5e A5e A4e E5e A5e | Rq F#4e A4e D5e F#4e A4e D5e | Rq G4e D5e G5e G4e D5e G5e | Rq E4e G4e C5e E4e G4e C5e | E4+G4+C5w',
  L:'C4e E4e Rq Rh | C4e D4e Rq Rh | B3e D4e Rq Rh | C4e E4e Rq Rh | C4e E4e Rq Rh | C4e D4e Rq Rh | B3e D4e Rq Rh | B3e C4e Rq Rh | C3w'},
-{ch:4,title:'Für Elise',hands:'R',bpm:72,time:[3,4],pickup:1,
+{ch:5,title:'Für Elise',hands:'R',bpm:72,time:[3,4],pickup:1,
  text:'Der berühmte Anfang von Beethovens „Für Elise“, vereinfacht und mit doppelten Notenwerten (Achtel statt Sechzehntel). Es beginnt mit einem Auftakt. Das Dis, also D mit Kreuz, ist die schwarze Taste rechts neben dem D. Die linke Hand spielt zuerst die App.',
  R:'E5e@5 D#5e@4 | E5e@5 D#5e@4 E5e@5 B4e@2 D5e@4 C5e@3 | A4q@1 Re C4e@1 E4e@2 A4e@3 | B4q@4 Re E4e@1 G#4e@2 B4e@3 | C5q@4 Re E4e@1 E5e@5 D#5e@4 | E5e@5 D#5e@4 E5e@5 B4e@2 D5e@4 C5e@3 | A4q@1 Re C4e@1 E4e@2 A4e@3 | B4q@4 Re E4e@1 C5e@4 B4e@3 | A4h.@2',
  L:'Rq | Rh. | A2e E3e A3e Rq. | E2e E3e G#3e Rq. | A2e E3e A3e Rq. | Rh. | A2e E3e A3e Rq. | E2e E3e G#3e Rq. | A2e E3e A3e Rq.'}
@@ -564,6 +592,29 @@ const L=[
    Jeweils vor der Lektion, in der etwas Neues zum ersten Mal vorkommt. Hier wird nichts gespielt,
    die Beispiele lassen sich aber anhören. */
 const INFO=[
+{before:'Höher hinauf: G bis D',id:'i-oben',title:'Die obere Hälfte des Violinschlüssels',
+ text:'Bisher hat die rechte Hand vor allem zwischen dem mittleren C und dem A gespielt. Jetzt geht es nach oben.',
+ page:[
+ {h:'Neue Wegweiser',p:'Zwei Töne helfen dir beim Orientieren: das hohe C im dritten Zwischenraum, genau eine Oktave über dem mittleren C, und das hohe G über der obersten Linie.',
+  fig:[{score:{R:'C4h C5h | G4h G5h',names:1,noTime:1,bpm:72},cap:'Mittleres C und hohes C, G und hohes G'}]},
+ {h:'Linien und Zwischenräume',p:'Die vier Zwischenräume heißen von unten nach oben F, A, C, E, wie das englische Wort „face“ (Gesicht). Die fünf Linien heißen E, G, H, D, F.',
+  fig:[{score:{R:'F4q A4q C5q E5q | E4q G4q B4q D5q | F5w',names:1,bpm:80},cap:'Erst die Zwischenräume, dann die Linien'}]},
+ {h:'Eine Oktave höher',p:'Spielst du einen Ton eine Oktave höher, wechselt die Note zwischen Linie und Zwischenraum: Das E auf der untersten Linie wird zum E im obersten Zwischenraum, das G auf der zweiten Linie zum G über dem System.',
+  fig:[{score:{R:'E4h E5h | G4h G5h',names:1,noTime:1,bpm:72}}]},
+ {h:'Über dem System',p:'Noch höher bekommt die Note wieder eine Hilfslinie, so wie das mittlere C unten. Das hohe A sitzt auf der ersten Hilfslinie über dem System.',
+  fig:[{score:{R:'G5h A5h',names:1,noTime:1,bpm:72}}],
+  tip:'In den ersten zwei Lektionen stehen die Namen unter den Noten. Danach kommt ein Quiz ohne Namen, dann wird mit den neuen Tönen gespielt.'}
+ ]},
+{before:'Tief unten: C bis G links',id:'i-unten',title:'Tiefe Töne im Bassschlüssel',
+ text:'Auch die linke Hand bekommt neuen Platz: unter dem Bassschlüssel.',
+ page:[
+ {h:'Unter dem System',p:'Das G auf der untersten Linie kennst du schon. Darunter geht es mit Hilfslinien weiter: das F direkt unter der Linie, das E auf der ersten Hilfslinie, das D darunter und das tiefe C auf der zweiten Hilfslinie.',
+  fig:[{score:{L:'G2q F2q E2q D2q | C2w',names:1,bpm:80},cap:'Vom G auf der untersten Linie hinunter zum tiefen C'}]},
+ {h:'Linien und Zwischenräume im Bass',p:'Die Linien im Bassschlüssel heißen von unten nach oben G, H, D, F, A, die Zwischenräume A, C, E, G.',
+  fig:[{score:{L:'G2q B2q D3q F3q | A2q C3q E3q G3q | A3w',names:1,bpm:80},cap:'Erst die Linien, dann die Zwischenräume'}]},
+ {h:'Drei C',p:'Das C im zweiten Zwischenraum (C3) kennst du. Eine Oktave tiefer steht das tiefe C (C2) auf der zweiten Hilfslinie unter dem System, eine Oktave höher das mittlere C (C4) auf der Hilfslinie darüber.',
+  fig:[{score:{L:'C2h C3h | C4w',names:1,noTime:1,bpm:72}}]}
+ ]},
 {before:'Das C finden',id:'i-start',title:'Willkommen am Klavier',
  text:'Bevor es losgeht: ein kurzer Blick auf die Tasten und darauf, wie die App funktioniert. Hier musst du noch nichts spielen.',
  page:[
@@ -1073,7 +1124,7 @@ const MYKEY='klavierschule-stuecke';
 let MY=[];try{MY=JSON.parse(localStorage.getItem(MYKEY)||'[]')}catch(e){MY=[]}
 function lessonOf(pc){
  const hs=['R','L'].filter(h=>pc.notes.some(a=>a[5]===h));
- return {ch:5,id:'u'+pc.id,title:pc.title,piece:pc,bpm:pc.bpm,hold:true,hands:hs.includes('R')?'R':'L',
+ return {ch:6,id:'u'+pc.id,title:pc.title,piece:pc,bpm:pc.bpm,hold:true,hands:hs.includes('R')?'R':'L',
   text:`${pc.bars.length+1} Takte · ${keyName(pc)} · ${pc.beats}/${pc.beatType}-Takt · ${pc.notes.length} Noten.${pc.hasRep?' Wiederholungen werden einmal durchgespielt, nicht wiederholt.':''}${pc.from==='midi'?' Aus einer MIDI-Datei umgewandelt: Notenwerte sind auf Sechzehntel gerundet, Auftakte und Fingersätze fehlen.':''} Fang mit einer Hand im Modus „Warten“ an und lass die App die andere Hand spielen.`};
 }
 function syncLessons(){L.splice(LB);for(const pc of MY)L.push(lessonOf(pc));let n=0;L.forEach(l=>{if(!l.info)l.no=++n})}
@@ -1215,11 +1266,13 @@ function buildKeys(lo,hi){
  for(const e of document.querySelectorAll('#keys .k'))keyEl[+e.dataset.m]=e;
  labelKeys();
 }
+/* Notennamen: in Einführungslektionen an, bis man sie dort selbst ausschaltet */
+const namesOn=()=>S.les&&S.les.names&&!S.les.info?S.namesL!==false:set.names;
 function labelKeys(){
  const mark=new Set((S.les&&S.les.mark)||[]);
  for(const k in keyEl){
   const m=+k,e=keyEl[m];
-  const showName=(m%12===0&&!isB(m))||mark.has(m)||(set.names&&!(S.les&&S.les.quiz));
+  const showName=(m%12===0&&!isB(m))||mark.has(m)||(namesOn()&&!(S.les&&S.les.quiz));
   e.querySelector('.nm').textContent=showName?(m%12===0||mark.has(m)?nmo(m):nm(m)):'';
   const off=m-pcBase;
   e.querySelector('.pc').textContent=set.pcLab&&off>=0&&off<KEYMAP.length?KEYLAB[KEYMAP[off]]:'';
@@ -1590,7 +1643,7 @@ function evSvg(ev,i,bm,accMap){
   const fN=ns.filter(n=>n.f).length,y=Math.max(st.top+6.1*sp+.75*fs,Math.max(...ns.map(n=>staffY(n.dg,h)))+(!up&&!whole?4.4:1.4)*sp+.75*fs);let i=0;
   ns.forEach(n=>{if(n.f){g+=`<text class="fgn" x="${cx}" y="${y+(fN-1-i)*1.08*fs}" font-size="${fs}">${n.f}</text>`;i++}})
  }else if(set.fing!==false&&ns.some(n=>n.f)){const y=Math.min(st.top-2.1*sp,Math.min(...ns.map(n=>staffY(n.dg,h)))-(up&&!whole?4.4:1.4)*sp);ns.forEach((n,k)=>{if(n.f)g+=`<text class="fgn" x="${cx}" y="${y-k*1.08*fs}" font-size="${fs}">${n.f}</text>`})}
- if(set.names&&!G.quiz){const y=bot+(G.grand&&h==='R'?2.9:3.1)*sp;[...ns].reverse().forEach((n,k)=>{if(!n.tie)g+=`<text class="nm" x="${cx}" y="${y+k*1.08*fs}" font-size="${fs}">${nm(n.m)}</text>`})}
+ if(namesOn()&&!G.quiz){const yl=Math.max(...ns.map(n=>staffY(n.dg,h))),y=Math.max(bot+(G.grand&&h==='R'?2.9:3.1)*sp,yl+1.25*sp+.75*fs);[...ns].reverse().forEach((n,k)=>{if(!n.tie)g+=`<text class="nm" x="${cx}" y="${y+k*1.08*fs}" font-size="${fs}">${nm(n.m)}</text>`})}
  return [cx,g+'</g>'];
 }
 function curStep(){
@@ -2069,7 +2122,7 @@ function renderCourse(){
   <button class="pri" id="wStart">${wOn?'Von vorn beginnen':wOk?'Nochmal aufwärmen':'Aufwärmen starten'}</button>
   <ol>${WX.map((w,i)=>{const d=warmDid(w.id),on=wOn&&S.les.id===w.id;return `<li><button class="les${on?' on':''}" data-w="${w.id}"><span class="no${d?' done':''}">${d?'✓':i+1}</span><span>${esc(w.title)}</span></button></li>`}).join('')}</ol></section>`;
  CH.forEach((c,ci)=>{
-  if(ci===5){h+=`<h3>Eigene Noten<span>${c}</span></h3><div class="imp"><button class="sec" id="impBtn">Stück importieren</button><input type="file" id="impFile" hidden><p class="small" id="impMsg">MuseScore (.mscz, .mscx), MusicXML (.musicxml, .xml, .mxl) oder MIDI (.mid).</p></div><ol>`}
+  if(ci===6){h+=`<h3>Eigene Noten<span>${c}</span></h3><div class="imp"><button class="sec" id="impBtn">Stück importieren</button><input type="file" id="impFile" hidden><p class="small" id="impMsg">MuseScore (.mscz, .mscx), MusicXML (.musicxml, .xml, .mxl) oder MIDI (.mid).</p></div><ol>`}
   else h+=`<h3>Kapitel ${ci+1}<span>${c}</span></h3><ol>`;
   L.forEach((l,i)=>{if(l.ch!==ci)return;
    if(l.info){const rd=!!P.read[l.id];h+=`<li><button class="les${S.wi<0&&S.li===i?' on':''}" data-i="${i}"><span class="no inf${rd?' done':''}">${rd?'✓':'i'}</span><span>${esc(l.title)}<small>Neu: kurz erklärt</small></span><span></span></button></li>`;return}
@@ -2146,7 +2199,7 @@ function syncControls(){
  }
  $('#tVor').hidden=q||S.mode!=='listen';$('#oVor').checked=set.vorsp!==false;
  $('#stage').classList.toggle('fallv',set.view==='fall');
- $('#oMetro').checked=set.metro;$('#oNames').checked=set.names;$('#oHelp').checked=set.help;$('#oAcc').checked=set.acc;$('#oHold').checked=S.hold;
+ $('#oMetro').checked=set.metro;$('#oNames').checked=namesOn();$('#oHelp').checked=set.help;$('#oAcc').checked=set.acc;$('#oHold').checked=S.hold;
  $('#tHold').hidden=q||S.mode==='listen';
  $('#restart').hidden=q;
  const fall=set.view==='fall'&&!q;cv.hidden=!fall;$('#sheet').hidden=fall||lo;
@@ -2158,7 +2211,7 @@ function openLesson(i){
 }
 function loadLes(l){
  clearInterval(looseT);
- S.les=l;S.state='idle';S.quiz=null;$('#res').hidden=true;
+ S.les=l;S.namesL=undefined;S.state='idle';S.quiz=null;$('#res').hidden=true;
  for(const m of [...held.keys()])noteOff(m);
  if(l.loose||l.info){
   S.song={hs:['R'],notes:[],events:[],steps:[],len:1,minDur:4,bpb:4,unit:4,pickup:0,lo:60,hi:71};
@@ -2250,7 +2303,7 @@ $('#view').onclick=e=>{const b=e.target.closest('button');if(!b)return;set.view=
 $('#tempo').oninput=e=>{S.tempo=+e.target.value/100;set.tempo[S.les.id]=+e.target.value;save();syncControls()};
 $('#oMetro').onchange=e=>{set.metro=e.target.checked;save()};
 $('#oVor').onchange=e=>{set.vorsp=e.target.checked;save();ensureAudio();hint()};
-$('#oNames').onchange=e=>{set.names=e.target.checked;save();labelKeys();if(!S.les.quiz){drawMoving()}};
+$('#oNames').onchange=e=>{if(S.les&&S.les.names)S.namesL=e.target.checked;else{set.names=e.target.checked;save()}labelKeys();if(!S.les.quiz){drawMoving()}};
 $('#oHelp').onchange=e=>{set.help=e.target.checked;save();updateMarks()};
 $('#oAcc').onchange=e=>{set.acc=e.target.checked;save()};
 $('#oHold').onchange=e=>{S.hold=e.target.checked;set.holdL[S.les.id]=S.hold;save();resetPlay()};
