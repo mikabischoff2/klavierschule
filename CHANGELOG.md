@@ -1,0 +1,59 @@
+# Änderungsverlauf der Klavierschule
+
+Jede Version liegt als Commit auf GitHub. Hier steht, was sich geändert hat und warum, also was Mika sich jeweils gewünscht hat.
+
+## 30. November 2026 – Start
+- Eigene Web-App zum Klavierlernen, ähnlich wie bekannte Lern-Apps, für das iPad zusammen mit dem E-Piano.
+- Hosting als `index.html` über GitHub Pages.
+
+## 1. Dezember – Eingabe
+- Mikrofonerkennung empfindlicher und schneller, weil sie Töne zu langsam und zu selten erkannte.
+- Verbindung per MIDI über USB-Kabel (USB-B-Druckerkabel ans E-Piano), das Mikrofon bleibt als Ersatz.
+
+## 2. Dezember – Eigene Noten
+- MusicXML-Import, mit Korrekturen für geteilte Stimmen und abgeschnittene Noten.
+- Fehler behoben: Beim Mikrofon wurde ein Ton doppelt erkannt.
+
+## 3. Dezember – Bedienung
+- Zugangscode beim Öffnen (eine Zahlenfolge).
+- Der Modus „Warten“ läuft flüssiger: Die App passt das Tempo an.
+- Das Tempo geht jetzt bis 200 %.
+- Prüfung, ob Töne lang genug gehalten werden. Sie ist abschaltbar und erst ab späteren Kapiteln an.
+
+## 7. Dezember – Mehr Inhalt
+- Mehr Lektionen pro Kapitel (19 neue).
+- Aufwärm-Routine vor dem Üben.
+
+## 8. Dezember – Gleichmäßiger Lauf
+- „Im Takt“ lief mal schneller, mal langsamer. Jetzt sind die Abstände zeitproportional, und das Notenbild läuft gleichmäßig.
+
+## 14. Dezember – Sanftere Übergänge
+- Zwischenlektionen vor „Götterfunken mit Bass“, weil der Sprung zu beiden Händen zu groß war.
+- Erklärseiten („Neu: kurz erklärt“) bei jedem neuen Thema, mit Notenbeispielen zum Anhören.
+
+## 16.–17. Dezember – Notenbild
+- Fingersatz abschaltbar.
+- Notenbild durchblättern, wenn gerade nicht gespielt wird.
+- Bei „Anhören“ kann das Stück still durchlaufen, ohne Bewertung.
+- Fehler behoben: Die App blieb zweihändig hängen. Nach dem stillen Durchlauf fehlte der Ton. Akkorde wurden falsch erkannt.
+
+## 17.–18. Dezember – Mehr Dateiformate
+- Import von MuseScore-Dateien (.mscz, .mscx) und MIDI-Dateien.
+
+## 18. Dezember – Plan und Aufbau
+- Tagesplan: Aufwärmen, zwei Wiederholungen, dann die nächste neue Lektion. Er setzt bewusst etwas vor dem letzten Stand an, damit man nicht selbst entscheiden muss.
+- Breiteres Notenfeld und einstellbare Notengröße, weil das Notenfeld zu klein war.
+- Neues Kapitel „Höher und tiefer“: obere und untere Lagen, erst mit Notennamen, dann Quiz, dann Übung.
+- Umbau des ganzen Kurses nach einer recherchierten idealen Reihenfolge, dazu eine Pedal-Lektion.
+
+## 22. Dezember – Buch, Ausdruck, Timing
+- Das Buch „Alfreds Klavierschule für Erwachsene 1“ (S. 8–104) eingescannt und ausgewertet. Zuerst entstand ein eigener Buchteil.
+- Danach wurden Kurs und Buch zu einem Kurs zusammengeführt (14 Kapitel, 135 Lektionen). Die Reihenfolge folgt dem Kurs, die Stärken des Buchs sind eingebaut:
+  - Intervalle bis zur Oktave, G7, Hauptdreiklänge, Blues
+  - G- und F-Dur, Moll, Synkopen, Triolen
+- Gemeinfreie Lieder sind mit eigener Begleitung drin. Buch-eigene und geschützte Stücke sind durch eigene Übungen ersetzt.
+- Haltebögen, Triolen, Lautstärkezeichen, Staccato, Akzente und Fermaten im Notenbild.
+- Erklärseiten neu gestaltet: Sie stehen neben der Liste statt darunter, als Karten mit größeren Bildern und Tipp-Kästen.
+- „Anhören“ auf den Erklärseiten zuverlässiger, weil der Ton oft fehlte.
+- Problem im Takt: Noten wurden erst gegen Ende erkannt. Ursache war ein zu hoher Latenzausgleich. Neu ist eine Timing-Messung (Kapitel 1), die den Ausgleich automatisch einstellt.
+- Ab jetzt lädt Claude Änderungen direkt auf GitHub hoch.
