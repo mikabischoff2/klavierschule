@@ -19,7 +19,7 @@ Eine Web-App zum Klavierlernen, die im Browser läuft. Gedacht ist sie fürs iPa
 
 ## So geht's los
 
-1. Öffne die App im Browser, am besten auf dem iPad.
+1. Öffne die App im Browser, am besten auf dem iPad. Beim Start fragt sie nach einem Zugangscode. Den bekommst du von Mika.
 2. Verbinde dein E-Piano per USB-Kabel. Auf dem iPad brauchst du dafür einen Browser mit Web-MIDI-Unterstützung, denn Safari selbst kann kein MIDI. Ohne Kabel hört die App über das Mikrofon zu, das ist aber weniger genau.
 3. Mach in Kapitel 1 einmal die Timing-Messung. Danach rechnet die App die Verzögerung deines Aufbaus heraus.
 4. Folge dem Tagesplan oder such dir links eine Lektion aus.
