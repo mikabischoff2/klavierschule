@@ -42,9 +42,6 @@ button{cursor:pointer}
 .course{background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:14px 12px 24px}
 .course h3{font-size:13px;font-weight:600;color:var(--mute);margin:16px 8px 6px}
 .course h3 span{display:block;color:var(--ink);font:500 18px/1.2 "Bodoni Moda",Georgia,serif;margin-top:2px}
-.course h2.bsec{font-size:13px;font-weight:600;color:var(--mute);margin:26px 8px 4px;padding-top:14px;border-top:2px solid var(--line)}
-.course h2.bsec span{display:block;color:var(--ink);font:500 21px/1.2 "Bodoni Moda",Georgia,serif;margin-top:2px}
-.course .bnote{margin:0 8px 4px}
 .course ol{list-style:none;margin:0;padding:0}
 .les{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:44px;padding:6px 8px;border:0;background:transparent;border-radius:10px;text-align:left;font-size:15px}
 .les:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
@@ -85,6 +82,8 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
 .mv{position:absolute;left:0;top:0;height:100%;will-change:transform}
 .tie{fill:none;stroke:var(--ink)}
 .tpl{fill:var(--ink);font-style:italic;font-weight:600}
+.artc{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.dyn{fill:var(--ink);font:italic 700 16px "Bodoni Moda",Georgia,serif}
 .imp{padding:4px 8px 8px}
 .imp .sec{width:100%}
 .imp p{margin:6px 2px 0}
@@ -197,7 +196,6 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
 .warm p{margin:0}
 .warm .seg{display:flex}
 .warm .seg button{flex:1;min-height:34px;padding:0 6px}
-.warm #pTrack{margin:8px 0 2px}
 .warm .pri{width:100%}
 .warm ol .les{min-height:38px;font-size:14px;gap:8px;grid-template-columns:26px minmax(0,1fr)}
 .warm ol .les .no{width:24px;height:24px;font-size:12px}
@@ -425,11 +423,8 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const stars=(n,max=3)=>Array.from({length:max},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<n?'f':''}">${STAR}</svg>`).join('');
 
 /* ---------- Kurs ---------- */
-const CH=['Erste Töne','Die linke Hand','Beide Hände zusammen','Neue Handlagen','Rhythmus: Achtel und Auftakt','Höher und tiefer','Schwarze Tasten: Vorzeichen','Tonleitern','Akkorde und Pedal','Dein erstes Klassikstück',
- /* Buch: Alfreds Klavierschule für Erwachsene 1 */
- 'C-Position','Akkorde: C, G7 und F','G-Position','Achtel und punktierte Viertel','Sexte, Septime, Oktave','Dur-Tonleiter und Hauptdreiklänge','G-Dur und F-Dur','Moll','Zum Abschluss',
- 'Meine Stücke'];
-const BOOK0=10,CHMY=CH.length-1,BOOKNAME='Alfreds Klavierschule für Erwachsene 1',isBook=l=>l.ch>=BOOK0&&l.ch<CHMY;
+const CH=['Erste Töne','Die linke Hand','Beide Hände zusammen','Neue Handlagen','Rhythmus: Achtel und Auftakt','Höher und tiefer','Schwarze Tasten: Vorzeichen','Tonleitern','Akkorde: C, F und G7','Akkorde in G und das Pedal','Hauptdreiklänge und Begleitung','Moll','Synkopen und Triolen','Dein erstes Klassikstück','Meine Stücke'];
+const CHMY=CH.length-1,BOOKNAME='Alfreds Klavierschule für Erwachsene 1';
 const L=[
 {ch:0,id:'l1',title:'Das C finden',hands:'R',bpm:76,mark:[48,60,72],
  text:'Das C liegt immer direkt links neben den zwei schwarzen Tasten. Das mittlere C (C4) findest du ungefähr in der Mitte deines Klaviers. Spiele es mit dem Daumen der rechten Hand, Finger 1. Im Modus „Warten“ geht es erst weiter, wenn du die richtige Taste triffst.',
@@ -444,7 +439,7 @@ const L=[
  text:'Jetzt liegt jeder Finger auf einer eigenen Taste, von C bis G. Das ist die C-Lage. Halte die Finger leicht gebogen, als hieltest du einen kleinen Ball, und spiele mit den Fingerkuppen.',
  R:'C4q@1 D4q@2 E4q@3 F4q@4 | G4w@5 | G4q@5 F4q@4 E4q@3 D4q@2 | C4w@1 | C4q@1 E4q@3 G4h@5 | G4q@5 E4q@3 C4h@1'},
 {ch:0,id:'schritte',title:'Schritte und Sprünge',hands:'R',bpm:80,
- text:'Steht die nächste Note gleich daneben, von der Linie in den Zwischenraum, ist es ein Schritt zur Nachbartaste. Springt sie von Linie zu Linie, überspringst du eine Taste, zum Beispiel von C nach E. Lies zuerst, wie weit die Note springt, dann wo sie genau steht.',
+ text:'Steht die nächste Note gleich daneben, von der Linie in den Zwischenraum, ist es ein Schritt zur Nachbartaste. Springt sie von Linie zu Linie, überspringst du eine Taste, zum Beispiel von C nach E. Den Schritt nennt man Sekunde, den Sprung über eine Taste Terz. Lies zuerst, wie weit die Note springt, dann wo sie genau steht.',
  R:'C4q@1 E4q@3 G4h@5 | G4q@5 E4q@3 C4h@1 | C4q@1 D4q@2 E4q@3 G4q@5 | E4q@3 D4q@2 C4h@1 | D4q@2 F4q@4 E4q@3 G4q@5 | F4q@4 D4q@2 C4h@1 | E4q@3 C4q@1 G4q@5 E4q@3 | C4w@1'},
 {ch:0,id:'l4',title:'Notenquiz: Violinschlüssel',quiz:{pool:['C4','D4','E4','F4','G4'],n:12},
  text:'Welche Taste ist das? Spiele die Note, die du siehst. Das C hat eine eigene Hilfslinie unter dem System. Das G liegt auf der zweiten Linie von unten, um die sich der Violinschlüssel schlingt, deshalb heißt er auch G-Schlüssel.'},
@@ -457,9 +452,15 @@ const L=[
 {ch:0,id:'l6',title:'Viertel und Halbe',hands:'R',bpm:80,mode:'rhythm',
  text:'Zähle laut mit: 1, 2, 3, 4. Eine Viertel dauert einen Schlag, eine Halbe zwei. Spiele diese Übung „Im Takt“: Das Metronom zählt einen Takt vor, danach läuft die Musik ohne Warten weiter.',
  R:'C4q@1 C4q C4h | E4q@3 E4q E4h | G4q@5 G4q G4q G4q | E4h@3 C4h@1 | C4q C4q E4q E4q | G4h E4h | C4w'},
+{ch:0,id:'b-freude',bp:9,title:'An die Freude',hands:'R',bpm:84,
+ text:'Beethovens Melodie aus der 9. Sinfonie, hier nur mit Vierteln und Halben wie auf S. 9. Die Melodie ist gemeinfrei. Klopf zuerst den Rhythmus und zähl laut, dann spiel und sag dabei die Notennamen.',
+ R:'E4q@3 E4q F4q@4 G4q@5 | G4q@5 F4q@4 E4q@3 D4q@2 | C4q@1 C4q D4q@2 E4q@3 | E4h@3 D4h@2 | E4q@3 E4q F4q@4 G4q@5 | G4q@5 F4q@4 E4q@3 D4q@2 | C4q@1 C4q D4q@2 E4q@3 | D4h@2 C4h@1'},
 {ch:0,id:'l7',title:'Ganze Noten und Pausen',hands:'R',bpm:84,mode:'rhythm',
  text:'Die ganze Note dauert vier Schläge. Pausen sind genauso wichtig wie Töne: Bei einer Pause hebst du die Hand an und zählst einfach weiter. Die Viertelpause sieht aus wie ein kleiner Blitz.',
  R:'C4w@1 | E4q@3 Rq E4q Rq | G4h@5 Rh | G4q@5 Rq E4h@3 | D4q@2 Rq D4q Rq | C4w@1'},
+{ch:0,id:'b-claire',bp:14,title:'Au clair de la lune',hands:'R',bpm:80,
+ text:'Ein französisches Volkslied nur aus Sekunden, Terzen und Tonwiederholungen. Das p unter der ersten Note heißt piano: das ganze Lied leise spielen.',
+ R:'p C4q@1 C4q C4q D4q@2 | E4h@3 D4h@2 | C4q@1 E4q@3 D4q@2 D4q | C4w@1 | C4q@1 C4q C4q D4q@2 | E4h@3 D4h@2 | C4q@1 E4q@3 D4q@2 D4q | C4w@1'},
 {ch:0,id:'dreiviertel',title:'Der Dreivierteltakt',hands:'R',bpm:88,mode:'rhythm',time:[3,4],
  text:'Im 3/4-Takt hat jeder Takt drei Schläge: 1, 2, 3. Die Betonung liegt auf der 1, wie beim Walzer. Neu ist die punktierte Halbe: Sie dauert drei Schläge, also einen ganzen Takt.',
  R:'C4q@1 E4q@3 G4q@5 | C4q@1 E4q@3 G4q@5 | F4h@4 E4q@3 | D4h.@2 | D4q@2 F4q@4 A4q@5 | G4h@5 E4q@3 | D4q@2 E4q@3 D4q@2 | C4h.@1'},
@@ -469,6 +470,9 @@ const L=[
 {ch:1,id:'l10',title:'Bassschlüssel: C bis G',hands:'L',bpm:80,mark:[48],
  text:'Die linke Hand liest meist den Bassschlüssel. Ihr C (C3) liegt eine Oktave unter dem mittleren C. Achtung, gespiegelt: Hier spielt der kleine Finger (5) das C und der Daumen (1) das G.',
  L:'C3q@5 D3q@4 E3q@3 F3q@2 | G3w@1 | G3q@1 F3q@2 E3q@3 D3q@4 | C3w@5 | C3q@5 E3q@3 G3h@1 | G3q@1 E3q@3 C3h@5'},
+{ch:1,id:'b-auralee',bp:11,title:'Aura Lee (links)',hands:'L',bpm:72,names:1,
+ text:'Ein amerikanisches Volkslied von 1861, später die Melodie von „Love Me Tender“. Du spielst es nur mit der linken Hand. Die letzte Note jeder Zeile ist eine ganze Note: vier Schläge halten und dabei „1 2 3 4“ zählen.',
+ L:'C3q@5 F3q@2 E3q@3 F3q@2 | G3q@1 D3q@4 G3h@1 | F3q@2 E3q@3 D3q@4 E3q@3 | F3w@2 | C3q@5 F3q@2 E3q@3 F3q@2 | G3q@1 D3q@4 G3h@1 | F3q@2 E3q@3 D3q@4 E3q@3 | F3w@2'},
 {ch:1,id:'l11',title:'Notenquiz: Bassschlüssel',quiz:{pool:['C3','D3','E3','F3','G3'],n:12},
  text:'Im Bassschlüssel stehen die Noten an anderen Stellen als im Violinschlüssel. Die zwei Punkte des Schlüssels umschließen die F-Linie (F3). Das C3 sitzt im zweiten Zwischenraum von unten.'},
 {ch:1,id:'linksceg',title:'Linke Hand: C, E und G',hands:'L',bpm:80,
@@ -478,6 +482,10 @@ const L=[
  text:'Rechte und linke Hand wechseln sich ab wie in einem Gespräch. Oben im Violinschlüssel spielt die rechte Hand, unten im Bassschlüssel die linke.',
  R:'C4q@1 D4q E4q F4q | G4w@5 | Rw | Rw | E4q@3 F4q G4q E4q | C4w@1 | Rw | Rw',
  L:'Rw | Rw | C3q@5 D3q E3q F3q | G3w@1 | Rw | Rw | G3q@1 F3q E3q D3q | C3w@5'},
+{ch:2,id:'b-harm',bp:15,title:'Harmonische Intervalle',hands:'RL',bpm:72,
+ text:'Harmonisch heißt: zwei Töne in einer Hand gleichzeitig. Erst spielt rechts Sekunden und Terzen leise (p), dann links kräftig (f). Drück beide Tasten genau zusammen und hör auf den Klang: Sekunden reiben sich, Terzen klingen weich.',
+ R:'p C4+D4h@12 C4+E4h@13 | D4+E4h@23 D4+F4h@24 | E4+F4h@34 E4+G4h@35 | C4+E4w@13 | Rw | Rw | Rw | Rw',
+ L:'Rw | Rw | Rw | Rw | f F3+G3h@21 E3+G3h@31 | E3+F3h@32 D3+F3h@42 | D3+E3h@43 C3+E3h@53 | C3+E3w@53'},
 {ch:2,id:'liegen',title:'Ein Ton bleibt liegen',hands:'RL',bpm:72,
  text:'Bisher haben sich die Hände nur abgewechselt. Jetzt spielen sie zum ersten Mal gleichzeitig, aber ganz einfach: Die linke Hand hält nur ein tiefes C, eine ganze Note pro Takt: Auf der Eins drücken beide Hände gemeinsam, dann bleibt der kleine Finger links einfach liegen, während die rechte Hand weiterspielt. Erst auf der nächsten Eins schlägt links wieder an.',
  R:'C4q@1 D4q@2 E4q@3 F4q@4 | G4w@5 | G4q@5 F4q@4 E4q@3 D4q@2 | C4w@1 | E4q@3 E4q F4q@4 G4q@5 | G4q F4q E4q D4q@2 | C4q@1 C4q D4q E4q@3 | D4q@2 C4q@1 C4h',
@@ -505,15 +513,39 @@ const L=[
  text:'In der Mittel-C-Lage teilen sich beide Daumen das mittlere C. Rechts liegen die Finger wie gewohnt auf C bis G, links wandern sie nach unten: Daumen auf C, dann H, A, G und F. Die Hände wechseln sich ab. Neu im Bassschlüssel sind das A auf der obersten Linie, das H im Zwischenraum darüber und das C auf der Hilfslinie.',
  R:'C4q@1 D4q@2 E4q@3 F4q@4 | Rw | G4q@5 F4q@4 E4q@3 D4q@2 | Rw | E4q@3 D4q@2 C4h@1 | Rw | E4q@3 G4q@5 C4h@1 | Rw',
  L:'Rw | C4q@1 B3q@2 A3q@3 G3q@4 | Rw | F3q@5 G3q@4 A3q@3 B3q@2 | Rw | A3q@3 B3q@2 C4h@1 | Rw | A3q@3 F3q@5 C4h@1'},
+{ch:3,id:'b-crescendo',bp:43,title:'Crescendo und Diminuendo',hands:'RL',bpm:100,time:[3,4],
+ text:'Beide Daumen teilen sich das mittlere C, wie in der Mittel-C-Lage. Neu sind cresc. (allmählich lauter) und dim. (allmählich leiser): In jeder Vier-Takt-Gruppe wirst du bis zum höchsten Ton lauter und danach wieder leiser. Statt „Walzer“ aus dem Buch ein eigenes Stück.',
+ R:'mp E4h.@3 | cresc F4h.@4 | dim G4q@5 F4q@4 E4q@3 | D4h.@2 | cresc E4q@3 F4q@4 G4q@5 | G4h.@5 | dim F4q@4 E4q@3 D4q@2 | C4h.@1',
+ L:'C4h.@1 | A3h.@3 | C4h.@1 | G3h.@4 | C4h.@1 | B3h.@2 | G3h.@4 | C4h.@1'},
 {ch:3,id:'intervalle',title:'Quarte und Quinte',hands:'R',bpm:76,
  text:'Bisher ging es meist in Schritten und Terzen. Jetzt kommen größere Sprünge: Von C nach F ist es eine Quarte, von C nach G eine Quinte. Eine Quinte erkennst du daran, dass beide Noten auf Linien stehen und genau eine Linie dazwischen liegt (oder beide in Zwischenräumen). Lies den Abstand, statt jede Note einzeln zu benennen. In Takt 4 spielst du C und G gleichzeitig, am Schluss C, E und G.',
  R:'C4h@1 E4h@3 | C4h@1 F4h@4 | C4h@1 G4h@5 | C4+G4w@15 | D4h@2 G4h@5 | E4q@3 C4q@1 G4q@5 D4q@2 | F4q@4 C4q@1 G4q@5 C4q@1 | C4+E4+G4w@135'},
+{ch:3,id:'b-wenzel',bp:16,title:'Good King Wenceslas',hands:'RL',bpm:88,
+ text:'Ein englisches Weihnachtslied, gemeinfrei. Rechts liegt der 4. Finger auf F. Die Begleitung ist eine eigene: links harmonische Quarten (C und F) und Quinten (C und G), wie sie auf S. 17 eingeführt werden.',
+ R:'F4q@4 F4q F4q G4q@5 | F4q@4 F4q C4h@1 | D4q@2 C4q@1 D4q@2 E4q@3 | F4h@4 F4h | F4q@4 F4q F4q G4q@5 | F4q@4 F4q C4h@1 | D4q@2 C4q@1 D4q@2 E4q@3 | F4h@4 F4h',
+ L:'C3+F3w@52 | C3+G3w@51 | C3+G3w | C3+F3w@52 | C3+F3w | C3+G3w@51 | C3+G3w | C3+F3w@52'},
+{ch:3,id:'b-jingle',bp:17,title:'Jingle Bells mit Quinten',hands:'RL',bpm:100,
+ text:'Der Refrain in der C-Position, nur mit Vierteln, Halben und Ganzen. Die linke Hand hält harmonische Quinten und Quarten. Eigene Begleitung, die Melodie ist gemeinfrei.',
+ R:'E4q@3 E4q E4h | E4q E4q E4h | E4q G4q@5 C4q@1 D4q@2 | E4w@3 | F4q@4 F4q F4q F4q | F4q E4q@3 E4q E4q | E4q D4q@2 D4q E4q@3 | D4h@2 G4h@5 | E4q@3 E4q E4h | E4q E4q E4h | E4q G4q@5 C4q@1 D4q@2 | E4w@3 | F4q@4 F4q F4q F4q | F4q E4q@3 E4q E4q | G4q@5 G4q F4q@4 D4q@2 | C4w@1',
+ L:'C3+G3w@51 | C3+G3w | C3+G3w | C3+G3w | C3+F3w@52 | C3+G3w@51 | D3+G3w@41 | D3+G3w | C3+G3w@51 | C3+G3w | C3+G3w | C3+G3w | C3+F3w@52 | C3+G3w@51 | D3+G3w@41 | C3+G3w@51'},
 {ch:3,id:'oben-g',title:'Höher hinauf: G bis D',hands:'R',bpm:76,names:1,mark:[67,74],
  text:'Jetzt wandert die rechte Hand in die G-Lage: Daumen auf das G auf der zweiten Linie, der kleine Finger landet auf dem D auf der vierten Linie. Unter den Noten stehen diesmal die Namen. Schau trotzdem zuerst auf die Note und prüf erst dann mit dem Namen.',
  R:'G4q@1 A4q@2 B4q@3 C5q@4 | D5w@5 | D5q@5 C5q@4 B4q@3 A4q@2 | G4w@1 | G4q@1 B4q@3 A4q@2 C5q@4 | B4q@3 D5q@5 C5h@4 | B4q@3 A4q@2 B4q@3 C5q@4 | D5h@5 G4h@1'},
 {ch:3,id:'glage-l',title:'Linke Hand in der G-Lage',hands:'L',bpm:76,names:1,mark:[43],
  text:'Auch die linke Hand bekommt eine neue Lage: kleiner Finger auf das tiefe G auf der untersten Linie, Daumen auf das D. Dieses tiefe G kommt später in vielen Bässen vor. Die Namen stehen unter den Noten.',
  L:'G2q@5 A2q@4 B2q@3 C3q@2 | D3w@1 | D3q@1 C3q@2 B2q@3 A2q@4 | G2w@5 | G2q@5 B2q@3 A2q@4 C3q@2 | B2q@3 D3q@1 C3h@2 | B2q@3 A2q@4 B2q@3 C3q@2 | D3h@1 G2h@5'},
+{ch:3,id:'b-gint',bp:30,title:'Intervalle in der G-Position',hands:'RL',bpm:72,
+ text:'Harmonische Intervalle in der neuen Lage. Benenne sie beim Spielen: Sekunde, Terz, Quarte, Quinte.',
+ R:'G4+A4h@12 G4+B4h@13 | G4+C5h@14 G4+D5h@15 | Rw | Rw | B4+D5h@35 A4+C5h@24 | G4+B4w@13 | Rw | Rw',
+ L:'Rw | Rw | C3+D3h@21 B2+D3h@31 | A2+D3h@41 G2+D3h@51 | Rw | Rw | G2+B2h@53 B2+D3h@31 | G2+D3w@51'},
+{ch:3,id:'b-love',bp:31,title:'Love Somebody',hands:'RL',bpm:96,
+ text:'Ein amerikanisches Volkslied in der G-Position. Wie im Buch: erst die linke Hand allein üben und die Intervalle benennen. Die Begleitung hier ist eine eigene mit Quinten und Terzen.',
+ R:'G4q@1 B4q@3 D5q@5 D5q | A4q@2 B4q@3 C5h@4 | G4q@1 B4q@3 D5q@5 D5q | C5q@4 B4q@3 A4h@2 | G4q@1 B4q@3 D5q@5 D5q | A4q@2 B4q@3 C5h@4 | B4q@3 B4q A4q@2 A4q | G4w@1',
+ L:'G2+D3w@51 | A2+C3w@42 | G2+D3w@51 | A2+C3w@42 | G2+D3w@51 | A2+C3w@42 | B2+D3h@31 A2+C3h@42 | G2+D3w@51'},
+{ch:3,id:'b-kuckuck',bp:35,title:'Kuckuck, Kuckuck, ruft’s aus dem Wald',hands:'RL',bpm:104,time:[3,4],
+ text:'Das Kinderlied heißt im Buch „Der Kuckuck“. Melodie und Text sind gemeinfrei. Rechts G-Lage, links liegen Quinten und Terzen aus der G-Lage, jeweils drei Schläge lang.',
+ R:'D5h@5 B4q@3 | D5h@5 B4q@3 | A4q@2 G4q@1 A4q@2 | G4h.@1 | A4q@2 A4q B4q@3 | C5h@4 A4q@2 | B4q@3 B4q C5q@4 | D5h@5 B4q@3 | D5h@5 B4q@3 | D5h@5 B4q@3 | A4q@2 G4q@1 A4q@2 | G4h.@1',
+ L:'G2+D3h.@51 | G2+D3h. | A2+C3h.@42 | G2+D3h.@51 | A2+C3h.@42 | A2+C3h. | G2+D3h.@51 | G2+D3h. | G2+D3h. | G2+D3h. | A2+C3h.@42 | G2+D3h.@51'},
 {ch:3,id:'lagenwechsel',title:'Lagenwechsel im Stück',hands:'R',bpm:76,
  text:'Jetzt wechselt die rechte Hand mitten im Stück die Lage: erst C-Lage, dann G-Lage, dann zurück. Schau beim Wechsel kurz voraus, wo der Daumen hinmuss, und setz die ganze Hand um, statt die Finger zu strecken. Der Fingersatz zeigt dir, wo gewechselt wird.',
  R:'C4q@1 D4q@2 E4q@3 F4q@4 | G4h@5 E4h@3 | G4q@1 A4q@2 B4q@3 C5q@4 | D5h@5 B4h@3 | C5q@4 B4q@3 A4q@2 G4q@1 | E4q@3 F4q@4 G4h@5 | E4q@3 D4q@2 C4h@1 | C4w@1'},
@@ -530,6 +562,9 @@ const L=[
 {ch:4,id:'l9',title:'Freude, schöner Götterfunken',hands:'R',bpm:90,
  text:'Beethovens Melodie aus der 9. Sinfonie. Neu ist die punktierte Viertel: Der Punkt verlängert eine Note um die Hälfte, hier also auf eineinhalb Schläge. Die Achtel danach ist entsprechend kurz.',
  R:'E4q@3 E4q F4q@4 G4q@5 | G4q F4q E4q D4q@2 | C4q@1 C4q D4q E4q | E4q. D4e D4h | E4q@3 E4q F4q G4q | G4q F4q E4q D4q | C4q C4q D4q E4q | D4q. C4e C4h'},
+{ch:4,id:'b-punktiert',bp:48,title:'Punktierte Viertel',hands:'R',bpm:84,
+ text:'Der Punkt verlängert eine Note um die Hälfte: Die punktierte Viertel dauert eineinhalb Schläge, danach folgt meist eine Achtel auf dem „und“. Zähl „1 (und) 2 und“ und klopf den Rhythmus zuerst. Eigene Übung zu S. 48.',
+ R:'C4q.@1 D4e@2 E4q@3 C4q@1 | E4q.@3 F4e@4 G4h@5 | G4q.@5 F4e@4 E4q@3 D4q@2 | C4h@1 G4h@5 | E4q.@3 D4e@2 C4q@1 E4q@3 | D4q.@2 C4e@1 D4h@2 | E4q.@3 F4e@4 G4q@5 E4q@3 | C4w@1'},
 {ch:4,id:'london',title:'London Bridge',hands:'R',bpm:100,
  text:'Ein englisches Kinderlied mit punktierten Vierteln. Zähle „1 und 2 und“: Die punktierte Viertel klingt von der 1 bis über die 2, die Achtel kommt auf das „und“ nach der 2. Die Hand liegt hier einen Ton höher: Daumen auf D, kleiner Finger auf A.',
  R:'G4q.@4 A4e@5 G4q@4 F4q@3 | E4q@2 F4q@3 G4h@4 | D4q@1 E4q@2 F4h@3 | E4q@2 F4q@3 G4h@4 | G4q.@4 A4e@5 G4q@4 F4q@3 | E4q@2 F4q@3 G4h@4 | D4h@1 G4h@4 | E4q@2 C4h.@1'},
@@ -544,6 +579,36 @@ const L=[
 {ch:4,id:'auftakt',title:'Mit Auftakt beginnen',hands:'R',bpm:96,time:[3,4],pickup:1,
  text:'Dieses Lied beginnt auf der Drei, mit einem Auftakt. Im Modus „Im Takt“ zählt die App „eins, zwei“ vor, dann spielst du den ersten Ton. Dafür ist der letzte Takt um einen Schlag kürzer.',
  R:'G4q@5 | E4h@3 C4q@1 | D4h@2 G4q@5 | E4q@3 F4q@4 E4q@3 | D4h@2 G4q@5 | E4h@3 C4q@1 | D4h@2 F4q@4 | E4q@3 D4q@2 E4q@3 | C4h@1'},
+{ch:4,id:'b-morning',bp:44,title:'Good Morning to You',hands:'RL',bpm:104,time:[3,4],pickup:1,
+ text:'Die Melodie kennst du vom Geburtstag: Die Schwestern Hill schrieben sie 1893 als Morgengruß, sie ist gemeinfrei. Beide Hände spielen in der C-Mittelposition. An der Fermate in Takt 6 (Bogen mit Punkt) hältst du das A etwas länger.',
+ R:'Rq | Rh C4q@1 | Rh. | Rh D4q@2 | C4h@1 Rq | G4q@5 E4q@3 C4q@1 | Rh. | F4q@4 E4q@3 C4q@1 | D4q@2 C4h@1',
+ L:'G3q@4 | A3q@3 G3q@4 Rq | B3h@2 G3q@4 | A3q@3 G3q@4 Rq | Rh G3q@4 | Rh. | B3q@2 A3h^@3 | Rh. | Rh.'},
+{ch:4,id:'b-geburtstag',bp:45,title:'Geburtstagslied mit Achteln',hands:'RL',bpm:104,time:[3,4],pickup:1,
+ text:'Dieselbe Melodie, aber mit Achteln: Zwei Achtel sind so lang wie eine Viertel. Zähl „1 und 2 und 3 und“, die beiden Achtel am Anfang fallen auf „3 und“.',
+ R:'Rq | Rh C4q@1 | Rh. | Rh D4q@2 | C4h@1 Rq | G4q@5 E4q@3 C4q@1 | Rh F4e@4 F4e | E4q@3 C4q@1 D4q@2 | C4h.@1',
+ L:'G3e@4 G3e | A3q@3 G3q@4 Rq | B3h@2 G3e@4 G3e | A3q@3 G3q@4 Rq | Rh G3e@4 G3e | Rh. | B3q@2 A3q@3 Rq | Rh. | Rh.'},
+{ch:4,id:'b-auld',bp:49,title:'Auld Lang Syne',hands:'RL',bpm:76,pickup:1,
+ text:'Das schottische Neujahrslied ist auf S. 49 ein Warm-up. Gleich am Anfang steht die punktierte Viertel: lang, kurz. Rechts liegt der Daumen auf C, das A nimmst du mit dem kleinen Finger. Links spielst du nur den Auftakt und die Töne in Takt 7.',
+ R:'Rq | C4q.@1 C4e C4q E4q@3 | D4q.@2 C4e@1 D4q@2 E4e@3 D4e@2 | C4q.@1 C4e E4q@3 G4q@4 | A4h.@5 A4q | G4q.@4 E4e@3 E4q C4q@1 | D4q.@2 C4e@1 D4q@2 E4e@3 D4e@2 | C4q.@1 Re Rh | C4h.@1',
+ L:'G3q@4 | Rw | Rw | Rw | Rw | Rw | Rw | Rq. A3e@3 A3q G3q@4 | Rh.'},
+{ch:4,id:'b-alouette',bp:50,title:'Alouette',hands:'RL',bpm:104,
+ text:'Ein französisches Volkslied mit Achteln und punktierten Vierteln. Links spielst du nur die Grundtöne C und G. Melodie gemeinfrei, Begleitung eigene.',
+ R:'C4q.@1 D4e@2 E4q@3 E4q | D4e@2 C4e@1 D4e@2 E4e@3 C4q@1 Rq | C4q.@1 D4e@2 E4q@3 E4q | D4e@2 C4e@1 D4e@2 E4e@3 C4h@1 | G4e@5 G4e G4q Rh | G4q@5 F4q@4 E4q@3 D4q@2 | C4q.@1 D4e@2 E4q@3 E4q | D4e@2 C4e@1 D4e@2 E4e@3 C4h@1',
+ L:'C3w@5 | G3h@1 C3q@5 Rq | C3w@5 | G3h@1 C3h@5 | C3h@5 Rh | G3w@1 | C3w@5 | G3h@1 C3h@5'},
+{ch:4,id:'b-standing',bp:46,title:'Standing in the Need of Prayer',hands:'RL',bpm:92,pickup:1,
+ text:'Ein Spiritual, gemeinfrei. Beide Hände in der C-Position, in Takt 3 und 7 kommen Achtel. Im Buch wird mit D.C. al Fine wiederholt: zurück zum Anfang und bis „Fine“ spielen. Hier ist der erste Teil zweimal ausgeschrieben, die Begleitung ist eine eigene.',
+ R:'E4q@3 | E4h.@3 E4q | E4q@3 D4q@2 C4h@1 | C4e@1 C4e C4e C4e E4q@3 D4q@2 | C4h.@1 E4q@3 | E4h.@3 E4q | E4q@3 D4q@2 C4h@1 | C4e@1 C4e C4e C4e E4q@3 D4q@2 | C4h.@1',
+ L:'Rq | C3w@5 | G3h@1 C3h@5 | C3h@5 G3h@1 | C3h.@5 Rq | C3w@5 | G3h@1 C3h@5 | C3h@5 G3h@1 | C3h.@5'},
+{ch:4,id:'haltebogen',title:'Haltebögen',hands:'R',bpm:80,bp:21,
+ text:'Ein Haltebogen verbindet zwei gleiche Noten: nur die erste anschlagen und über beide Notenwerte halten. So klingt ein Ton auch über den Taktstrich hinweg. Zähl laut mit und lass erst los, wenn der zweite Notenwert vorbei ist.',
+ R:'C4q@1 D4q@2 E4h~@3 | E4h D4q@2 C4q@1 | E4q@3 F4q@4 G4h~@5 | G4w | G4q@5 F4q@4 E4h~@3 | E4q D4q@2 C4q@1 D4q@2 | E4h@3 D4h~@2 | D4h C4h@1'},
+{ch:4,id:'b-24',bp:51,title:'Der Zweivierteltakt',hands:'RL',bpm:96,time:[2,4],
+ text:'Im 2/4-Takt hat jeder Takt nur zwei Schläge. In „Kum-ba-yah“ im Buch (S. 51) wechselt der Takt sogar zwischen 2/4 und 4/4. Hier ein eigenes Stück ganz im 2/4-Takt, links nur einzelne Basstöne.',
+ R:'C4q@1 E4q@3 | G4h@5 | F4q@4 D4q@2 | E4h@3 | E4e@3 F4e@4 G4q@5 | E4q@3 C4q@1 | D4e@2 E4e@3 D4q@2 | C4h@1',
+ L:'C3h@5 | E3h@3 | G3h@1 | C3h@5 | C3h@5 | E3h@3 | G3h@1 | C3h@5'},
+{ch:4,id:'b-staccato',bp:57,title:'Staccato und Legato',hands:'R',bpm:96,
+ text:'Ein Punkt über oder unter der Note heißt staccato: sehr kurz spielen, als wäre die Taste heiß. Die Viertel mit Punkt spielst du kurz und federnd, die Halben und die Ganze lang und gebunden. Bei Staccato-Noten prüft die App die Notenlänge nicht.',
+ R:'C4q*@1 E4q*@3 G4q*@5 E4q*@3 | C4h@1 Rh | D4q*@2 F4q*@4 G4q*@5 F4q*@4 | D4h@2 Rh | E4q*@3 G4q*@5 F4q*@4 D4q*@2 | E4q*@3 C4q*@1 D4h@2 | C4q*@1 E4q*@3 G4q*@5 E4q*@3 | C4w@1'},
 {ch:4,id:'l17',title:'Jingle Bells',hands:'R',bpm:108,
  text:'Der Refrain liegt komplett in der C-Lage. Bei „Jin-gle all the way“ kommt eine punktierte Viertel mit Achtel: zähle „1, 2, 3 und 4“. Die linke Hand spielt die App für dich.',
  R:'E4q@3 E4q E4h | E4q E4q E4h | E4q G4q@5 C4q.@1 D4e@2 | E4w@3 | F4q@4 F4q F4q. F4e | F4q E4q E4q E4e E4e | E4q D4q D4q E4q | D4h G4h@5 | E4q@3 E4q E4h | E4q E4q E4h | E4q G4q@5 C4q.@1 D4e@2 | E4w@3 | F4q@4 F4q F4q F4q | F4q E4q E4q E4e E4e | G4q@5 G4q F4q D4q@2 | C4w@1',
@@ -561,6 +626,24 @@ const L=[
 {ch:5,id:'freude-hoch',title:'Götterfunken eine Oktave höher',hands:'R',bpm:84,
  text:'Die Melodie kennst du schon, jetzt steht sie eine Oktave höher und ohne Namen. Lies die Noten, statt dich auf dein Gedächtnis zu verlassen. Der Daumen liegt auf dem hohen C.',
  R:'E5q@3 E5q F5q@4 G5q@5 | G5q F5q E5q D5q@2 | C5q@1 C5q D5q E5q | E5q. D5e D5h | E5q E5q F5q G5q | G5q F5q E5q D5q | C5q C5q D5q E5q | D5q. C5e C5h'},
+{ch:5,id:'b-sexte',bp:52,title:'Die Sexte',hands:'R',bpm:76,mark:[69],
+ text:'Bei einer Sexte liegen vier weiße Tasten dazwischen. In den Noten steht eine Note auf einer Linie, die andere in einem Zwischenraum. Die rechte Hand braucht dafür einen sechsten Ton: Der kleine Finger spielt G oder A. Erst einzeln von C aus, dann zusammen.',
+ R:'C4q@1 D4q@2 C4q@1 E4q@3 | C4q@1 F4q@4 C4q@1 G4q@5 | C4h@1 A4h@5 | C4+A4w@15 | C4+D4h@12 C4+E4h@13 | C4+F4h@14 C4+G4h@15 | C4+A4w@15 | C4+E4+G4w@135'},
+{ch:5,id:'b-lavender',bp:53,title:'Lavender’s Blue',hands:'RL',bpm:104,time:[3,4],
+ text:'Ein englisches Volkslied. Quinten (C–G) und Sexten (C–A) greifst du rechts wie links mit 1 und 5. Melodie gemeinfrei, Begleitung eigene.',
+ R:'C4q@1 G4q@5 G4q | G4q@5 F4e@4 E4e@3 D4e@2 C4e@1 | C4q@1 A4q@5 A4q | A4h.@5 | C4q@1 G4q@5 G4q | G4q@5 F4e@4 E4e@3 D4e@2 C4e@1 | F4q@4 E4q@3 D4q@2 | C4h.@1',
+ L:'C3+G3h.@51 | C3+G3h. | C3+A3h.@51 | C3+A3h. | C3+G3h.@51 | C3+G3h. | B2+G3h.@51 | C3+G3h.@51'},
+{ch:5,id:'b-michael',bp:54,title:'Michael, Row the Boat Ashore',hands:'RL',bpm:88,pickup:2,
+ text:'Ein Spiritual, gemeinfrei. Die rechte Hand braucht sechs Töne, deshalb spielt ein Finger zwei verschiedene Tasten, wie auf S. 54 erklärt. Die Begleitung ist eine eigene.',
+ R:'C4q@1 E4q@3 | G4q.@4 E4e@3 G4q@4 A4q@5 | G4h@4 E4q@3 G4q@5 | A4w@5 | G4h@5 E4q@3 G4q@5 | G4q.@5 E4e@3 F4q@4 E4q@3 | D4h@2 C4q@1 D4q@2 | E4h@3 D4h@2 | C4h@1',
+ L:'Rh | C3+G3w@51 | C3+G3w | C3+A3w@51 | C3+G3w@51 | C3+G3w | B2+G3w@51 | C3+G3h@51 B2+G3h@51 | C3+G3h@51'},
+{ch:5,id:'b-septokt',bp:58,title:'Septimen und Oktaven',hands:'R',bpm:72,
+ text:'Septime: Beide Noten stehen auf Linien oder beide in Zwischenräumen, mit zwei Linien dazwischen. Oktave: der gleiche Ton acht Stufen höher, eine Note auf einer Linie, die andere im Zwischenraum. Der Daumen bleibt auf C, die Hand spreizt sich immer weiter.',
+ R:'C4h@1 D4h@2 | C4h@1 E4h@3 | C4h@1 F4h@4 | C4h@1 G4h@5 | C4h@1 A4h@5 | C4h@1 B4h@5 | C4h@1 C5h@5 | C4+C5w@15'},
+{ch:5,id:'b-sexten',bp:56,title:'Sexten auf und ab',hands:'RL',bpm:72,
+ text:'Sexten sind im Jazz, Rock und Pop beliebt. Die Hand bleibt in der Sextenform (1 und 5) und wandert als Ganzes Ton für Ton. Erst rechts aufwärts und zurück, dann links abwärts und zurück. Statt „Lone Star Waltz“ diese eigene Übung.',
+ R:'C4+A4q@15 D4+B4q@15 E4+C5q@15 F4+D5q@15 | G4+E5w@15 | G4+E5q@15 F4+D5q@15 E4+C5q@15 D4+B4q@15 | C4+A4w@15 | Rw | Rw | Rw | Rw',
+ L:'Rw | Rw | Rw | Rw | E3+C4q@51 D3+B3q@51 C3+A3q@51 B2+G3q@51 | A2+F3w@51 | A2+F3q@51 B2+G3q@51 C3+A3q@51 D3+B3q@51 | E3+C4w@51'},
 {ch:5,id:'tief-c',title:'Tief unten: C bis G links',hands:'L',bpm:76,names:1,mark:[36,43],
  text:'Die linke Hand rutscht eine Oktave tiefer: der kleine Finger auf das tiefe C, der Daumen auf das G auf der untersten Linie. Die Töne darunter bekommen Hilfslinien. Die Namen stehen wieder unter den Noten.',
  L:'C2q@5 D2q@4 E2q@3 F2q@2 | G2w@1 | G2q@1 F2q@2 E2q@3 D2q@4 | C2w@5 | C2q@5 E2q@3 D2q@4 F2q@2 | E2q@3 G2q@1 F2h@2 | E2q@3 D2q@4 E2q@3 C2q@5 | G2h@1 C2h@5'},
@@ -577,9 +660,17 @@ const L=[
  L:'C2h@5 G2h@1 | G2w@1 | C2h@5 G2h@1 | G2h@1 C2h@5 | C2h@5 E2h@3 | F2w@2 | G2w@1 | C2w@5'},
 {ch:6,id:'quizkreuze',title:'Notenquiz: Kreuze',quiz:{pool:['C#4','D#4','F#4','G#4','A#4','C4','D4','F4','G4','A4'],n:15},
  text:'Ein Kreuz ♯ vor der Note heißt: einen Halbton höher, also die schwarze Taste rechts daneben. Fis ist die schwarze Taste zwischen F und G, Cis die zwischen C und D. Schau genau hin, ob vor der Note ein Kreuz steht.'},
+{ch:6,id:'b-kreuz',bp:33,title:'Das Kreuz: Fis',hands:'RL',bpm:84,mark:[66],
+ text:'Ein Kreuz ♯ vor einer Note erhöht sie zur nächsten Taste rechts, meist einer schwarzen. Aus F wird Fis. Es gilt bis zum Ende des Takts. Für das Fis rutscht der rechte Daumen eine Taste nach unten. Statt „Geld“ ein eigenes Stück.',
+ R:'G4q@1 A4q@2 B4q@3 A4q@2 | G4q@1 F#4q@1 G4h@1 | B4q@3 C5q@4 D5q@5 B4q@3 | A4q@2 F#4q@1 G4h@1 | D5q@5 C5q@4 B4q@3 A4q@2 | G4q@1 A4q@2 F#4h@1 | G4q@1 B4q@3 A4q@2 F#4q@1 | G4w@1',
+ L:'G2+D3w@51 | G2+D3w | G2+D3w | A2+C3w@42 | G2+D3w@51 | A2+C3w@42 | G2+D3w@51 | G2+D3w'},
 {ch:6,id:'dlage',title:'D-Lage mit Fis',hands:'R',bpm:76,
  text:'Daumen auf D: Jetzt liegt der Mittelfinger auf der schwarzen Taste Fis. Das Kreuz gilt bis zum Ende des Takts, im nächsten Takt steht es wieder davor. Schieb die Hand etwas weiter in die Tasten, dann liegt der Mittelfinger bequem auf dem Fis.',
  R:'D4q@1 E4q@2 F#4q@3 G4q@4 | A4w@5 | A4q@5 G4q@4 F#4q@3 E4q@2 | D4w@1 | D4q@1 F#4q@3 E4q@2 G4q@4 | F#4q@3 A4q@5 G4h@4 | F#4q@3 E4q@2 F#4q@3 D4q@1 | A4h@5 D4h@1'},
+{ch:6,id:'b-b',bp:60,title:'Das B (♭)',hands:'RL',bpm:96,mark:[70],
+ text:'Ein Be ♭ erniedrigt eine Note zur nächsten Taste links. Aus H wird B, die schwarze Taste links neben dem H. Es gilt bis zum Taktende. Statt „Rock It Away“ ein eigenes Stück: Das B gibt der Melodie einen bluesigen Klang.',
+ R:'G4q@1 Bb4q@3 C5h@4 | G4q@1 Bb4q@3 C5h@4 | Bb4q@3 A4q@2 G4q@1 A4q@2 | Bb4w@3 | G4q@1 Bb4q@3 C5h@4 | G4q@1 Bb4q@3 D5h@5 | C5q@4 Bb4q@3 A4q@2 Bb4q@3 | G4w@1',
+ L:'C3+G3w@51 | C3+G3w | C3+F3w@52 | C3+G3w@51 | C3+G3w | C3+G3w | C3+F3w@52 | C3+G3w@51'},
 {ch:6,id:'flage',title:'F-Lage mit B',hands:'R',bpm:76,
  text:'Daumen auf F: Der Ringfinger spielt das B, die schwarze Taste links neben dem H. Das Be ♭ senkt die Note um einen Halbton und gilt ebenfalls bis zum Ende des Takts.',
  R:'F4q@1 G4q@2 A4q@3 Bb4q@4 | C5w@5 | C5q@5 Bb4q@4 A4q@3 G4q@2 | F4w@1 | F4q@1 A4q@3 G4q@2 Bb4q@4 | A4q@3 C5q@5 Bb4h@4 | A4q@3 G4q@2 A4q@3 F4q@1 | C5h@5 F4h@1'},
@@ -588,22 +679,54 @@ const L=[
 {ch:6,id:'durmoll',title:'Dur und Moll',hands:'R',bpm:72,
  text:'Zweimal fast dasselbe: erst C-Dur, dann c-Moll. Der einzige Unterschied ist der dritte Ton: In Moll wird aus dem E ein Es. Hör hin, wie sich die Stimmung ändert. Dur klingt hell, Moll eher dunkel und nachdenklich. Am Ende jeder Hälfte schlägst du die drei Töne gleichzeitig an, so hörst du den Unterschied am deutlichsten.',
  R:'C4q@1 D4q@2 E4q@3 F4q@4 | G4h@5 E4h@3 | C4w@1 | C4+E4+G4w@135 | C4q@1 D4q@2 Eb4q@3 F4q@4 | G4h@5 Eb4h@3 | C4w@1 | C4+Eb4+G4w@135'},
+{ch:7,id:'b-tetra',bp:61,title:'Ganztöne, Halbtöne, Tetrachord',hands:'RL',bpm:76,
+ text:'Halbtonschritt: zur direkt benachbarten Taste. Ganztonschritt: eine Taste liegt dazwischen. Ein Tetrachord sind vier Töne mit dem Muster Ganz, Ganz, Halb, zum Beispiel C D E F. Zwei Tetrachorde mit einem Ganzton dazwischen ergeben eine Dur-Tonleiter: links C D E F, rechts G A H C.',
+ R:'C4q@1 D4q@2 E4q@3 F4q@4 | F4q@4 E4q@3 D4q@2 C4q@1 | G4q@1 A4q@2 B4q@3 C5q@4 | C5q@4 B4q@3 A4q@2 G4q@1 | Rw | G4q@1 A4q@2 B4q@3 C5q@4 | C5q@4 B4q@3 A4q@2 G4q@1 | Rw',
+ L:'Rw | Rw | Rw | Rw | C4q@5 D4q@4 E4q@3 F4q@2 | Rw | Rw | F4q@2 E4q@3 D4q@4 C4q@5'},
 {ch:7,id:'daumen',title:'Daumen unter: C bis F',hands:'R',bpm:72,
  text:'Bevor die ganze Tonleiter kommt, übst du nur den Trick: Nach dem E schlüpft der Daumen unter dem Mittelfinger hindurch auf das F. Abwärts greift der Mittelfinger über den Daumen zurück auf das E. Die Hand bleibt dabei ruhig, nur der Daumen wandert.',
  R:'C4q@1 D4q@2 E4q@3 F4q@1 | E4q@3 D4q@2 C4h@1 | C4q@1 D4q@2 E4q@3 F4q@1 | G4q@2 F4q@1 E4q@3 D4q@2 | C4w@1 | F4q@1 G4q@2 A4q@3 B4q@4 | C5q@5 B4q@4 A4q@3 G4q@2 | F4w@1'},
 {ch:7,id:'l14',title:'C-Dur-Tonleiter',hands:'R',bpm:76,
  text:'Acht Töne, aber nur fünf Finger: Nach dem E schlüpft der Daumen unter dem Mittelfinger hindurch auf das F, der Daumenuntersatz. Abwärts kreuzt der Mittelfinger über den Daumen vom F auf das E.',
  R:'C4q@1 D4q@2 E4q@3 F4q@1 | G4q@2 A4q@3 B4q@4 C5q@5 | C5q@5 B4q@4 A4q@3 G4q@2 | F4q@1 E4q@3 D4q@2 C4q@1 | C4w@1'},
+{ch:7,id:'b-cdur-links',bp:62,title:'C-Dur-Tonleiter links',hands:'L',bpm:72,
+ text:'Links lautet der Fingersatz aufwärts 5 4 3 2 1, dann greift der Mittelfinger über den Daumen auf A, weiter 2 und 1. Abwärts nach dem A schlüpft der Daumen unter auf G. Das Handgelenk bleibt ruhig. Zuerst in Vierteln, dann in Achteln.',
+ L:'C3q@5 D3q@4 E3q@3 F3q@2 | G3q@1 A3q@3 B3q@2 C4q@1 | C4q@1 B3q@2 A3q@3 G3q@1 | F3q@2 E3q@3 D3q@4 C3q@5 | C3e@5 D3e@4 E3e@3 F3e@2 G3e@1 A3e@3 B3e@2 C4e@1 | C4e@1 B3e@2 A3e@3 G3e@1 F3e@2 E3e@3 D3e@4 C3e@5 | C3w@5'},
+{ch:7,id:'b-joy',bp:63,title:'Joy to the World',hands:'RL',bpm:92,
+ text:'Die Melodie beginnt mit der ganzen C-Dur-Tonleiter abwärts: Daumen untersetzen und Mittelfinger übersetzen wie in den Tonleitern. Melodie gemeinfrei (19. Jahrhundert), links eigene Begleitung mit Grundtönen.',
+ R:'C5h@5 B4q.@4 A4e@3 | G4h.@2 F4q@1 | E4h@3 D4h@2 | C4h.@1 G4q@1 | A4h.@2 A4q | B4h.@3 B4q | C5h.@4 C5q | C5q@5 B4q@4 A4q@3 G4q@2 | G4q.@2 F4e@1 E4q@3 C5q@5 | C5q@5 B4q@4 A4q@3 G4q@2 | G4q.@2 F4e@1 E4q@3 E4q | E4q E4q E4q E4e@3 F4e@4 | G4h.@5 F4e@4 E4e@3 | D4q@2 D4q D4q D4e@2 E4e@3 | F4h.@4 E4e@3 D4e@2 | C4q@1 C5h@5 A4q@3 | G4q.@2 F4e@1 E4q@3 F4q@4 | E4h@3 D4h@2 | C4w@1',
+ L:'C3w@5 | C3w | C3h@5 G3h@1 | C3w@5 | F3w@2 | G3w@1 | C3w@5 | C3w | C3w | C3w | C3w | C3w | C3w | G3w@1 | G3w | C3h@5 F3h@2 | C3h@5 G3h@1 | C3h@5 G3h@1 | C3w@5'},
 {ch:7,id:'gdur',title:'G-Dur-Tonleiter',hands:'R',bpm:76,key:1,
  text:'Die G-Dur-Tonleiter beginnt auf G und braucht eine schwarze Taste: das Fis. Statt vor jedes F ein Kreuz zu schreiben, steht es einmal vorne als Vorzeichen und gilt für alle F im Stück. Der Fingersatz ist wie bei C-Dur: 1 2 3, Daumen untersetzen, 1 2 3 4 5.',
  R:'G4q@1 A4q@2 B4q@3 C5q@1 | D5q@2 E5q@3 F#5q@4 G5q@5 | G5q@5 F#5q@4 E5q@3 D5q@2 | C5q@1 B4q@3 A4q@2 G4q@1 | G4w@1'},
+{ch:7,id:'b-gdur',bp:72,title:'G-Dur-Tonleiter in Gegenbewegung',hands:'RL',bpm:72,key:1,
+ text:'G-Dur hat ein Fis, deshalb steht ein Kreuz als Vorzeichen am Anfang: Jedes F ist ein Fis. Erst die linke Hand allein, dann beide Hände in Gegenbewegung wie auf S. 72: Rechts geht es aufwärts, links abwärts, und beide Hände benutzen gleichzeitig dieselben Finger.',
+ R:'Rw | Rw | G4q@1 A4q@2 B4q@3 C5q@1 | D5q@2 E5q@3 F#5q@4 G5q@5 | G5q@5 F#5q@4 E5q@3 D5q@2 | C5q@1 B4q@3 A4q@2 G4q@1 | G4w@1',
+ L:'G2q@5 A2q@4 B2q@3 C3q@2 | D3q@1 E3q@3 F#3q@2 G3q@1 | G3q@1 F#3q@2 E3q@3 D3q@1 | C3q@2 B2q@3 A2q@4 G2q@5 | G2q@5 A2q@4 B2q@3 C3q@2 | D3q@1 E3q@3 F#3q@2 G3q@1 | G3w@1'},
+{ch:7,id:'b-cancan',bp:73,title:'Can-Can (Offenbach)',hands:'RL',bpm:120,key:1,
+ text:'Neue Fingertechnik: Wiederholt sich ein Ton, nimmst du manchmal einen anderen Finger, damit die Hand danach richtig liegt. In Takt 3 spielst du das D erst mit 5, dann mit 4, in Takt 5 das A mit 1 und dann mit 2. Melodie von Offenbach, gemeinfrei, Begleitung eigene.',
+ R:'G4w@1 | A4q@2 C5q@4 B4q@3 A4q@2 | D5h@5 D5h@4 | D5q@4 E5q@5 B4q@2 C5q@3 | A4h@1 A4h@2 | A4q@2 C5q@4 B4q@3 A4q@2 | G4q@1 G5q@5 F#5q@4 E5q@3 | D5q@2 C5q@1 B4q@3 A4q@2 | G4w@1 | A4q@2 C5q@4 B4q@3 A4q@2 | D5h@5 D5h@4 | D5q@4 E5q@5 B4q@2 C5q@3 | A4h@1 A4h@2 | A4q@2 C5q@4 B4q@3 A4q@2 | G4q@1 D5q@5 A4q@2 B4q@3 | G4h@1 Rh',
+ L:'G2h@5 D3h@1 | D3h@1 A2h@4 | G2h@5 D3h@1 | G2h D3h | D3h@1 A2h@4 | D3h A2h | G2h@5 D3h@1 | D3h@1 A2h@4 | G2h@5 D3h@1 | D3h@1 A2h@4 | G2h@5 D3h@1 | G2h D3h | D3h@1 A2h@4 | D3h A2h | G2h@5 D3h@1 | G2h@5 Rh'},
+{ch:7,id:'b-fdur',bp:76,title:'F-Dur-Tonleiter',hands:'RL',bpm:72,key:-1,
+ text:'In F-Dur ist das H zum B erniedrigt, als Vorzeichen steht ein Be. Rechts ist der Fingersatz besonders: 1 2 3 4 auf F G A B, dann schlüpft der Daumen unter auf C, weiter 2 3 4. Links wie gewohnt 5 4 3 2 1, dann 3 2 1.',
+ R:'F4q@1 G4q@2 A4q@3 Bb4q@4 | C5q@1 D5q@2 E5q@3 F5q@4 | F5q@4 E5q@3 D5q@2 C5q@1 | Bb4q@4 A4q@3 G4q@2 F4q@1 | Rw | Rw | Rw | Rw | F4w@1',
+ L:'Rw | Rw | Rw | Rw | F2q@5 G2q@4 A2q@3 Bb2q@2 | C3q@1 D3q@3 E3q@2 F3q@1 | F3q@1 E3q@2 D3q@3 C3q@1 | Bb2q@2 A2q@3 G2q@4 F2q@5 | F2w@5'},
+{ch:8,id:'b-cakkord',bp:18,title:'Der C-Dur-Akkord',hands:'RL',bpm:72,
+ text:'Ein Akkord sind drei oder mehr Töne gleichzeitig. Der C-Dur-Akkord besteht aus C, E und G. Links greifst du ihn mit 5, 3 und 1, rechts mit 1, 3 und 5. Alle Tasten genau gleichzeitig drücken, die Hand bleibt rund und locker.',
+ R:'Rw | Rw | Rw | Rw | C4+E4+G4h@135 C4+E4+G4h | C4+E4+G4w | C4+E4+G4q C4+E4+G4q C4+E4+G4h | C4+E4+G4w',
+ L:'C3+E3+G3h@531 C3+E3+G3h | C3+E3+G3w | C3+E3+G3q C3+E3+G3q C3+E3+G3h | C3+E3+G3w | C3+E3+G3h C3+E3+G3h | C3+E3+G3w | C3+E3+G3q C3+E3+G3q C3+E3+G3h | C3+E3+G3w'},
+{ch:8,id:'b-jakob',bp:19,title:'Bruder Jakob mit Akkord',hands:'RL',bpm:96,
+ text:'Die Melodie kennst du, jetzt hält die linke Hand den C-Dur-Akkord. Stell dir vor dem Spielen die Abstände vor wie auf S. 19: C, Sekunde aufwärts, Sekunde aufwärts, Terz abwärts. Bei „Ding, dang, dong“ ist auf der Zwei eine Viertelpause.',
+ R:'C4q@1 D4q@2 E4q@3 C4q@1 | C4q D4q E4q C4q | E4q@3 F4q@4 G4h@5 | E4q@3 F4q G4h | G4q@5 F4q@4 E4q@3 C4q@1 | G4q@5 F4q E4q C4q | C4q@1 Rq C4h | C4q Rq C4h',
+ L:'C3+E3+G3w@531 | C3+E3+G3w | C3+E3+G3w | C3+E3+G3w | C3+E3+G3w | C3+E3+G3w | C3+E3+G3q Rq C3+E3+G3h | C3+E3+G3q Rq C3+E3+G3h'},
+{ch:8,id:'b-froh',bp:19,title:'Melodie links, Akkord rechts',hands:'RL',bpm:88,
+ text:'Statt „Here’s a Happy Song!“ ein eigenes Stück mit derselben Idee: Die Melodie liegt links, die rechte Hand setzt den C-Dur-Akkord dazwischen. Lies vorher die Abstände: G, Sekunde abwärts, Sekunde abwärts …',
+ R:'Rw | Rq C4+E4+G4q@135 Rh | Rw | Rh C4+E4+G4h | Rw | Rq C4+E4+G4q Rh | Rw | Rh C4+E4+G4h',
+ L:'G3q@1 F3q@2 E3q@3 D3q@4 | E3q@3 F3q@2 G3h@1 | F3q@2 E3q@3 D3q@4 E3q@3 | C3w@5 | G3q@1 F3q@2 E3q@3 D3q@4 | E3q@3 D3q@4 E3q@3 F3q@2 | G3q@1 E3q@3 D3q@4 F3q@2 | E3h@3 C3h@5'},
 {ch:8,id:'l15',title:'Drei Akkorde: C, F und G',hands:'R',bpm:72,
- text:'Drei Töne gleichzeitig ergeben einen Akkord. Mit C-, F- und G-Dur kannst du schon viele Lieder begleiten. Der Daumen bleibt beim C und F auf dem C und rutscht beim G-Akkord eine Taste tiefer auf das H.',
+ text:'Zum C-Dur-Akkord kommen jetzt F-Dur und G-Dur dazu. Mit diesen drei kannst du schon viele Lieder begleiten. Der Daumen bleibt beim C und F auf dem C und rutscht beim G-Akkord eine Taste tiefer auf das H.',
  R:'C4+E4+G4h@135 C4+E4+G4h | C4+F4+A4h@135 C4+F4+A4h | B3+D4+G4h@125 B3+D4+G4h | C4+E4+G4w@135 | C4+E4+G4q C4+E4+G4q C4+F4+A4q C4+F4+A4q | B3+D4+G4q B3+D4+G4q C4+E4+G4h',
  L:'C3w | F3w | G2w | C3w | C3h F3h | G2h C3h'},
-{ch:8,id:'gebrochen',title:'Gebrochene Akkorde',hands:'R',bpm:80,
- text:'Spielt man die Töne eines Akkords nacheinander, heißt das gebrochener Akkord oder Arpeggio. Die Finger liegen wie beim Akkord bereit, du schlägst die Tasten nur einzeln an: unten, Mitte, oben, Mitte.',
- R:'C4e@1 E4e@3 G4e@5 E4e@3 C4e@1 E4e G4e E4e | C4e@1 F4e@3 A4e@5 F4e@3 C4e@1 F4e A4e F4e | B3e@1 D4e@2 G4e@5 D4e@2 B3e@1 D4e G4e D4e | C4e@1 E4e@3 G4e@5 E4e@3 C4h@1 | C4e E4e G4e E4e C4e F4e A4e F4e | B3e D4e G4e D4e C4h@1'},
 {ch:8,id:'akkordelinks',title:'Akkorde mit links',hands:'L',bpm:72,
  text:'Jetzt übernimmt die linke Hand die Akkorde C, F und G, eine Oktave tiefer. Beim C-Akkord liegen kleiner Finger, Mittelfinger und Daumen auf C, E und G. Beim F-Akkord bleibt der kleine Finger auf C, Zeigefinger und Daumen gehen auf F und A. Beim G-Akkord rutscht der kleine Finger auf H.',
  L:'C3+E3+G3h@531 C3+E3+G3h | C3+F3+A3h@521 C3+F3+A3h | B2+D3+G3h@531 B2+D3+G3h | C3+E3+G3w@531 | C3+E3+G3q C3+E3+G3q C3+F3+A3q C3+F3+A3q | B2+D3+G3q B2+D3+G3q C3+E3+G3h'},
@@ -611,340 +734,185 @@ const L=[
  text:'Die Melodie kennst du aus Kapitel 1. Jetzt begleitet die linke Hand mit den Akkorden C, F und G. Fang mit „Rechts“ an und lass die App begleiten, dann übe die linke Hand allein, und am Ende spielst du beide zusammen.',
  R:'C4q@1 D4q@2 E4q@3 F4q@4 | G4h@5 G4h | A4q@5 A4q A4q A4q | G4w@5 | A4q@5 A4q A4q A4q | G4w@5 | F4q@4 F4q F4q F4q | E4h@3 E4h | D4q@2 D4q D4q D4q | C4w@1',
  L:'C3+E3+G3w@531 | C3+E3+G3w | C3+F3+A3w@521 | C3+E3+G3w | C3+F3+A3w | C3+E3+G3w | B2+D3+G3w@531 | C3+E3+G3w | B2+D3+G3w | C3+E3+G3w'},
-{ch:8,id:'pedal',title:'Das Haltepedal',hands:'RL',bpm:66,
- text:'Jetzt kommt der rechte Fuß dazu. Wechsle das Pedal zu Beginn jedes Takts: neuen Akkord anschlagen, im selben Moment das Pedal hochlassen und sofort wieder treten. In den Takten 5 bis 7 verbindet das Pedal die gebrochenen Akkorde, du darfst die Tasten dort loslassen. Übe zuerst ohne Pedal, bis die Töne sitzen.',
- R:'C4+E4+G4w@135 | C4+F4+A4w@125 | B3+D4+G4w@125 | C4+E4+G4w@135 | E4q@1 G4q@2 C5q@5 G4q@2 | F4q@1 A4q@3 C5q@5 A4q@3 | D4q@1 G4q@3 B4q@5 G4q@3 | C4+E4+G4w@135',
- L:'C3w@5 | F3w@2 | G2w@1 | C3w@5 | C3w@5 | F3w@2 | G2w@1 | C3w@5'},
-{ch:9,id:'kanon',title:'Kanon in D (Pachelbel)',hands:'RL',bpm:60,key:2,
- text:'Die berühmte Bassmelodie von Pachelbel wiederholt sich immer wieder: D, A, H, Fis, G, D, G, A. Darüber spielt die rechte Hand lange, absteigende Töne. Neu sind zwei Kreuze vorne, D-Dur: Jedes F ist hier ein Fis und jedes C ein Cis.',
- R:'F#5h E5h | D5h C#5h | B4h A4h | B4h C#5h | D5h C#5h | B4h A4h | G4h F#4h | G4h E4h | F#4w',
- L:'D3h A2h | B2h F#2h | G2h D2h | G2h A2h | D3h A2h | B2h F#2h | G2h D2h | G2h A2h | D3w'},
-{ch:9,id:'menuett',title:'Menuett in G (Petzold)',hands:'R',bpm:84,time:[3,4],key:1,
- text:'Lange Bach zugeschrieben, heute Christian Petzold: eines der bekanntesten Anfängerstücke. 3/4-Takt, G-Dur mit Fis als Vorzeichen. Die Achtel laufen gleichmäßig, die Viertel danach ganz ruhig. Hier die ersten acht Takte der rechten Hand.',
- R:'D5q@5 G4e@1 A4e@2 B4e@3 C5e@4 | D5q@5 G4q@1 G4q@1 | E5q@5 C5e@1 D5e@2 E5e@3 F#5e@4 | G5q@5 G4q@1 G4q@1 | C5q@4 D5e@5 C5e@4 B4e@3 A4e@2 | B4q@3 C5e@4 B4e@3 A4e@2 G4e@1 | F#4q@2 G4e@1 A4e@2 B4e@3 G4e@1 | A4h.@2'},
-{ch:9,id:'praeludium',title:'Präludium in C (Bach)',hands:'R',bpm:66,
- text:'Der Anfang von Bachs Präludium C-Dur aus dem Wohltemperierten Klavier, vereinfacht: Jeder Takt ist ein gebrochener Akkord, den das Original zweimal in Sechzehnteln spielt, hier einmal in Achteln. Die zwei tiefen Töne am Taktanfang gehören der linken Hand, die spielt zuerst die App.',
- R:'Rq G4e C5e E5e G4e C5e E5e | Rq A4e D5e F5e A4e D5e F5e | Rq G4e D5e F5e G4e D5e F5e | Rq G4e C5e E5e G4e C5e E5e | Rq A4e E5e A5e A4e E5e A5e | Rq F#4e A4e D5e F#4e A4e D5e | Rq G4e D5e G5e G4e D5e G5e | Rq E4e G4e C5e E4e G4e C5e | E4+G4+C5w',
- L:'C4e E4e Rq Rh | C4e D4e Rq Rh | B3e D4e Rq Rh | C4e E4e Rq Rh | C4e E4e Rq Rh | C4e D4e Rq Rh | B3e D4e Rq Rh | B3e C4e Rq Rh | C3w'},
-{ch:9,id:'l19',title:'Für Elise',hands:'R',bpm:72,time:[3,4],pickup:1,
- text:'Der berühmte Anfang von Beethovens „Für Elise“, vereinfacht und mit doppelten Notenwerten (Achtel statt Sechzehntel). Es beginnt mit einem Auftakt. Das Dis, also D mit Kreuz, ist die schwarze Taste rechts neben dem D. Die linke Hand spielt zuerst die App.',
- R:'E5e@5 D#5e@4 | E5e@5 D#5e@4 E5e@5 B4e@2 D5e@4 C5e@3 | A4q@1 Re C4e@1 E4e@2 A4e@3 | B4q@4 Re E4e@1 G#4e@2 B4e@3 | C5q@4 Re E4e@1 E5e@5 D#5e@4 | E5e@5 D#5e@4 E5e@5 B4e@2 D5e@4 C5e@3 | A4q@1 Re C4e@1 E4e@2 A4e@3 | B4q@4 Re E4e@1 C5e@4 B4e@3 | A4h.@2',
- L:'Rq | Rh. | A2e E3e A3e Rq. | E2e E3e G#3e Rq. | A2e E3e A3e Rq. | Rh. | A2e E3e A3e Rq. | E2e E3e G#3e Rq. | A2e E3e A3e Rq.'},
-{ch:10,id:'b-c-rh',bp:8,title:'Rechte Hand in der C-Position',hands:'R',bpm:80,names:1,mark:[60],
- text:'Wie auf S. 8: Daumen auf das mittlere C, die anderen Finger auf D, E, F und G. Die Übung hier ist eine eigene und trainiert dasselbe: jeden Finger gleichmäßig anschlagen, die Hand bleibt rund und ruhig. Sag beim Spielen die Fingernummern mit.',
- R:'C4q@1 D4q@2 E4q@3 F4q@4 | G4q@5 F4q@4 E4q@3 D4q@2 | C4q@1 E4q@3 D4q@2 F4q@4 | E4q@3 G4q@5 F4q@4 D4q@2 | C4q@1 D4q@2 E4q@3 C4q@1 | E4q@3 F4q@4 G4h@5 | G4q@5 F4q@4 E4q@3 D4q@2 | C4w@1'},
-{ch:10,id:'b-freude',bp:9,title:'An die Freude',hands:'R',bpm:84,
- text:'Beethovens Melodie aus der 9. Sinfonie, hier nur mit Vierteln und Halben wie auf S. 9. Die Melodie ist gemeinfrei. Klopf zuerst den Rhythmus und zähl laut, dann spiel und sag dabei die Notennamen.',
- R:'E4q@3 E4q F4q@4 G4q@5 | G4q@5 F4q@4 E4q@3 D4q@2 | C4q@1 C4q D4q@2 E4q@3 | E4h@3 D4h@2 | E4q@3 E4q F4q@4 G4q@5 | G4q@5 F4q@4 E4q@3 D4q@2 | C4q@1 C4q D4q@2 E4q@3 | D4h@2 C4h@1'},
-{ch:10,id:'b-c-lh',bp:10,title:'Linke Hand in der C-Position',hands:'L',bpm:80,names:1,mark:[48],
- text:'Links liegt der kleine Finger auf dem C eine Oktave unter dem mittleren C, der Daumen auf G. Die Fingernummern laufen also andersherum: 5 auf C, 1 auf G. Eigene Übung zu S. 10.',
- L:'C3q@5 D3q@4 E3q@3 F3q@2 | G3q@1 F3q@2 E3q@3 D3q@4 | C3q@5 E3q@3 D3q@4 F3q@2 | E3q@3 G3q@1 F3q@2 D3q@4 | G3q@1 E3q@3 C3h@5 | E3q@3 F3q@2 G3h@1 | G3q@1 F3q@2 E3q@3 D3q@4 | C3w@5'},
-{ch:10,id:'b-auralee',bp:11,title:'Aura Lee (links)',hands:'L',bpm:72,names:1,
- text:'Ein amerikanisches Volkslied von 1861, später die Melodie von „Love Me Tender“. Du spielst es nur mit der linken Hand. Die letzte Note jeder Zeile ist eine ganze Note: vier Schläge halten und dabei „1 2 3 4“ zählen.',
- L:'C3q@5 F3q@2 E3q@3 F3q@2 | G3q@1 D3q@4 G3h@1 | F3q@2 E3q@3 D3q@4 E3q@3 | F3w@2 | C3q@5 F3q@2 E3q@3 F3q@2 | G3q@1 D3q@4 G3h@1 | F3q@2 E3q@3 D3q@4 E3q@3 | F3w@2'},
-{ch:10,id:'b-wechsel',bp:12,title:'Frage und Antwort im Klaviersystem',hands:'RL',bpm:88,
- text:'Auf S. 12 kommen beide Systeme zusammen. Statt „Rock-Along“ und „Mexikanischer Hut-Tanz“ spielst du hier ein eigenes Stück: Erst fragt die rechte Hand, dann antwortet die linke. Neu ist die Viertelpause: einen Schlag still sein und weiterzählen.',
- R:'C4q@1 E4q@3 G4q@5 Rq | G4q@5 E4q@3 C4h@1 | Rw | Rw | E4q@3 D4q@2 C4q@1 Rq | D4q@2 E4q@3 C4h@1 | Rw | Rw',
- L:'Rw | Rw | C3q@5 E3q@3 G3q@1 Rq | G3q@1 E3q@3 C3h@5 | Rw | Rw | G3q@1 F3q@2 E3q@3 Rq | D3q@4 E3q@3 C3h@5'},
-{ch:10,id:'b-sekterz',bp:14,title:'Sekunden und Terzen',hands:'R',bpm:80,
- text:'Ein Intervall ist der Abstand zwischen zwei Tönen. Sekunde: zur Nachbartaste, in den Noten von der Linie in den Zwischenraum. Terz: eine Taste überspringen, von Linie zu Linie. Sag bei jedem Schritt laut „Sekunde“ oder „Terz“.',
- R:'C4q@1 D4q@2 C4q@1 E4q@3 | D4q@2 E4q@3 D4q@2 F4q@4 | E4q@3 F4q@4 E4q@3 G4q@5 | F4h@4 D4h@2 | G4q@5 F4q@4 G4q@5 E4q@3 | F4q@4 E4q@3 F4q@4 D4q@2 | E4q@3 D4q@2 E4q@3 C4q@1 | C4w@1'},
-{ch:10,id:'b-claire',bp:14,title:'Au clair de la lune',hands:'R',bpm:80,
- text:'Ein französisches Volkslied nur aus Sekunden, Terzen und Tonwiederholungen. Spiel es leise (p, piano), wie auf S. 14 angegeben.',
- R:'C4q@1 C4q C4q D4q@2 | E4h@3 D4h@2 | C4q@1 E4q@3 D4q@2 D4q | C4w@1 | C4q@1 C4q C4q D4q@2 | E4h@3 D4h@2 | C4q@1 E4q@3 D4q@2 D4q | C4w@1'},
-{ch:10,id:'b-harm',bp:15,title:'Harmonische Intervalle',hands:'RL',bpm:72,
- text:'Harmonisch heißt: beide Töne gleichzeitig. Erst spielt rechts Sekunden und Terzen, dann links. Drück beide Tasten genau zusammen und hör auf den Klang: Sekunden reiben sich, Terzen klingen weich. Statt „Rockin’ Intervals“ eine eigene Übung.',
- R:'C4+D4h@12 C4+E4h@13 | D4+E4h@23 D4+F4h@24 | E4+F4h@34 E4+G4h@35 | C4+E4w@13 | Rw | Rw | Rw | Rw',
- L:'Rw | Rw | Rw | Rw | F3+G3h@21 E3+G3h@31 | E3+F3h@32 D3+F3h@42 | D3+E3h@43 C3+E3h@53 | C3+E3w@53'},
-{ch:10,id:'b-quart',bp:16,title:'Quarten und Quinten',hands:'RL',bpm:80,
- text:'Quarte: drei Tasten liegen dazwischen, Quinte: vier. In den Noten steht eine Quinte von Linie zu Linie mit einer Linie dazwischen. Hör gut zu, wie offen diese Abstände klingen. Statt „Meine Intervalle“ eine eigene Übung.',
- R:'C4q@1 F4q@4 C4q@1 G4q@5 | C4h@1 G4h@5 | D4q@2 G4q@5 E4q@3 C4q@1 | F4h@4 C4h@1 | Rw | Rw | Rw | Rw',
- L:'Rw | Rw | Rw | Rw | G3q@1 D3q@4 G3q@1 C3q@5 | G3h@1 C3h@5 | F3q@2 C3q@5 E3q@3 G3q@1 | C3w@5'},
-{ch:10,id:'b-wenzel',bp:16,title:'Good King Wenceslas',hands:'RL',bpm:88,
- text:'Ein englisches Weihnachtslied, gemeinfrei. Rechts liegt der 4. Finger auf F. Die Begleitung ist eine eigene: links harmonische Quarten (C und F) und Quinten (C und G), wie sie auf S. 17 eingeführt werden.',
- R:'F4q@4 F4q F4q G4q@5 | F4q@4 F4q C4h@1 | D4q@2 C4q@1 D4q@2 E4q@3 | F4h@4 F4h | F4q@4 F4q F4q G4q@5 | F4q@4 F4q C4h@1 | D4q@2 C4q@1 D4q@2 E4q@3 | F4h@4 F4h',
- L:'C3+F3w@52 | C3+G3w@51 | C3+G3w | C3+F3w@52 | C3+F3w | C3+G3w@51 | C3+G3w | C3+F3w@52'},
-{ch:10,id:'b-jingle',bp:17,title:'Jingle Bells mit Quinten',hands:'RL',bpm:100,
- text:'Der Refrain in der C-Position, nur mit Vierteln, Halben und Ganzen. Die linke Hand hält harmonische Quinten und Quarten. Eigene Begleitung, die Melodie ist gemeinfrei.',
- R:'E4q@3 E4q E4h | E4q E4q E4h | E4q G4q@5 C4q@1 D4q@2 | E4w@3 | F4q@4 F4q F4q F4q | F4q E4q@3 E4q E4q | E4q D4q@2 D4q E4q@3 | D4h@2 G4h@5 | E4q@3 E4q E4h | E4q E4q E4h | E4q G4q@5 C4q@1 D4q@2 | E4w@3 | F4q@4 F4q F4q F4q | F4q E4q@3 E4q E4q | G4q@5 G4q F4q@4 D4q@2 | C4w@1',
- L:'C3+G3w@51 | C3+G3w | C3+G3w | C3+G3w | C3+F3w@52 | C3+G3w@51 | D3+G3w@41 | D3+G3w | C3+G3w@51 | C3+G3w | C3+G3w | C3+G3w | C3+F3w@52 | C3+G3w@51 | D3+G3w@41 | C3+G3w@51'},
-{ch:10,id:'b-cakkord',bp:18,title:'Der C-Dur-Akkord',hands:'RL',bpm:72,
- text:'Ein Akkord sind drei oder mehr Töne gleichzeitig. Der C-Dur-Akkord besteht aus C, E und G. Links greifst du ihn mit 5, 3 und 1, rechts mit 1, 3 und 5. Alle Tasten genau gleichzeitig drücken, die Hand bleibt rund und locker.',
- R:'Rw | Rw | Rw | Rw | C4+E4+G4h@135 C4+E4+G4h | C4+E4+G4w | C4+E4+G4q C4+E4+G4q C4+E4+G4h | C4+E4+G4w',
- L:'C3+E3+G3h@531 C3+E3+G3h | C3+E3+G3w | C3+E3+G3q C3+E3+G3q C3+E3+G3h | C3+E3+G3w | C3+E3+G3h C3+E3+G3h | C3+E3+G3w | C3+E3+G3q C3+E3+G3q C3+E3+G3h | C3+E3+G3w'},
-{ch:10,id:'b-jakob',bp:19,title:'Bruder Jakob mit Akkord',hands:'RL',bpm:96,
- text:'Die Melodie kennst du, jetzt hält die linke Hand den C-Dur-Akkord. Stell dir vor dem Spielen die Abstände vor wie auf S. 19: C, Sekunde aufwärts, Sekunde aufwärts, Terz abwärts. Bei „Ding, dang, dong“ ist auf der Zwei eine Viertelpause.',
- R:'C4q@1 D4q@2 E4q@3 C4q@1 | C4q D4q E4q C4q | E4q@3 F4q@4 G4h@5 | E4q@3 F4q G4h | G4q@5 F4q@4 E4q@3 C4q@1 | G4q@5 F4q E4q C4q | C4q@1 Rq C4h | C4q Rq C4h',
- L:'C3+E3+G3w@531 | C3+E3+G3w | C3+E3+G3w | C3+E3+G3w | C3+E3+G3w | C3+E3+G3w | C3+E3+G3q Rq C3+E3+G3h | C3+E3+G3q Rq C3+E3+G3h'},
-{ch:10,id:'b-froh',bp:19,title:'Melodie links, Akkord rechts',hands:'RL',bpm:88,
- text:'Statt „Here’s a Happy Song!“ ein eigenes Stück mit derselben Idee: Die Melodie liegt links, die rechte Hand setzt den C-Dur-Akkord dazwischen. Lies vorher die Abstände: G, Sekunde abwärts, Sekunde abwärts …',
- R:'Rw | Rq C4+E4+G4q@135 Rh | Rw | Rh C4+E4+G4h | Rw | Rq C4+E4+G4q Rh | Rw | Rh C4+E4+G4h',
- L:'G3q@1 F3q@2 E3q@3 D3q@4 | E3q@3 F3q@2 G3h@1 | F3q@2 E3q@3 D3q@4 E3q@3 | C3w@5 | G3q@1 F3q@2 E3q@3 D3q@4 | E3q@3 D3q@4 E3q@3 F3q@2 | G3q@1 E3q@3 D3q@4 F3q@2 | E3h@3 C3h@5'},
-{ch:11,id:'b-h-l',bp:20,title:'Das H für die linke Hand',hands:'L',bpm:80,names:1,mark:[47],
- text:'Für das H unter dem C rutscht der kleine Finger links eine Taste nach unten und gleich wieder zurück. Die anderen Finger bleiben liegen.',
- L:'C3q@5 D3q@4 E3q@3 C3q@5 | B2q@5 C3q@5 D3q@4 B2q@5 | C3h@5 G3h@1 | B2h@5 G3h@1 | E3q@3 D3q@4 C3q@5 B2q@5 | C3q@5 D3q@4 E3q@3 G3q@1 | F3q@2 D3q@4 B2q@5 D3q@4 | C3w@5'},
-{ch:11,id:'b-g7-l',bp:20,title:'C-Dur und G7 links',hands:'L',bpm:72,
- text:'Zwei wichtige Akkorde: C-Dur und G7. Beim Wechsel bleibt der Daumen auf G, der Zeigefinger geht von E auf F, der kleine Finger von C auf H. Im Buch stehen darüber die Akkordsymbole C und G7, wie in Popnoten.',
+{ch:8,id:'gebrochen',title:'Gebrochene Akkorde',hands:'R',bpm:80,
+ text:'Spielt man die Töne eines Akkords nacheinander, heißt das gebrochener Akkord oder Arpeggio. Die Finger liegen wie beim Akkord bereit, du schlägst die Tasten nur einzeln an: unten, Mitte, oben, Mitte.',
+ R:'C4e@1 E4e@3 G4e@5 E4e@3 C4e@1 E4e G4e E4e | C4e@1 F4e@3 A4e@5 F4e@3 C4e@1 F4e A4e F4e | B3e@1 D4e@2 G4e@5 D4e@2 B3e@1 D4e G4e D4e | C4e@1 E4e@3 G4e@5 E4e@3 C4h@1 | C4e E4e G4e E4e C4e F4e A4e F4e | B3e D4e G4e D4e C4h@1'},
+{ch:8,id:'b-g7-l',bp:20,title:'C-Dur und G7 links',hands:'L',bpm:72,
+ text:'Jetzt kommt G7 dazu. Beim Wechsel von C-Dur zu G7 bleibt der Daumen auf G, der Zeigefinger geht von E auf F, der kleine Finger von C auf H. Im Buch stehen darüber die Akkordsymbole C und G7, wie in Popnoten.',
  L:'C3+E3+G3w@531 | B2+F3+G3w@521 | C3+E3+G3w@531 | B2+F3+G3w@521 | C3+E3+G3h@531 B2+F3+G3h@521 | C3+E3+G3h@531 B2+F3+G3h@521 | B2+F3+G3w@521 | C3+E3+G3w@531'},
-{ch:11,id:'b-merrily',bp:21,title:'Merrily We Roll Along',hands:'RL',bpm:96,
- text:'Die Melodie kennst du als „Mary Had a Little Lamb“, die linke Hand wechselt zwischen C-Dur und G7. Neu ist der Haltebogen: Er verbindet zwei gleiche Noten. Du schlägst nur die erste an und hältst über beide Notenwerte, am Schluss also acht Schläge.',
+{ch:8,id:'b-h-r',bp:22,title:'Das H rechts: C-Dur und G7',hands:'R',bpm:72,mark:[59],
+ text:'Rechts rutscht der Daumen vom C auf das H darunter. Beim Wechsel zu G7 bleibt der kleine Finger auf G, der 4. Finger geht auf F, der Daumen auf H. Im Pop und Jazz greift man Akkorde oft rechts, deshalb übst du beide Hände.',
+ R:'C4q@1 D4q@2 B3q@1 C4q@1 | E4q@3 D4q@2 B3h@1 | C4+E4+G4w@135 | B3+F4+G4w@145 | C4+E4+G4h@135 B3+F4+G4h@145 | C4+E4+G4h@135 B3+F4+G4h@145 | B3+F4+G4w@145 | C4+E4+G4w@135'},
+{ch:8,id:'b-merrily',bp:21,title:'Merrily We Roll Along',hands:'RL',bpm:96,
+ text:'Die Melodie kennst du als „Mary Had a Little Lamb“, die linke Hand wechselt zwischen C-Dur und G7. Am Schluss verbindet ein Haltebogen zwei ganze Noten: acht Schläge halten.',
  R:'E4q@3 D4q@2 C4q@1 D4q@2 | E4q@3 E4q E4h | D4q@2 D4q D4h | E4q@3 G4q@5 G4h | E4q@3 D4q@2 C4q@1 D4q@2 | E4q@3 E4q E4q E4q | D4q@2 D4q E4q@3 D4q@2 | C4w~@1 | C4w',
  L:'C3+E3+G3w@531 | C3+E3+G3w | B2+F3+G3w@521 | C3+E3+G3w@531 | C3+E3+G3w | C3+E3+G3w | B2+F3+G3w@521 | C3+E3+G3w~@531 | C3+E3+G3w'},
-{ch:11,id:'b-largo',bp:21,title:'Largo (Dvořák)',hands:'RL',bpm:60,
+{ch:8,id:'b-largo',bp:21,title:'Largo (Dvořák)',hands:'RL',bpm:60,
  text:'Langsam: das Thema aus Dvořáks Sinfonie „Aus der neuen Welt“, gemeinfrei. Die Begleitung mit C-Dur und G7 ist eine eigene. Die Haltebögen am Ende jeder Zeile verbinden zwei ganze Noten.',
  R:'E4q@3 G4q@5 G4h | E4q@3 D4q@2 C4h@1 | D4q@2 E4q@3 G4q@5 E4q@3 | D4w~@2 | D4w | E4q@3 G4q@5 G4h | E4q@3 D4q@2 C4h@1 | D4q@2 E4q@3 D4q@2 C4q@1 | C4w~@1 | C4w',
  L:'C3+E3+G3w@531 | C3+E3+G3w | C3+E3+G3w | B2+F3+G3w~@521 | B2+F3+G3w | C3+E3+G3w@531 | C3+E3+G3w | B2+F3+G3w@521 | C3+E3+G3w~@531 | C3+E3+G3w'},
-{ch:11,id:'b-h-r',bp:22,title:'Das H rechts: C-Dur und G7',hands:'R',bpm:72,mark:[59],
- text:'Rechts rutscht der Daumen vom C auf das H darunter. Beim Wechsel zu G7 bleibt der kleine Finger auf G, der 4. Finger geht auf F, der Daumen auf H. Im Pop und Jazz greift man Akkorde oft rechts, deshalb übst du beide Hände.',
- R:'C4q@1 D4q@2 B3q@1 C4q@1 | E4q@3 D4q@2 B3h@1 | C4+E4+G4w@135 | B3+F4+G4w@145 | C4+E4+G4h@135 B3+F4+G4h@145 | C4+E4+G4h@135 B3+F4+G4h@145 | B3+F4+G4w@145 | C4+E4+G4w@135'},
-{ch:11,id:'b-links',bp:23,title:'Melodie links, Akkorde rechts',hands:'RL',bpm:88,
+{ch:8,id:'b-links',bp:23,title:'Melodie links, Akkorde rechts',hands:'RL',bpm:88,
  text:'Im Buch steht hier „Mary Ann“. Dieses eigene Stück hat dieselbe Aufgabe: Die Melodie liegt links und soll deutlich klingen, die Akkorde rechts spielst du leiser. Die Akkorde wechseln zwischen C-Dur und G7.',
  R:'Rq C4+E4+G4q@135 C4+E4+G4h | Rq B3+F4+G4q@145 B3+F4+G4h | Rq C4+E4+G4q@135 C4+E4+G4h | Rq B3+F4+G4q@145 B3+F4+G4h | Rq C4+E4+G4q@135 C4+E4+G4h | Rq B3+F4+G4q@145 B3+F4+G4h | Rq B3+F4+G4q B3+F4+G4h | C4+E4+G4w@135',
  L:'C3q@5 E3q@3 G3h@1 | F3q@2 D3q@4 B2h@5 | C3q@5 E3q@3 G3q@1 E3q@3 | D3w@4 | C3q@5 E3q@3 G3h@1 | F3q@2 D3q@4 B2h@5 | D3q@4 F3q@2 E3q@3 D3q@4 | C3w@5'},
-{ch:11,id:'b-34',bp:24,title:'Dreivierteltakt mit punktierten Halben',hands:'RL',bpm:100,time:[3,4],
- text:'Neu auf S. 24: der Dreivierteltakt mit drei Schlägen pro Takt und die punktierte Halbe, die alle drei Schläge füllt. Statt „Luftballons“ ein eigenes Stück. Zähl laut „1 2 3“.',
- R:'E4q@3 F4q@4 G4q@5 | E4h.@3 | D4q@2 E4q@3 F4q@4 | D4h.@2 | E4q@3 F4q@4 G4q@5 | C4h@1 E4q@3 | D4q@2 F4q@4 B3q@1 | C4h.@1',
- L:'C3+E3+G3h.@531 | C3+E3+G3h. | B2+F3+G3h.@521 | B2+F3+G3h. | C3+E3+G3h.@531 | C3+E3+G3h. | B2+F3+G3h.@521 | C3+E3+G3h.@531'},
-{ch:11,id:'b-legato',bp:25,title:'Legato und Phrasen: ein Walzer',hands:'RL',bpm:108,time:[3,4],
+{ch:8,id:'b-legato',bp:25,title:'Legato und Phrasen: ein Walzer',hands:'RL',bpm:108,time:[3,4],
  text:'Legato heißt eng verbunden: eine Taste erst loslassen, wenn die nächste klingt. Eine Phrase ist wie ein musikalischer Satz, hier jeweils vier Takte; an ihrem Ende darfst du kurz atmen. Links ein Walzerbass: Grundton, dann zweimal der Rest des Akkords. Statt „Schlittschuh-Walzer“ ein eigener Walzer.',
  R:'G4h.@5 | E4q@3 F4q@4 G4q@5 | F4h.@4 | D4h.@2 | F4h.@4 | D4q@2 E4q@3 F4q@4 | E4h.@3 | C4h.@1 | G4h.@5 | E4q@3 F4q@4 G4q@5 | F4h.@4 | D4h.@2 | F4q@4 E4q@3 D4q@2 | B3q@1 C4q@1 D4q@2 | C4h.@1 | C4h.',
  L:'C3q@5 E3+G3q@31 E3+G3q | C3q E3+G3q E3+G3q | B2q@5 F3+G3q@21 F3+G3q | B2q F3+G3q F3+G3q | B2q F3+G3q F3+G3q | B2q F3+G3q F3+G3q | C3q@5 E3+G3q@31 E3+G3q | C3q E3+G3q E3+G3q | C3q E3+G3q E3+G3q | C3q E3+G3q E3+G3q | B2q@5 F3+G3q@21 F3+G3q | B2q F3+G3q F3+G3q | B2q F3+G3q F3+G3q | B2q F3+G3q F3+G3q | C3q@5 E3+G3q@31 E3+G3q | C3+E3+G3h.@531'},
-{ch:11,id:'b-a-l',bp:26,title:'Das A links: der F-Dur-Akkord',hands:'L',bpm:72,mark:[57],
- text:'Für den F-Dur-Akkord bleibt der kleine Finger auf C, der Zeigefinger geht auf F und der Daumen auf A, eine Taste über die C-Position hinaus. Das A steht im Bassschlüssel auf der obersten Linie.',
- L:'C3+E3+G3w@531 | C3+F3+A3w@521 | C3+E3+G3w@531 | C3+F3+A3w@521 | C3+E3+G3h@531 C3+F3+A3h@521 | C3+E3+G3h@531 B2+F3+G3h@521 | C3+F3+A3w@521 | C3+E3+G3w@531'},
-{ch:11,id:'b-saints-r',bp:27,title:'When the Saints (Melodie rechts)',hands:'RL',bpm:112,pickup:3,
+{ch:8,id:'b-saints-r',bp:27,title:'When the Saints (Melodie rechts)',hands:'RL',bpm:112,pickup:3,
  text:'Das Lied beginnt mit einem Auftakt: drei Töne vor dem ersten vollen Takt. Links begleiten C-Dur, G7 und F-Dur in ganzen Noten. Melodie gemeinfrei, Begleitung eigene, einfacher als im Buch.',
  R:'C4q@1 E4q@3 F4q@4 | G4w@5 | Rq C4q@1 E4q@3 F4q@4 | G4w@5 | Rq C4q@1 E4q@3 F4q@4 | G4h@5 E4h@3 | C4h@1 E4h@3 | D4w@2 | Rq E4q@3 E4q D4q@2 | C4h.@1 C4q | E4h@3 G4h@5 | G4q@5 F4h.@4 | Rq E4q@3 F4q@4 G4q@5 | E4h@3 C4h@1 | D4w@2 | C4w@1',
  L:'Rh. | C3+E3+G3w@531 | C3+E3+G3w | C3+E3+G3w | C3+E3+G3w | C3+E3+G3w | C3+E3+G3w | B2+F3+G3w@521 | B2+F3+G3w | C3+E3+G3w@531 | C3+E3+G3w | C3+F3+A3w@521 | C3+E3+G3w@531 | C3+E3+G3w | B2+F3+G3w@521 | C3+E3+G3w@531'},
-{ch:11,id:'b-a-r',bp:28,title:'Das A rechts: C-Dur und F-Dur',hands:'R',bpm:72,mark:[69],
- text:'Rechts bleibt der Daumen in beiden Akkorden auf C. Für F-Dur geht der Mittelfinger von E auf F und der kleine Finger von G auf A.',
- R:'C4+E4+G4w@135 | C4+F4+A4w@135 | C4+E4+G4h@135 C4+F4+A4h@135 | C4+E4+G4w@135 | C4+E4+G4h@135 C4+F4+A4h@135 | C4+E4+G4h@135 B3+F4+G4h@145 | B3+F4+G4w@145 | C4+E4+G4w@135'},
-{ch:11,id:'b-saints-l',bp:29,title:'When the Saints (Melodie links)',hands:'RL',bpm:112,pickup:3,
+{ch:8,id:'b-saints-l',bp:29,title:'When the Saints (Melodie links)',hands:'RL',bpm:112,pickup:3,
  text:'Jetzt tauschen die Hände: Die Melodie liegt links eine Oktave tiefer, rechts begleiten die Akkorde C-Dur, G7 und F-Dur. Spiel die Melodie kräftiger als die Akkorde.',
  R:'Rh. | C4+E4+G4w@135 | C4+E4+G4w | C4+E4+G4w | C4+E4+G4w | C4+E4+G4w | C4+E4+G4w | B3+F4+G4w@145 | B3+F4+G4w | C4+E4+G4w@135 | C4+E4+G4w | C4+F4+A4w@135 | C4+E4+G4w@135 | C4+E4+G4w | B3+F4+G4w@145 | C4+E4+G4w@135',
  L:'C3q@5 E3q@3 F3q@2 | G3w@1 | Rq C3q@5 E3q@3 F3q@2 | G3w@1 | Rq C3q@5 E3q@3 F3q@2 | G3h@1 E3h@3 | C3h@5 E3h@3 | D3w@4 | Rq E3q@3 E3q D3q@4 | C3h.@5 C3q | E3h@3 G3h@1 | G3q@1 F3h.@2 | Rq E3q@3 F3q@2 G3q@1 | E3h@3 C3h@5 | D3w@4 | C3w@5'},
-{ch:12,id:'b-gpos',bp:30,title:'Die G-Position',hands:'RL',bpm:80,names:1,mark:[43,67],
- text:'Neue Lage für beide Hände: Rechts liegt der Daumen auf dem G auf der zweiten Linie, links der kleine Finger auf dem G auf der untersten Linie des Bassschlüssels. Beide Hände spielen G, A, H, C, D.',
- R:'G4q@1 A4q@2 B4q@3 C5q@4 | D5h@5 B4h@3 | Rw | Rw | G4q@1 B4q@3 D5q@5 B4q@3 | A4q@2 C5q@4 G4h@1 | Rw | Rw',
- L:'Rw | Rw | G2q@5 A2q@4 B2q@3 C3q@2 | D3h@1 B2h@3 | Rw | Rw | G2q@5 B2q@3 D3q@1 B2q@3 | A2q@4 C3q@2 G2h@5'},
-{ch:12,id:'b-gint',bp:30,title:'Intervalle in der G-Position',hands:'RL',bpm:72,
- text:'Harmonische Intervalle in der neuen Lage. Benenne sie beim Spielen: Sekunde, Terz, Quarte, Quinte.',
- R:'G4+A4h@12 G4+B4h@13 | G4+C5h@14 G4+D5h@15 | Rw | Rw | B4+D5h@35 A4+C5h@24 | G4+B4w@13 | Rw | Rw',
- L:'Rw | Rw | C3+D3h@21 B2+D3h@31 | A2+D3h@41 G2+D3h@51 | Rw | Rw | G2+B2h@53 B2+D3h@31 | G2+D3w@51'},
-{ch:12,id:'b-love',bp:31,title:'Love Somebody',hands:'RL',bpm:96,
- text:'Ein amerikanisches Volkslied in der G-Position. Wie im Buch: erst die linke Hand allein üben und die Intervalle benennen. Die Begleitung hier ist eine eigene mit Quinten und Terzen.',
- R:'G4q@1 B4q@3 D5q@5 D5q | A4q@2 B4q@3 C5h@4 | G4q@1 B4q@3 D5q@5 D5q | C5q@4 B4q@3 A4h@2 | G4q@1 B4q@3 D5q@5 D5q | A4q@2 B4q@3 C5h@4 | B4q@3 B4q A4q@2 A4q | G4w@1',
- L:'G2+D3w@51 | A2+C3w@42 | G2+D3w@51 | A2+C3w@42 | G2+D3w@51 | A2+C3w@42 | B2+D3h@31 A2+C3h@42 | G2+D3w@51'},
-{ch:12,id:'b-kreuz',bp:33,title:'Das Kreuz: Fis',hands:'RL',bpm:84,mark:[66],
- text:'Ein Kreuz ♯ vor einer Note erhöht sie zur nächsten Taste rechts, meist einer schwarzen. Aus F wird Fis. Es gilt bis zum Ende des Takts. Für das Fis rutscht der rechte Daumen eine Taste nach unten. Statt „Geld“ ein eigenes Stück.',
- R:'G4q@1 A4q@2 B4q@3 A4q@2 | G4q@1 F#4q@1 G4h@1 | B4q@3 C5q@4 D5q@5 B4q@3 | A4q@2 F#4q@1 G4h@1 | D5q@5 C5q@4 B4q@3 A4q@2 | G4q@1 A4q@2 F#4h@1 | G4q@1 B4q@3 A4q@2 F#4q@1 | G4w@1',
- L:'G2+D3w@51 | G2+D3w | G2+D3w | A2+C3w@42 | G2+D3w@51 | A2+C3w@42 | G2+D3w@51 | G2+D3w'},
-{ch:12,id:'b-gd7-l',bp:34,title:'G-Dur und D7 links',hands:'L',bpm:72,
+{ch:9,id:'b-gd7-l',bp:34,title:'G-Dur und D7 links',hands:'L',bpm:72,
  text:'Wie C-Dur und G7, nur eine Quinte höher: Beim Wechsel von G-Dur zu D7 bleibt der Daumen auf D, der Zeigefinger geht von H auf C, der kleine Finger von G auf Fis.',
  L:'G2+B2+D3w@531 | F#2+C3+D3w@521 | G2+B2+D3w@531 | F#2+C3+D3w@521 | G2+B2+D3h@531 F#2+C3+D3h@521 | G2+B2+D3h@531 F#2+C3+D3h@521 | F#2+C3+D3w@521 | G2+B2+D3w@531'},
-{ch:12,id:'b-kuckuck',bp:35,title:'Kuckuck, Kuckuck, ruft’s aus dem Wald',hands:'RL',bpm:104,time:[3,4],
- text:'Das Kinderlied heißt im Buch „Der Kuckuck“. Melodie und Text sind gemeinfrei, die Begleitung ist eine eigene: G-Dur und D7, jeweils drei Schläge lang.',
- R:'D5h@5 B4q@3 | D5h@5 B4q@3 | A4q@2 G4q@1 A4q@2 | G4h.@1 | A4q@2 A4q B4q@3 | C5h@4 A4q@2 | B4q@3 B4q C5q@4 | D5h@5 B4q@3 | D5h@5 B4q@3 | D5h@5 B4q@3 | A4q@2 G4q@1 A4q@2 | G4h.@1',
- L:'G2+B2+D3h.@531 | G2+B2+D3h. | F#2+C3+D3h.@521 | G2+B2+D3h.@531 | F#2+C3+D3h.@521 | F#2+C3+D3h. | G2+B2+D3h.@531 | G2+B2+D3h. | G2+B2+D3h. | G2+B2+D3h. | F#2+C3+D3h.@521 | G2+B2+D3h.@531'},
-{ch:12,id:'b-gd7-r',bp:36,title:'G-Dur und D7 rechts, gebrochen',hands:'R',bpm:76,
+{ch:9,id:'b-gd7-r',bp:36,title:'G-Dur und D7 rechts, gebrochen',hands:'R',bpm:76,
  text:'Rechts bleibt der kleine Finger in beiden Akkorden auf D, der 4. Finger nimmt im D7 das C, der Daumen rutscht auf Fis. Spielt man die Töne eines Akkords nacheinander, heißt er gebrochener Akkord.',
  R:'G4+B4+D5w@135 | F#4+C5+D5w@145 | G4q@1 B4q@3 D5h@5 | F#4q@1 C5q@4 D5h@5 | G4q@1 B4q@3 D5q@5 B4q@3 | F#4q@1 C5q@4 D5q@5 C5q@4 | F#4+C5+D5w@145 | G4+B4+D5w@135'},
-{ch:12,id:'b-harfe',bp:37,title:'Pedal und gebrochene Akkorde',hands:'RL',bpm:72,time:[3,4],
- text:'Das rechte Pedal hebt die Dämpfer, die Töne klingen weiter. Tritt es nach dem ersten Ton jedes Takts und wechsle zu Beginn des nächsten: hoch und sofort wieder runter. Statt „Harfenlied“ ein eigenes Stück: links gebrochene Akkorde, rechts lange Töne.',
- R:'D5h.@5 | B4h.@3 | C5h.@4 | A4h.@2 | B4h.@3 | D5h.@5 | A4h@2 C5q@4 | B4h.@3',
- L:'G2q@5 B2q@3 D3q@1 | G2q B2q D3q | F#2q@5 C3q@2 D3q@1 | F#2q C3q D3q | G2q@5 B2q@3 D3q@1 | G2q B2q D3q | F#2q@5 C3q@2 D3q@1 | G2q@5 B2q@3 D3q@1'},
-{ch:12,id:'b-e-l',bp:38,title:'Das E links: C-Dur in neuer Stellung',hands:'L',bpm:72,mark:[52],
+{ch:9,id:'b-e-l',bp:38,title:'Das E links: C-Dur in neuer Stellung',hands:'L',bpm:72,mark:[52],
  text:'Den C-Dur-Akkord kannst du auch mit G als tiefstem Ton greifen: G, C, E. So muss die Hand aus der G-Position nicht springen. Der kleine Finger bleibt auf G, der Zeigefinger geht auf C, der Daumen eine Taste über die Lage hinaus auf E.',
  L:'G2+B2+D3w@531 | G2+C3+E3w@521 | G2+B2+D3w@531 | F#2+C3+D3w@521 | G2+B2+D3h@531 G2+C3+E3h@521 | G2+B2+D3h@531 F#2+C3+D3h@521 | G2+C3+E3w@521 | G2+B2+D3w@531'},
-{ch:12,id:'b-walzer-g',bp:39,title:'Drei Akkorde in G',hands:'RL',bpm:104,time:[3,4],
+{ch:9,id:'b-e-r',bp:40,title:'Das E rechts: C-Dur in neuer Stellung',hands:'R',bpm:72,mark:[76],
+ text:'Auch rechts geht C-Dur aus der G-Position als G, C, E: Der Daumen bleibt auf G, der Mittelfinger geht auf C, der kleine Finger auf E.',
+ R:'G4+B4+D5w@135 | G4+C5+E5w@135 | G4+B4+D5w@135 | F#4+C5+D5w@145 | G4+B4+D5h@135 G4+C5+E5h@135 | G4+B4+D5h@135 F#4+C5+D5h@145 | G4+C5+E5w@135 | G4+B4+D5w@135'},
+{ch:9,id:'b-walzer-g',bp:39,title:'Drei Akkorde in G',hands:'RL',bpm:104,time:[3,4],
  text:'Ein eigenes Stück im Dreivierteltakt mit G-Dur, C-Dur in der neuen Stellung und D7. Im Buch steht hier „Beautiful Brown Eyes“.',
  R:'B4h.@3 | B4q@3 A4q@2 G4q@1 | C5h.@4 | C5q@4 B4q@3 A4q@2 | D5h@5 C5q@4 | B4q@3 A4q@2 G4q@1 | A4h.@2 | A4h. | B4h.@3 | B4q@3 A4q@2 G4q@1 | C5h.@4 | C5q@4 B4q@3 A4q@2 | D5h@5 C5q@4 | B4q@3 A4q@2 B4q@3 | A4h.@2 | G4h.@1',
  L:'G2+B2+D3h.@531 | G2+B2+D3h. | G2+C3+E3h.@521 | G2+C3+E3h. | G2+B2+D3h.@531 | G2+B2+D3h. | F#2+C3+D3h.@521 | F#2+C3+D3h. | G2+B2+D3h.@531 | G2+B2+D3h. | G2+C3+E3h.@521 | G2+C3+E3h. | G2+B2+D3h.@531 | G2+B2+D3h. | F#2+C3+D3h.@521 | G2+B2+D3h.@531'},
-{ch:12,id:'b-e-r',bp:40,title:'Das E rechts: C-Dur in neuer Stellung',hands:'R',bpm:72,mark:[76],
- text:'Auch rechts geht C-Dur aus der G-Position als G, C, E: Der Daumen bleibt auf G, der Mittelfinger geht auf C, der kleine Finger auf E.',
- R:'G4+B4+D5w@135 | G4+C5+E5w@135 | G4+B4+D5w@135 | F#4+C5+D5w@145 | G4+B4+D5h@135 G4+C5+E5h@135 | G4+B4+D5h@135 F#4+C5+D5h@145 | G4+C5+E5w@135 | G4+B4+D5w@135'},
-{ch:12,id:'b-melodie-akk',bp:41,title:'Melodie aus gebrochenen Akkorden',hands:'RL',bpm:96,time:[3,4],
+{ch:9,id:'b-melodie-akk',bp:41,title:'Melodie aus gebrochenen Akkorden',hands:'RL',bpm:96,time:[3,4],
  text:'Viele Melodien bestehen aus Akkordtönen. Hier spielt die rechte Hand die Akkorde gebrochen, links liegen sie als Block. Statt „Alpenmelodie“ eine eigene Übung.',
  R:'G4q@1 B4q@3 D5q@5 | B4h.@3 | G4q@1 C5q@3 E5q@5 | C5h.@3 | F#4q@1 C5q@4 D5q@5 | C5h@4 A4q@2 | B4h.@3 | G4h.@1',
  L:'G2+B2+D3h.@531 | G2+B2+D3h. | G2+C3+E3h.@521 | G2+C3+E3h. | F#2+C3+D3h.@521 | F#2+C3+D3h. | G2+B2+D3h.@531 | G2+B2+D3h.'},
-{ch:12,id:'b-cmittel',bp:42,title:'Die C-Mittelposition',hands:'RL',bpm:84,mark:[60],
- text:'Beide Daumen teilen sich das mittlere C: Links liegen die Finger auf F, G, A, H, C, rechts auf C bis G. Die Melodie wandert zwischen den Händen hin und her. Im Buch heißt das Stück „Beide Daumen auf C!“, dies ist ein eigenes.',
- R:'Rw | Rw | C4q@1 E4q@3 G4h@5 | F4q@4 D4q@2 C4h@1 | Rw | Rw | E4q@3 F4q@4 G4q@5 E4q@3 | C4w@1',
- L:'C4q@1 B3q@2 A3q@3 G3q@4 | F3h@5 A3h@3 | Rw | Rw | A3q@3 G3q@4 F3q@5 A3q@3 | B3q@2 A3q@3 C4h@1 | Rw | Rw'},
-{ch:12,id:'b-crescendo',bp:43,title:'Crescendo und Diminuendo',hands:'RL',bpm:100,time:[3,4],
- text:'Crescendo heißt allmählich lauter, diminuendo allmählich leiser. In jeder Vier-Takt-Gruppe wirst du bis zum höchsten Ton lauter und danach wieder leiser. Statt „Walzer“ ein eigenes Stück in der C-Mittelposition.',
- R:'E4h.@3 | F4h.@4 | G4q@5 F4q@4 E4q@3 | D4h.@2 | E4q@3 F4q@4 G4q@5 | G4h.@5 | F4q@4 E4q@3 D4q@2 | C4h.@1',
- L:'C4h.@1 | A3h.@3 | C4h.@1 | G3h.@4 | C4h.@1 | B3h.@2 | G3h.@4 | C4h.@1'},
-{ch:13,id:'b-morning',bp:44,title:'Good Morning to You',hands:'RL',bpm:104,time:[3,4],pickup:1,
- text:'Die Melodie kennst du vom Geburtstag: Die Schwestern Hill schrieben sie 1893 als Morgengruß, sie ist gemeinfrei. Beide Hände spielen in der C-Mittelposition. An der Fermate in Takt 6 (Bogen mit Punkt) hältst du das A etwas länger.',
- R:'Rq | Rh C4q@1 | Rh. | Rh D4q@2 | C4h@1 Rq | G4q@5 E4q@3 C4q@1 | Rh. | F4q@4 E4q@3 C4q@1 | D4q@2 C4h@1',
- L:'G3q@4 | A3q@3 G3q@4 Rq | B3h@2 G3q@4 | A3q@3 G3q@4 Rq | Rh G3q@4 | Rh. | B3q@2 A3h@3 | Rh. | Rh.'},
-{ch:13,id:'b-geburtstag',bp:45,title:'Geburtstagslied mit Achteln',hands:'RL',bpm:104,time:[3,4],pickup:1,
- text:'Dieselbe Melodie, aber mit Achteln: Zwei Achtel sind so lang wie eine Viertel. Zähl „1 und 2 und 3 und“, die beiden Achtel am Anfang fallen auf „3 und“.',
- R:'Rq | Rh C4q@1 | Rh. | Rh D4q@2 | C4h@1 Rq | G4q@5 E4q@3 C4q@1 | Rh F4e@4 F4e | E4q@3 C4q@1 D4q@2 | C4h.@1',
- L:'G3e@4 G3e | A3q@3 G3q@4 Rq | B3h@2 G3e@4 G3e | A3q@3 G3q@4 Rq | Rh G3e@4 G3e | Rh. | B3q@2 A3q@3 Rq | Rh. | Rh.'},
-{ch:13,id:'b-standing',bp:46,title:'Standing in the Need of Prayer',hands:'RL',bpm:92,pickup:1,
- text:'Ein Spiritual, gemeinfrei. Beide Hände in der C-Position, in Takt 3 und 7 kommen Achtel. Im Buch wird mit D.C. al Fine wiederholt: zurück zum Anfang und bis „Fine“ spielen. Hier ist der erste Teil zweimal ausgeschrieben, die Begleitung ist eine eigene.',
- R:'E4q@3 | E4h.@3 E4q | E4q@3 D4q@2 C4h@1 | C4e@1 C4e C4e C4e E4q@3 D4q@2 | C4h.@1 E4q@3 | E4h.@3 E4q | E4q@3 D4q@2 C4h@1 | C4e@1 C4e C4e C4e E4q@3 D4q@2 | C4h.@1',
- L:'Rq | C3+E3+G3w@531 | B2+F3+G3h@521 C3+E3+G3h@531 | C3+E3+G3h@531 B2+F3+G3h@521 | C3+E3+G3h.@531 Rq | C3+E3+G3w@531 | B2+F3+G3h@521 C3+E3+G3h@531 | C3+E3+G3h@531 B2+F3+G3h@521 | C3+E3+G3h.@531'},
-{ch:13,id:'b-punktiert',bp:48,title:'Punktierte Viertel',hands:'R',bpm:84,
- text:'Der Punkt verlängert eine Note um die Hälfte: Die punktierte Viertel dauert eineinhalb Schläge, danach folgt meist eine Achtel auf dem „und“. Zähl „1 (und) 2 und“ und klopf den Rhythmus zuerst. Eigene Übung zu S. 48.',
- R:'C4q.@1 D4e@2 E4q@3 C4q@1 | E4q.@3 F4e@4 G4h@5 | G4q.@5 F4e@4 E4q@3 D4q@2 | C4h@1 G4h@5 | E4q.@3 D4e@2 C4q@1 E4q@3 | D4q.@2 C4e@1 D4h@2 | E4q.@3 F4e@4 G4q@5 E4q@3 | C4w@1'},
-{ch:13,id:'b-auld',bp:49,title:'Auld Lang Syne',hands:'RL',bpm:76,pickup:1,
- text:'Das schottische Neujahrslied ist auf S. 49 ein Warm-up. Gleich am Anfang steht die punktierte Viertel: lang, kurz. Rechts liegt der Daumen auf C, das A nimmst du mit dem kleinen Finger. Links spielst du nur den Auftakt und die Töne in Takt 7.',
- R:'Rq | C4q.@1 C4e C4q E4q@3 | D4q.@2 C4e@1 D4q@2 E4e@3 D4e@2 | C4q.@1 C4e E4q@3 G4q@4 | A4h.@5 A4q | G4q.@4 E4e@3 E4q C4q@1 | D4q.@2 C4e@1 D4q@2 E4e@3 D4e@2 | C4q.@1 Re Rh | C4h.@1',
- L:'G3q@4 | Rw | Rw | Rw | Rw | Rw | Rw | Rq. A3e@3 A3q G3q@4 | Rh.'},
-{ch:13,id:'b-alouette',bp:50,title:'Alouette',hands:'RL',bpm:104,
- text:'Ein französisches Volkslied mit Achteln und punktierten Vierteln, links C-Dur und G7. Melodie gemeinfrei, Begleitung eigene.',
- R:'C4q.@1 D4e@2 E4q@3 E4q | D4e@2 C4e@1 D4e@2 E4e@3 C4q@1 Rq | C4q.@1 D4e@2 E4q@3 E4q | D4e@2 C4e@1 D4e@2 E4e@3 C4h@1 | G4e@5 G4e G4q Rh | G4q@5 F4q@4 E4q@3 D4q@2 | C4q.@1 D4e@2 E4q@3 E4q | D4e@2 C4e@1 D4e@2 E4e@3 C4h@1',
- L:'C3+E3+G3w@531 | B2+F3+G3h@521 C3+E3+G3q@531 Rq | C3+E3+G3w@531 | B2+F3+G3h@521 C3+E3+G3h@531 | C3+E3+G3h@531 Rh | B2+F3+G3w@521 | C3+E3+G3w@531 | B2+F3+G3h@521 C3+E3+G3h@531'},
-{ch:13,id:'b-24',bp:51,title:'Der Zweivierteltakt',hands:'RL',bpm:96,time:[2,4],
- text:'Im 2/4-Takt hat jeder Takt nur zwei Schläge. In „Kum-ba-yah“ auf S. 51 wechselt der Takt sogar zwischen 2/4 und 4/4. Hier ein eigenes Stück ganz im 2/4-Takt, die Akkorde wechseln jeden Takt oder jeden zweiten.',
- R:'C4q@1 E4q@3 | G4h@5 | F4q@4 D4q@2 | E4h@3 | E4e@3 F4e@4 G4q@5 | E4q@3 C4q@1 | D4e@2 E4e@3 D4q@2 | C4h@1',
- L:'C3+E3+G3h@531 | C3+E3+G3h | B2+F3+G3h@521 | C3+E3+G3h@531 | C3+E3+G3h | C3+E3+G3h | B2+F3+G3h@521 | C3+E3+G3h@531'},
-{ch:14,id:'b-sexte',bp:52,title:'Die Sexte',hands:'R',bpm:76,mark:[69],
- text:'Bei einer Sexte liegen vier weiße Tasten dazwischen. In den Noten steht eine Note auf einer Linie, die andere in einem Zwischenraum. Die rechte Hand braucht dafür einen sechsten Ton: Der kleine Finger spielt G oder A. Erst einzeln von C aus, dann zusammen.',
- R:'C4q@1 D4q@2 C4q@1 E4q@3 | C4q@1 F4q@4 C4q@1 G4q@5 | C4h@1 A4h@5 | C4+A4w@15 | C4+D4h@12 C4+E4h@13 | C4+F4h@14 C4+G4h@15 | C4+A4w@15 | C4+E4+G4w@135'},
-{ch:14,id:'b-lavender',bp:53,title:'Lavender’s Blue',hands:'RL',bpm:104,time:[3,4],
- text:'Ein englisches Volkslied. Quinten (C–G) und Sexten (C–A) greifst du rechts mit 1 und 5. Melodie gemeinfrei, Begleitung eigene.',
- R:'C4q@1 G4q@5 G4q | G4q@5 F4e@4 E4e@3 D4e@2 C4e@1 | C4q@1 A4q@5 A4q | A4h.@5 | C4q@1 G4q@5 G4q | G4q@5 F4e@4 E4e@3 D4e@2 C4e@1 | F4q@4 E4q@3 D4q@2 | C4h.@1',
- L:'C3+E3+G3h.@531 | C3+E3+G3h. | C3+F3+A3h.@521 | C3+F3+A3h. | C3+E3+G3h.@531 | C3+E3+G3h. | B2+F3+G3h.@521 | C3+E3+G3h.@531'},
-{ch:14,id:'b-michael',bp:54,title:'Michael, Row the Boat Ashore',hands:'RL',bpm:88,pickup:2,
- text:'Ein Spiritual, gemeinfrei. Die rechte Hand braucht sechs Töne, deshalb spielt ein Finger zwei verschiedene Tasten, wie auf S. 54 erklärt. Die Begleitung ist eine eigene.',
- R:'C4q@1 E4q@3 | G4q.@4 E4e@3 G4q@4 A4q@5 | G4h@4 E4q@3 G4q@5 | A4w@5 | G4h@5 E4q@3 G4q@5 | G4q.@5 E4e@3 F4q@4 E4q@3 | D4h@2 C4q@1 D4q@2 | E4h@3 D4h@2 | C4h@1',
- L:'Rh | C3+E3+G3w@531 | C3+E3+G3w | C3+F3+A3w@521 | C3+E3+G3w@531 | C3+E3+G3w | B2+F3+G3w@521 | C3+E3+G3h@531 B2+F3+G3h@521 | C3+E3+G3h@531'},
-{ch:14,id:'b-sexten',bp:56,title:'Sexten auf und ab',hands:'RL',bpm:72,
- text:'Sexten sind im Jazz, Rock und Pop beliebt. Die Hand bleibt in der Sextenform (1 und 5) und wandert als Ganzes Ton für Ton. Erst rechts aufwärts und zurück, dann links abwärts und zurück. Statt „Lone Star Waltz“ diese eigene Übung.',
- R:'C4+A4q@15 D4+B4q@15 E4+C5q@15 F4+D5q@15 | G4+E5w@15 | G4+E5q@15 F4+D5q@15 E4+C5q@15 D4+B4q@15 | C4+A4w@15 | Rw | Rw | Rw | Rw',
- L:'Rw | Rw | Rw | Rw | E3+C4q@51 D3+B3q@51 C3+A3q@51 B2+G3q@51 | A2+F3w@51 | A2+F3q@51 B2+G3q@51 C3+A3q@51 D3+B3q@51 | E3+C4w@51'},
-{ch:14,id:'b-staccato',bp:57,title:'Staccato und Legato',hands:'R',bpm:96,hold:false,
- text:'Ein Punkt über oder unter der Note heißt staccato: sehr kurz spielen, als wäre die Taste heiß. Die App zeigt die Punkte nicht an, deshalb gilt hier: alle Viertel kurz und federnd, die Halben und die Ganze lang und gebunden. Die Prüfung der Notenlänge ist in dieser Lektion aus.',
- R:'C4q@1 E4q@3 G4q@5 E4q@3 | C4h@1 Rh | D4q@2 F4q@4 G4q@5 F4q@4 | D4h@2 Rh | E4q@3 G4q@5 F4q@4 D4q@2 | E4q@3 C4q@1 D4h@2 | C4q@1 E4q@3 G4q@5 E4q@3 | C4w@1'},
-{ch:14,id:'b-septokt',bp:58,title:'Septimen und Oktaven',hands:'R',bpm:72,
- text:'Septime: Beide Noten stehen auf Linien oder beide in Zwischenräumen, mit zwei Linien dazwischen. Oktave: der gleiche Ton acht Stufen höher, eine Note auf einer Linie, die andere im Zwischenraum. Der Daumen bleibt auf C, die Hand spreizt sich immer weiter.',
- R:'C4h@1 D4h@2 | C4h@1 E4h@3 | C4h@1 F4h@4 | C4h@1 G4h@5 | C4h@1 A4h@5 | C4h@1 B4h@5 | C4h@1 C5h@5 | C4+C5w@15'},
-{ch:14,id:'b-b',bp:60,title:'Das B (♭)',hands:'RL',bpm:96,mark:[70],
- text:'Ein Be ♭ erniedrigt eine Note zur nächsten Taste links. Aus H wird B, die schwarze Taste links neben dem H. Es gilt bis zum Taktende. Statt „Rock It Away“ ein eigenes Stück: Das B gibt der Melodie einen bluesigen Klang.',
- R:'G4q@1 Bb4q@3 C5h@4 | G4q@1 Bb4q@3 C5h@4 | Bb4q@3 A4q@2 G4q@1 A4q@2 | Bb4w@3 | G4q@1 Bb4q@3 C5h@4 | G4q@1 Bb4q@3 D5h@5 | C5q@4 Bb4q@3 A4q@2 Bb4q@3 | G4w@1',
- L:'C3+E3+G3w@531 | C3+E3+G3w | C3+F3+A3w@521 | C3+E3+G3w@531 | C3+E3+G3w | C3+E3+G3w | C3+F3+A3w@521 | C3+E3+G3w@531'},
-{ch:15,id:'b-tetra',bp:61,title:'Ganztöne, Halbtöne, Tetrachord',hands:'RL',bpm:76,
- text:'Halbtonschritt: zur direkt benachbarten Taste. Ganztonschritt: eine Taste liegt dazwischen. Ein Tetrachord sind vier Töne mit dem Muster Ganz, Ganz, Halb, zum Beispiel C D E F. Zwei Tetrachorde mit einem Ganzton dazwischen ergeben eine Dur-Tonleiter: links C D E F, rechts G A H C.',
- R:'C4q@1 D4q@2 E4q@3 F4q@4 | F4q@4 E4q@3 D4q@2 C4q@1 | G4q@1 A4q@2 B4q@3 C5q@4 | C5q@4 B4q@3 A4q@2 G4q@1 | Rw | G4q@1 A4q@2 B4q@3 C5q@4 | C5q@4 B4q@3 A4q@2 G4q@1 | Rw',
- L:'Rw | Rw | Rw | Rw | C4q@5 D4q@4 E4q@3 F4q@2 | Rw | Rw | F4q@2 E4q@3 D4q@4 C4q@5'},
-{ch:15,id:'b-cdur-links',bp:62,title:'C-Dur-Tonleiter links',hands:'L',bpm:72,
- text:'Links lautet der Fingersatz aufwärts 5 4 3 2 1, dann greift der Mittelfinger über den Daumen auf A, weiter 2 und 1. Abwärts nach dem A schlüpft der Daumen unter auf G. Das Handgelenk bleibt ruhig. Zuerst in Vierteln, dann in Achteln.',
- L:'C3q@5 D3q@4 E3q@3 F3q@2 | G3q@1 A3q@3 B3q@2 C4q@1 | C4q@1 B3q@2 A3q@3 G3q@1 | F3q@2 E3q@3 D3q@4 C3q@5 | C3e@5 D3e@4 E3e@3 F3e@2 G3e@1 A3e@3 B3e@2 C4e@1 | C4e@1 B3e@2 A3e@3 G3e@1 F3e@2 E3e@3 D3e@4 C3e@5 | C3w@5'},
-{ch:15,id:'b-joy',bp:63,title:'Joy to the World',hands:'RL',bpm:92,
- text:'Die Melodie beginnt mit der ganzen C-Dur-Tonleiter abwärts: Daumen untersetzen und Mittelfinger übersetzen wie in den Tonleitern. Melodie gemeinfrei (19. Jahrhundert), Begleitung eigene mit C-Dur, F-Dur und G7.',
- R:'C5h@5 B4q.@4 A4e@3 | G4h.@2 F4q@1 | E4h@3 D4h@2 | C4h.@1 G4q@1 | A4h.@2 A4q | B4h.@3 B4q | C5h.@4 C5q | C5q@5 B4q@4 A4q@3 G4q@2 | G4q.@2 F4e@1 E4q@3 C5q@5 | C5q@5 B4q@4 A4q@3 G4q@2 | G4q.@2 F4e@1 E4q@3 E4q | E4q E4q E4q E4e@3 F4e@4 | G4h.@5 F4e@4 E4e@3 | D4q@2 D4q D4q D4e@2 E4e@3 | F4h.@4 E4e@3 D4e@2 | C4q@1 C5h@5 A4q@3 | G4q.@2 F4e@1 E4q@3 F4q@4 | E4h@3 D4h@2 | C4w@1',
- L:'C3+E3+G3w@531 | C3+E3+G3w | C3+E3+G3h B2+F3+G3h@521 | C3+E3+G3w@531 | C3+F3+A3w@521 | B2+F3+G3w@521 | C3+E3+G3w@531 | C3+E3+G3w | C3+E3+G3w | C3+E3+G3w | C3+E3+G3w | C3+E3+G3w | C3+E3+G3w | B2+F3+G3w@521 | B2+F3+G3w | C3+E3+G3h@531 C3+F3+A3h@521 | C3+E3+G3h@531 B2+F3+G3h@521 | C3+E3+G3h@531 B2+F3+G3h@521 | C3+E3+G3w@531'},
-{ch:15,id:'b-dreiklang',bp:64,title:'Dreiklänge auf jeder Stufe',hands:'R',bpm:72,
+{ch:9,id:'pedal',title:'Das Haltepedal',hands:'RL',bpm:66,
+ text:'Jetzt kommt der rechte Fuß dazu. Wechsle das Pedal zu Beginn jedes Takts: neuen Akkord anschlagen, im selben Moment das Pedal hochlassen und sofort wieder treten. In den Takten 5 bis 7 verbindet das Pedal die gebrochenen Akkorde, du darfst die Tasten dort loslassen. Übe zuerst ohne Pedal, bis die Töne sitzen.',
+ R:'C4+E4+G4w@135 | C4+F4+A4w@125 | B3+D4+G4w@125 | C4+E4+G4w@135 | E4q@1 G4q@2 C5q@5 G4q@2 | F4q@1 A4q@3 C5q@5 A4q@3 | D4q@1 G4q@3 B4q@5 G4q@3 | C4+E4+G4w@135',
+ L:'C3w@5 | F3w@2 | G2w@1 | C3w@5 | C3w@5 | F3w@2 | G2w@1 | C3w@5'},
+{ch:9,id:'b-harfe',bp:37,title:'Pedal und gebrochene Akkorde',hands:'RL',bpm:72,time:[3,4],
+ text:'Noch ein Stück mit Pedal: Tritt es nach dem ersten Ton jedes Takts und wechsle zu Beginn des nächsten, hoch und sofort wieder runter. Links gebrochene Akkorde, rechts lange Töne. Statt „Harfenlied“ aus dem Buch ein eigenes Stück.',
+ R:'D5h.@5 | B4h.@3 | C5h.@4 | A4h.@2 | B4h.@3 | D5h.@5 | A4h@2 C5q@4 | B4h.@3',
+ L:'G2q@5 B2q@3 D3q@1 | G2q B2q D3q | F#2q@5 C3q@2 D3q@1 | F#2q C3q D3q | G2q@5 B2q@3 D3q@1 | G2q B2q D3q | F#2q@5 C3q@2 D3q@1 | G2q@5 B2q@3 D3q@1'},
+{ch:10,id:'b-dreiklang',bp:64,title:'Dreiklänge auf jeder Stufe',hands:'R',bpm:72,
  text:'Ein Dreiklang besteht aus Grundton, Terz und Quinte, alle auf Linien oder alle in Zwischenräumen. Auf jedem Ton der Tonleiter lässt sich einer bauen. Lern die Kombinationen auswendig: CEG, DFA, EGH, FAC, GHD, ACE, HDF.',
  R:'C4+E4+G4q@135 D4+F4+A4q@135 E4+G4+B4q@135 F4+A4+C5q@135 | G4+B4+D5q@135 A4+C5+E5q@135 B4+D5+F5q@135 C5+E5+G5q@135 | C5+E5+G5q@135 B4+D5+F5q@135 A4+C5+E5q@135 G4+B4+D5q@135 | F4+A4+C5q@135 E4+G4+B4q@135 D4+F4+A4q@135 C4+E4+G4q@135 | C4+E4+G4w@135'},
-{ch:15,id:'b-haupt-c',bp:66,title:'Hauptdreiklänge in C-Dur',hands:'RL',bpm:72,
+{ch:10,id:'b-haupt-c',bp:66,title:'Hauptdreiklänge in C-Dur',hands:'RL',bpm:72,
  text:'Erst links, dann rechts, dann beide zusammen: C – F – C – G7 – C, also I – IV – I – V7 – I. Dank der Umkehrungen bewegen sich nur einzelne Finger.',
  R:'Rw | Rw | Rw | C4+E4+G4h@135 C4+F4+A4h@135 | C4+E4+G4h@135 B3+F4+G4h@145 | C4+E4+G4w@135 | C4+E4+G4h@135 C4+F4+A4h@135 | C4+E4+G4h@135 B3+F4+G4h@145 | C4+E4+G4w@135',
  L:'C3+E3+G3h@531 C3+F3+A3h@521 | C3+E3+G3h@531 B2+F3+G3h@521 | C3+E3+G3w@531 | Rw | Rw | Rw | C3+E3+G3h@531 C3+F3+A3h@521 | C3+E3+G3h@531 B2+F3+G3h@521 | C3+E3+G3w@531'},
-{ch:15,id:'b-blues',bp:67,title:'Ein Blues in C',hands:'RL',bpm:96,
- text:'Ein Blues hat meist zwölf Takte mit festem Plan: vier Takte I, zwei Takte IV, zwei Takte I, je ein Takt V7 und IV, zwei Takte I. Statt „Got Those Blues“ ein eigener Blues. Das Es vor dem E klingt typisch: schnell darüberrutschen.',
- R:'Eb4e@2 E4e@3 G4q@5 E4q@3 C4q@1 | D4q@2 E4h@3 Rq | Eb4e@2 E4e@3 G4q@5 E4q@3 C4q@1 | D4q@2 E4q@3 C4h@1 | F4q@4 A4q@5 F4q@4 C4q@1 | D4q@2 F4h@4 Rq | Eb4e@2 E4e@3 G4q@5 E4q@3 C4q@1 | D4q@2 E4h@3 Rq | G4q@5 F4q@4 D4q@2 B3q@1 | A4q@5 F4q@4 C4h@1 | Eb4e@2 E4e@3 G4q@5 E4q@3 C4q@1 | D4q@2 E4q@3 C4h@1',
- L:'C3+E3+G3w@531 | C3+E3+G3w | C3+E3+G3w | C3+E3+G3w | C3+F3+A3w@521 | C3+F3+A3w | C3+E3+G3w@531 | C3+E3+G3w | B2+F3+G3w@521 | C3+F3+A3w@521 | C3+E3+G3w@531 | C3+E3+G3w'},
-{ch:15,id:'b-smoky',bp:70,title:'On Top of Old Smoky',hands:'RL',bpm:112,time:[3,4],pickup:1,
+{ch:10,id:'b-smoky',bp:70,title:'On Top of Old Smoky',hands:'RL',bpm:112,time:[3,4],pickup:1,
  text:'Die rechte Hand beginnt in einer erweiterten Lage: C, E, G und das hohe C mit 1, 2, 3 und 5. Danach geht sie zurück in die C-Position. Amerikanisches Volkslied, Begleitung eigene mit I, IV und V7.',
  R:'C4q@1 | C4q@1 E4q@2 G4q@3 | C5h.@5 | A4h.@4 | A4h@4 F4q@2 | F4q@2 G4q@3 A4q@4 | G4h.@3 | G4h. | G4h@3 C4q@1 | C4q@1 E4q@3 G4q@5 | G4h.@5 | D4h.@2 | D4h@2 E4q@3 | F4q@4 E4q@3 D4q@2 | C4h.@1 | C4h',
  L:'Rq | C3+E3+G3h.@531 | C3+E3+G3h. | C3+F3+A3h.@521 | C3+F3+A3h. | C3+F3+A3h. | C3+E3+G3h.@531 | C3+E3+G3h. | C3+E3+G3h. | C3+E3+G3h. | B2+F3+G3h.@521 | B2+F3+G3h. | B2+F3+G3h. | B2+F3+G3h. | C3+E3+G3h.@531 | C3+E3+G3h'},
-{ch:16,id:'b-gdur',bp:72,title:'G-Dur-Tonleiter in Gegenbewegung',hands:'RL',bpm:72,key:1,
- text:'G-Dur hat ein Fis, deshalb steht ein Kreuz als Vorzeichen am Anfang: Jedes F ist ein Fis. Erst die linke Hand allein, dann beide Hände in Gegenbewegung wie auf S. 72: Rechts geht es aufwärts, links abwärts, und beide Hände benutzen gleichzeitig dieselben Finger.',
- R:'Rw | Rw | G4q@1 A4q@2 B4q@3 C5q@1 | D5q@2 E5q@3 F#5q@4 G5q@5 | G5q@5 F#5q@4 E5q@3 D5q@2 | C5q@1 B4q@3 A4q@2 G4q@1 | G4w@1',
- L:'G2q@5 A2q@4 B2q@3 C3q@2 | D3q@1 E3q@3 F#3q@2 G3q@1 | G3q@1 F#3q@2 E3q@3 D3q@1 | C3q@2 B2q@3 A2q@4 G2q@5 | G2q@5 A2q@4 B2q@3 C3q@2 | D3q@1 E3q@3 F#3q@2 G3q@1 | G3w@1'},
-{ch:16,id:'b-cancan',bp:73,title:'Can-Can (Offenbach)',hands:'RL',bpm:120,key:1,
- text:'Neue Fingertechnik: Wiederholt sich ein Ton, nimmst du manchmal einen anderen Finger, damit die Hand danach richtig liegt. In Takt 3 spielst du das D erst mit 5, dann mit 4, in Takt 5 das A mit 1 und dann mit 2. Melodie von Offenbach, gemeinfrei, Begleitung eigene.',
- R:'G4w@1 | A4q@2 C5q@4 B4q@3 A4q@2 | D5h@5 D5h@4 | D5q@4 E5q@5 B4q@2 C5q@3 | A4h@1 A4h@2 | A4q@2 C5q@4 B4q@3 A4q@2 | G4q@1 G5q@5 F#5q@4 E5q@3 | D5q@2 C5q@1 B4q@3 A4q@2 | G4w@1 | A4q@2 C5q@4 B4q@3 A4q@2 | D5h@5 D5h@4 | D5q@4 E5q@5 B4q@2 C5q@3 | A4h@1 A4h@2 | A4q@2 C5q@4 B4q@3 A4q@2 | G4q@1 D5q@5 A4q@2 B4q@3 | G4h@1 Rh',
- L:'G2h@5 B2+D3h@31 | F#2h@5 C3+D3h@21 | G2h@5 B2+D3h@31 | G2h B2+D3h | F#2h@5 C3+D3h@21 | F#2h C3+D3h | G2h@5 B2+D3h@31 | F#2h@5 C3+D3h@21 | G2h@5 B2+D3h@31 | F#2h@5 C3+D3h@21 | G2h@5 B2+D3h@31 | G2h B2+D3h | F#2h@5 C3+D3h@21 | F#2h C3+D3h | G2+B2+D3h@531 F#2+C3+D3h@521 | G2+B2+D3h@531 Rh'},
-{ch:16,id:'b-haupt-g',bp:74,title:'Hauptdreiklänge in G-Dur',hands:'RL',bpm:72,key:1,
+{ch:10,id:'b-blues',bp:67,title:'Ein Blues in C',hands:'RL',bpm:96,
+ text:'Ein Blues hat meist zwölf Takte mit festem Plan: vier Takte I, zwei Takte IV, zwei Takte I, je ein Takt V7 und IV, zwei Takte I. Statt „Got Those Blues“ ein eigener Blues. Das Es vor dem E klingt typisch: schnell darüberrutschen.',
+ R:'Eb4e@2 E4e@3 G4q@5 E4q@3 C4q@1 | D4q@2 E4h@3 Rq | Eb4e@2 E4e@3 G4q@5 E4q@3 C4q@1 | D4q@2 E4q@3 C4h@1 | F4q@4 A4q@5 F4q@4 C4q@1 | D4q@2 F4h@4 Rq | Eb4e@2 E4e@3 G4q@5 E4q@3 C4q@1 | D4q@2 E4h@3 Rq | G4q@5 F4q@4 D4q@2 B3q@1 | A4q@5 F4q@4 C4h@1 | Eb4e@2 E4e@3 G4q@5 E4q@3 C4q@1 | D4q@2 E4q@3 C4h@1',
+ L:'C3+E3+G3w@531 | C3+E3+G3w | C3+E3+G3w | C3+E3+G3w | C3+F3+A3w@521 | C3+F3+A3w | C3+E3+G3w@531 | C3+E3+G3w | B2+F3+G3w@521 | C3+F3+A3w@521 | C3+E3+G3w@531 | C3+E3+G3w'},
+{ch:10,id:'b-haupt-g',bp:74,title:'Hauptdreiklänge in G-Dur',hands:'RL',bpm:72,key:1,
  text:'In G-Dur sind die Hauptdreiklänge G-Dur (I), C-Dur (IV) und D7 (V7). Mit den Stellungen, die du aus der G-Position kennst, bewegen sich nur einzelne Finger. Erst links, dann rechts, dann beide.',
  R:'Rw | Rw | Rw | G4+B4+D5h@135 G4+C5+E5h@135 | G4+B4+D5h@135 F#4+C5+D5h@145 | G4+B4+D5w@135 | G4+B4+D5h@135 G4+C5+E5h@135 | G4+B4+D5h@135 F#4+C5+D5h@145 | G4+B4+D5w@135',
  L:'G2+B2+D3h@531 G2+C3+E3h@521 | G2+B2+D3h@531 F#2+C3+D3h@521 | G2+B2+D3w@531 | Rw | Rw | Rw | G2+B2+D3h@531 G2+C3+E3h@521 | G2+B2+D3h@531 F#2+C3+D3h@521 | G2+B2+D3w@531'},
-{ch:16,id:'b-synkope',bp:75,title:'Synkopen',hands:'RL',bpm:92,
- text:'Eine Synkope ist ein Ton zwischen den Schlägen, der über den nächsten Schlag hinweg klingt: Achtel, Viertel, Achtel. Die Viertel in der Mitte beginnt auf „und“. In Takt 3 verbindet ein Haltebogen das E über die Drei. Klatsch den Rhythmus erst und zähl „1 und 2 und“. Statt „Why Am I Blue?“ ein eigenes Stück.',
- R:'G4e@5 E4q@3 G4e@5 E4h@3 | F4e@4 D4q@2 F4e@4 D4h@2 | E4q@3 G4e@5 E4e~@3 E4h | D4e@2 C4q@1 D4e@2 E4h@3 | G4e@5 E4q@3 G4e@5 E4h@3 | F4e@4 D4q@2 F4e@4 D4h@2 | E4e@3 F4e@4 G4q@5 E4q@3 D4q@2 | C4w@1',
- L:'C3+E3+G3w@531 | B2+F3+G3w@521 | C3+E3+G3w@531 | B2+F3+G3h@521 C3+E3+G3h@531 | C3+E3+G3w@531 | B2+F3+G3w@521 | C3+E3+G3h@531 B2+F3+G3h@521 | C3+E3+G3w@531'},
-{ch:16,id:'b-fdur',bp:76,title:'F-Dur-Tonleiter',hands:'RL',bpm:72,key:-1,
- text:'In F-Dur ist das H zum B erniedrigt, als Vorzeichen steht ein Be. Rechts ist der Fingersatz besonders: 1 2 3 4 auf F G A B, dann schlüpft der Daumen unter auf C, weiter 2 3 4. Links wie gewohnt 5 4 3 2 1, dann 3 2 1.',
- R:'F4q@1 G4q@2 A4q@3 Bb4q@4 | C5q@1 D5q@2 E5q@3 F5q@4 | F5q@4 E5q@3 D5q@2 C5q@1 | Bb4q@4 A4q@3 G4q@2 F4q@1 | Rw | Rw | Rw | Rw | F4w@1',
- L:'Rw | Rw | Rw | Rw | F2q@5 G2q@4 A2q@3 Bb2q@2 | C3q@1 D3q@3 E3q@2 F3q@1 | F3q@1 E3q@2 D3q@3 C3q@1 | Bb2q@2 A2q@3 G2q@4 F2q@5 | F2w@5'},
-{ch:16,id:'b-achtelpause',bp:77,title:'Achtelpause und Akzent',hands:'RL',bpm:96,key:-1,
- text:'Achtelpause: einen halben Schlag aussetzen. Akzent (>): diesen Ton betonen. Hier fällt die Achtelpause immer auf die 4, die Achtel danach führt in den nächsten Takt. Betone die erste Note jedes Takts. Statt „Little Brown Jug“ ein eigenes Stück in F-Dur.',
- R:'F4q@1 A4q@3 C5q@5 Re A4e@3 | Bb4q@4 G4q@2 Bb4q@4 Re G4e@2 | A4q@3 C5q@5 A4q@3 Re F4e@1 | G4h@2 C5h@5 | F4q@1 A4q@3 C5q@5 Re A4e@3 | Bb4q@4 G4q@2 Bb4q@4 Re G4e@2 | A4q@3 G4q@2 F4q@1 Re G4e@2 | F4h.@1 Rq',
- L:'F2+A2+C3w@531 | E2+Bb2+C3w@521 | F2+A2+C3w@531 | E2+Bb2+C3w@521 | F2+A2+C3w@531 | E2+Bb2+C3w@521 | F2+A2+C3h@531 E2+Bb2+C3h@521 | F2+A2+C3h.@531 Rq'},
-{ch:16,id:'b-haupt-f',bp:78,title:'Hauptdreiklänge in F-Dur',hands:'RL',bpm:72,key:-1,
+{ch:10,id:'b-haupt-f',bp:78,title:'Hauptdreiklänge in F-Dur',hands:'RL',bpm:72,key:-1,
  text:'In F-Dur heißen die Hauptdreiklänge F-Dur (I), B-Dur (IV) und C7 (V7). Wieder bewegen sich nur einzelne Finger. Erst links, dann rechts, dann beide.',
  R:'Rw | Rw | Rw | F4+A4+C5h@135 F4+Bb4+D5h@135 | F4+A4+C5h@135 E4+Bb4+C5h@145 | F4+A4+C5w@135 | F4+A4+C5h@135 F4+Bb4+D5h@135 | F4+A4+C5h@135 E4+Bb4+C5h@145 | F4+A4+C5w@135',
  L:'F2+A2+C3h@531 F2+Bb2+D3h@521 | F2+A2+C3h@531 E2+Bb2+C3h@521 | F2+A2+C3w@531 | Rw | Rw | Rw | F2+A2+C3h@531 F2+Bb2+D3h@521 | F2+A2+C3h@531 E2+Bb2+C3h@521 | F2+A2+C3w@531'},
-{ch:16,id:'b-gebrochen-f',bp:80,title:'Gebrochene Begleitung in F',hands:'RL',bpm:72,key:-1,
+{ch:10,id:'b-gebrochen-f',bp:80,title:'Gebrochene Begleitung in F',hands:'RL',bpm:72,key:-1,
  text:'Statt Akkorde nur anzuschlagen, spielt die linke Hand sie gebrochen. Das klingt weicher und fließender. Rechts singt eine langsame Melodie darüber, gern mit Pedal pro Takt. Statt „O Sole Mio!“ ein eigenes Stück.',
  R:'A4h.@3 G4q@2 | F4h@1 C5h@5 | Bb4h.@4 A4q@3 | G4w@2 | G4h.@2 A4q@3 | Bb4h@4 G4h@2 | A4h@3 G4h@2 | F4w@1',
  L:'F2q@5 A2q@3 C3q@1 A2q@3 | F2q@5 A2q@3 C3q@1 A2q@3 | E2q@5 Bb2q@2 C3q@1 Bb2q@2 | E2q@5 Bb2q@2 C3q@1 Bb2q@2 | E2q@5 Bb2q@2 C3q@1 Bb2q@2 | E2q@5 Bb2q@2 C3q@1 Bb2q@2 | F2q@5 A2q@3 C3q@1 A2q@3 | F2+A2+C3w@531'},
-{ch:17,id:'b-amoll',bp:82,title:'a-Moll, harmonisch',hands:'RL',bpm:72,
+{ch:11,id:'b-amoll',bp:82,title:'a-Moll, harmonisch',hands:'RL',bpm:72,
  text:'Zu C-Dur gehört die parallele Molltonart a-Moll, ohne Vorzeichen. In der harmonischen Molltonleiter ist der 7. Ton erhöht: G wird zu Gis. Dieses Kreuz steht nicht vorne, sondern jedes Mal vor der Note. Erst rechts, dann links.',
  R:'A4q@1 B4q@2 C5q@3 D5q@1 | E5q@2 F5q@3 G#5q@4 A5q@5 | A5q@5 G#5q@4 F5q@3 E5q@2 | D5q@1 C5q@3 B4q@2 A4q@1 | Rw | Rw | Rw | Rw | A4w@1',
  L:'Rw | Rw | Rw | Rw | A2q@5 B2q@4 C3q@3 D3q@2 | E3q@1 F3q@3 G#3q@2 A3q@1 | A3q@1 G#3q@2 F3q@3 E3q@1 | D3q@2 C3q@3 B2q@4 A2q@5 | A2w@5'},
-{ch:17,id:'b-greensleeves',bp:84,title:'Greensleeves',hands:'RL',bpm:84,time:[3,4],pickup:1,
+{ch:11,id:'b-greensleeves',bp:84,title:'Greensleeves',hands:'RL',bpm:84,time:[3,4],pickup:1,
  text:'Eine englische Melodie aus dem 16. Jahrhundert, gemeinfrei, in a-Moll. Wie auf S. 84 hilft das Pedal: bei jedem neuen Akkord hochlassen und sofort wieder treten, dann klingt es verbunden, ohne zu verschwimmen. Begleitung eigene.',
  R:'A4q@1 | C5h@2 D5q@3 | E5q.@4 F5e@5 E5q@4 | D5h@3 B4q@1 | G4q.@1 A4e@2 B4q@3 | C5h@4 A4q@2 | A4q.@2 G#4e@1 A4q@2 | B4h@3 G#4q@1 | E4h@1 A4q@1 | C5h@2 D5q@3 | E5q.@4 F5e@5 E5q@4 | D5h@3 B4q@1 | G4q.@1 A4e@2 B4q@3 | C5q.@4 B4e@3 A4q@2 | G#4q.@1 F#4e@1 G#4q@2 | A4h@3',
  L:'Rq | A2+C3+E3h.@531 | A2+C3+E3h. | G2+B2+D3h.@531 | G2+B2+D3h. | A2+C3+E3h.@531 | G#2+D3+E3h.@521 | G#2+D3+E3h. | A2+C3+E3h.@531 | A2+C3+E3h. | A2+C3+E3h. | G2+B2+D3h.@531 | G2+B2+D3h. | A2+C3+E3h.@531 | G#2+D3+E3h.@521 | A2+C3+E3h@531'},
-{ch:17,id:'b-durmoll',bp:86,title:'Dur- und Molldreiklänge',hands:'R',bpm:66,
+{ch:11,id:'b-durmoll',bp:86,title:'Dur- und Molldreiklänge',hands:'R',bpm:66,
  text:'Ein Durdreiklang besteht aus Grundton, großer Terz (vier Halbtonschritte) und reiner Quinte. Senkst du die Terz um einen Halbton, wird daraus ein Molldreiklang. Spiel jeweils Dur, dann Moll, und hör hin: Dur klingt hell, Moll dunkler.',
  R:'C4+E4+G4h@135 C4+Eb4+G4h@135 | D4+F#4+A4h@135 D4+F4+A4h@135 | E4+G#4+B4h@135 E4+G4+B4h@135 | F4+A4+C5h@135 F4+Ab4+C5h@135 | G4+B4+D5h@135 G4+Bb4+D5h@135 | A4+C#5+E5h@135 A4+C5+E5h@135 | C4+E4+G4w@135'},
-{ch:17,id:'b-haupt-a',bp:86,title:'Hauptdreiklänge in a-Moll',hands:'RL',bpm:72,
+{ch:11,id:'b-haupt-a',bp:86,title:'Hauptdreiklänge in a-Moll',hands:'RL',bpm:72,
  text:'In a-Moll sind die Hauptdreiklänge a-Moll (i), d-Moll (iv) und E7 (V7). Kleine römische Zahlen stehen für Mollakkorde. Im E7 kommt wieder das Gis vor.',
  R:'Rw | Rw | Rw | A4+C5+E5h@135 A4+D5+F5h@135 | A4+C5+E5h@135 G#4+D5+E5h@145 | A4+C5+E5w@135 | A4+C5+E5h@135 A4+D5+F5h@135 | A4+C5+E5h@135 G#4+D5+E5h@145 | A4+C5+E5w@135',
  L:'A2+C3+E3h@531 A2+D3+F3h@521 | A2+C3+E3h@531 G#2+D3+E3h@521 | A2+C3+E3w@531 | Rw | Rw | Rw | A2+C3+E3h@531 A2+D3+F3h@521 | A2+C3+E3h@531 G#2+D3+E3h@521 | A2+C3+E3w@531'},
-{ch:17,id:'b-moses',bp:87,title:'Go Down, Moses',hands:'RL',bpm:80,pickup:1,
+{ch:11,id:'b-moses',bp:87,title:'Go Down, Moses',hands:'RL',bpm:80,pickup:1,
  text:'Ein Spiritual in a-Moll, gemeinfrei. Das Gis vor dem A ist der erhöhte 7. Ton. Bei „Go down, Moses“ springt die rechte Hand: Daumen auf A, dann 4 auf D und 5 auf E. Begleitung eigene mit a-Moll, d-Moll und E7.',
  R:'E4q@1 | C5q@5 C5q B4q@4 B4q | C5q@5 C5q A4h@3 | E4q@1 E4q G#4q@2 G#4q | A4h.@3 E4q@1 | C5q@5 C5q B4q@4 B4q | C5q@5 C5q A4h@3 | E4q@1 E4q G#4q@2 G#4q | A4h.@3 Rq | A4q@1 A4h.@1 | D5q@4 D5h.@4 | E5h@5 E5q.@5 D5e@4 | E5q@5 D5q@4 C5q.@3 A4e@1 | C5q@3 A4h.@1 | C5q@3 A4h.@1 | E4q@1 E4q G#4q@2 G#4q | A4h.@3',
  L:'Rq | A2+C3+E3w@531 | A2+C3+E3w | G#2+D3+E3w@521 | A2+C3+E3w@531 | A2+C3+E3w | A2+C3+E3w | G#2+D3+E3w@521 | A2+C3+E3h.@531 Rq | A2+C3+E3w@531 | A2+D3+F3w@521 | A2+C3+E3w@531 | G#2+D3+E3w@521 | A2+C3+E3w@531 | A2+C3+E3w | G#2+D3+E3w@521 | A2+C3+E3h.@531'},
-{ch:17,id:'b-dmoll',bp:88,title:'d-Moll, harmonisch',hands:'RL',bpm:72,key:-1,
+{ch:11,id:'b-dmoll',bp:88,title:'d-Moll, harmonisch',hands:'RL',bpm:72,key:-1,
  text:'d-Moll ist die parallele Molltonart zu F-Dur, mit einem Be als Vorzeichen. In der harmonischen d-Moll-Tonleiter wird der 7. Ton erhöht: C wird zu Cis. Erst rechts, dann links.',
  R:'D4q@1 E4q@2 F4q@3 G4q@1 | A4q@2 Bb4q@3 C#5q@4 D5q@5 | D5q@5 C#5q@4 Bb4q@3 A4q@2 | G4q@1 F4q@3 E4q@2 D4q@1 | Rw | Rw | Rw | Rw | D4w@1',
  L:'Rw | Rw | Rw | Rw | D3q@5 E3q@4 F3q@3 G3q@2 | A3q@1 Bb3q@3 C#4q@2 D4q@1 | D4q@1 C#4q@2 Bb3q@3 A3q@1 | G3q@2 F3q@3 E3q@4 D3q@5 | D3w@5'},
-{ch:17,id:'b-scarborough',bp:89,title:'Scarborough Fair',hands:'RL',bpm:96,time:[3,4],key:-1,
+{ch:11,id:'b-scarborough',bp:89,title:'Scarborough Fair',hands:'RL',bpm:96,time:[3,4],key:-1,
  text:'Ein altes englisches Volkslied in d-Moll. In Takt 7 steht ein H mit Auflösungszeichen statt des B, das gibt den typischen alten Klang. Spiel leise und gebunden. Melodie gemeinfrei, Begleitung eigene.',
  R:'D4h@1 D4q | A4h@5 A4q | E4q.@2 F4e@3 E4q@2 | D4h.@1 | Rq A4q@2 C5q@4 | D5h@5 C5q@4 | A4q@2 B4q@3 G4q@1 | A4h.@2 | D5h@5 D5q | C5h@4 A4q@2 | A4q@3 G4q@2 F4q@1 | E4h. | D4h@1 A4q@5 | G4h@4 F4q@3 | E4q@3 D4q@2 C4q@1 | D4h.@2',
  L:'D3+F3+A3h.@531 | D3+F3+A3h. | C3+E3+G3h.@531 | D3+F3+A3h.@531 | D3+F3+A3h. | D3+F3+A3h. | D3+G3+B3h.@521 | D3+F3+A3h.@531 | D3+F3+A3h. | C3+F3+A3h.@521 | D3+F3+A3h.@531 | C3+E3+G3h.@531 | D3+F3+A3h.@531 | C3+E3+G3h.@531 | C3+E3+G3h. | D3+F3+A3h.@531'},
-{ch:17,id:'b-haupt-d',bp:90,title:'Hauptdreiklänge in d-Moll',hands:'RL',bpm:84,time:[3,4],key:-1,
+{ch:11,id:'b-haupt-d',bp:90,title:'Hauptdreiklänge in d-Moll',hands:'RL',bpm:84,time:[3,4],key:-1,
  text:'In d-Moll heißen die Hauptdreiklänge d-Moll (i), g-Moll (iv) und A7 (V7), im A7 steht das Cis. Erst als Block links, dann rechts, am Schluss links gebrochen wie im Warm-up auf S. 90.',
  R:'Rh. | Rh. | Rh. | Rh. | Rh. | D4+F4+A4h.@135 | D4+G4+Bb4h.@135 | D4+F4+A4h.@135 | C#4+G4+A4h.@145 | D4+F4+A4h.@135 | Rh. | Rh. | Rh. | Rh. | D4+F4+A4h.@135',
  L:'D3+F3+A3h.@531 | D3+G3+Bb3h.@521 | D3+F3+A3h.@531 | C#3+G3+A3h.@521 | D3+F3+A3h.@531 | Rh. | Rh. | Rh. | Rh. | Rh. | D3q@5 F3q@3 A3q@1 | D3q@5 G3q@2 Bb3q@1 | D3q@5 F3q@3 A3q@1 | C#3q@5 G3q@2 A3q@1 | D3+F3+A3h.@531'},
-{ch:18,id:'b-entertainer',bp:94,title:'The Entertainer (Joplin)',hands:'RL',bpm:76,pickup:1,
- text:'Scott Joplins Ragtime von 1902 ist gemeinfrei. Hier eine eigene, vereinfachte Fassung des Hauptthemas mit Achteln. Viele Haltebögen: verbundene Töne nur einmal anschlagen und weiterhalten. Joplin schrieb selbst darüber: nicht schnell!',
- R:'D4e@1 D#4e@2 | E4e@3 C5q@5 E4e@3 C5q@5 E4e@3 C5e~@5 | C5h~ C5e C5e@1 D5e@2 D#5e@3 | E5e@4 C5e@1 D5e@2 E5q@4 B4e@1 D5q@3 | C5h.@2 D4e@1 D#4e@2 | E4e@3 C5q@5 E4e@3 C5q@5 E4e@3 C5e~@5 | C5h~ C5e A4e@3 G4e@2 F#4e@1 | A4e@2 C5e@3 E5q@5 D5e@4 C5e@3 A4e@2 D5e~@4 | D5h. D4e@1 D#4e@2 | E4e@3 C5q@5 E4e@3 C5q@5 E4e@3 C5e~@5 | C5h~ C5e C5e@1 D5e@2 D#5e@3 | E5e@4 C5e@1 D5e@2 E5q@4 B4e@1 D5q@3 | C5h.@2',
- L:'Rq | C3+E3+G3h@531 C3+E3+G3h | C3+E3+G3h C3+E3+G3h | C3+E3+G3h@531 B2+F3+G3h@521 | C3+E3+G3h.@531 Rq | C3+E3+G3h C3+E3+G3h | C3+E3+G3h F#2+C3+D3h@521 | F#2+C3+D3w | G2+B2+D3h.@531 Rq | C3+E3+G3h@531 C3+E3+G3h | C3+E3+G3h C3+E3+G3h | C3+E3+G3h@531 B2+F3+G3h@521 | C3+E3+G3h.@531'},
-{ch:18,id:'b-triolen',bp:96,title:'Achteltriolen',hands:'RL',bpm:72,
- text:'Drei Achtel mit einer 3 darüber heißen Triole: Sie teilen einen Schlag in drei gleiche Teile statt in zwei. Zähl pro Schlag „Ei-ne-und“ oder „Mar-zi-pan“, die Viertel danach wieder normal.',
- R:'C4e3@1 D4e3@2 E4e3@3 F4e3@4 G4e3@5 F4e3@4 E4q@3 C4q@1 | D4e3@2 E4e3@3 F4e3@4 G4e3@5 F4e3@4 E4e3@3 D4h@2 | C4e3@1 E4e3@3 G4e3@5 E4e3@3 C4e3@1 E4e3@3 G4h@5 | G4e3@5 F4e3@4 E4e3@3 D4e3@2 C4e3@1 D4e3@2 C4h@1',
- L:'C3+E3+G3w@531 | B2+F3+G3w@521 | C3+E3+G3w@531 | B2+F3+G3h@521 C3+E3+G3h@531'},
-{ch:18,id:'b-amazing',bp:96,title:'Amazing Grace',hands:'RL',bpm:72,time:[3,4],pickup:1,
- text:'Ein amerikanisches Kirchenlied (Melodie um 1829), gemeinfrei. Wie im Buch kommen Triolen als Verzierung vor: E, D und C teilen sich einen Schlag. Langsam und gesungen spielen, gern mit Pedal bei jedem Akkordwechsel. Begleitung eigene.',
- R:'G4q@1 | C5h@3 E5e3@5 D5e3@4 C5e3@3 | E5h@5 D5q@4 | C5h@3 A4q@2 | G4h@1 G4q | C5h@3 E5e3@5 D5e3@4 C5e3@3 | E5h@5 D5q@4 | G5h.~@5 | G5h E5q@3 | G5h@5 E5e3@3 D5e3@2 C5e3@1 | E5h@3 D5q@2 | C5h@3 A4q@2 | G4h@1 G4q | C5h@3 E5e3@5 D5e3@4 C5e3@3 | E5h@5 D5q@4 | C5h.~@3 | C5h',
- L:'Rq | C3+E3+G3h.@531 | C3+E3+G3h. | C3+F3+A3h.@521 | C3+E3+G3h.@531 | C3+E3+G3h. | C3+E3+G3h. | B2+D3+G3h.@531 | B2+D3+G3h. | C3+E3+G3h.@531 | C3+E3+G3h. | C3+F3+A3h.@521 | C3+E3+G3h.@531 | C3+E3+G3h. | B2+F3+G3h.@521 | C3+E3+G3h.@531 | C3+E3+G3h'},
-{ch:18,id:'b-tonarten',bp:104,title:'Hauptdreiklänge in fünf Tonarten',hands:'RL',bpm:76,
+{ch:11,id:'b-tonarten',bp:104,title:'Hauptdreiklänge in fünf Tonarten',hands:'RL',bpm:76,
  text:'Zum Nachschlagen wie auf S. 104: in jeder Tonart dieselbe Folge I – IV – I – V7 – I, mit den Stellungen, bei denen die Hand kaum springt. Nacheinander C-Dur, G-Dur, F-Dur, a-Moll und d-Moll. Die Stücke auf S. 98 bis 103 sind urheberrechtlich geschützt und deshalb nicht in der App.',
  R:'C4+E4+G4h@135 C4+F4+A4h@135 | C4+E4+G4h@135 B3+F4+G4h@145 | C4+E4+G4w@135 | G4+B4+D5h@135 G4+C5+E5h@135 | G4+B4+D5h@135 F#4+C5+D5h@145 | G4+B4+D5w@135 | F4+A4+C5h@135 F4+Bb4+D5h@135 | F4+A4+C5h@135 E4+Bb4+C5h@145 | F4+A4+C5w@135 | A4+C5+E5h@135 A4+D5+F5h@135 | A4+C5+E5h@135 G#4+D5+E5h@145 | A4+C5+E5w@135 | D4+F4+A4h@135 D4+G4+Bb4h@135 | D4+F4+A4h@135 C#4+G4+A4h@145 | D4+F4+A4w@135',
  L:'C3+E3+G3h@531 C3+F3+A3h@521 | C3+E3+G3h@531 B2+F3+G3h@521 | C3+E3+G3w@531 | G2+B2+D3h@531 G2+C3+E3h@521 | G2+B2+D3h@531 F#2+C3+D3h@521 | G2+B2+D3w@531 | F2+A2+C3h@531 F2+Bb2+D3h@521 | F2+A2+C3h@531 E2+Bb2+C3h@521 | F2+A2+C3w@531 | A2+C3+E3h@531 A2+D3+F3h@521 | A2+C3+E3h@531 G#2+D3+E3h@521 | A2+C3+E3w@531 | D3+F3+A3h@531 D3+G3+Bb3h@521 | D3+F3+A3h@531 C#3+G3+A3h@521 | D3+F3+A3w@531'},
+{ch:12,id:'b-synkope',bp:75,title:'Synkopen',hands:'RL',bpm:92,
+ text:'Eine Synkope ist ein Ton zwischen den Schlägen, der über den nächsten Schlag hinweg klingt: Achtel, Viertel, Achtel. Die Viertel in der Mitte beginnt auf „und“. In Takt 3 verbindet ein Haltebogen das E über die Drei. Klatsch den Rhythmus erst und zähl „1 und 2 und“. Statt „Why Am I Blue?“ ein eigenes Stück.',
+ R:'G4e@5 E4q@3 G4e@5 E4h@3 | F4e@4 D4q@2 F4e@4 D4h@2 | E4q@3 G4e@5 E4e~@3 E4h | D4e@2 C4q@1 D4e@2 E4h@3 | G4e@5 E4q@3 G4e@5 E4h@3 | F4e@4 D4q@2 F4e@4 D4h@2 | E4e@3 F4e@4 G4q@5 E4q@3 D4q@2 | C4w@1',
+ L:'C3+E3+G3w@531 | B2+F3+G3w@521 | C3+E3+G3w@531 | B2+F3+G3h@521 C3+E3+G3h@531 | C3+E3+G3w@531 | B2+F3+G3w@521 | C3+E3+G3h@531 B2+F3+G3h@521 | C3+E3+G3w@531'},
+{ch:12,id:'b-achtelpause',bp:77,title:'Achtelpause und Akzent',hands:'RL',bpm:96,key:-1,
+ text:'Achtelpause: einen halben Schlag aussetzen. Akzent (>): diesen Ton betonen. Hier fällt die Achtelpause immer auf die 4, die Achtel danach führt in den nächsten Takt. Betone die erste Note jedes Takts. Statt „Little Brown Jug“ ein eigenes Stück in F-Dur.',
+ R:'F4q>@1 A4q@3 C5q@5 Re A4e@3 | Bb4q>@4 G4q@2 Bb4q@4 Re G4e@2 | A4q>@3 C5q@5 A4q@3 Re F4e@1 | G4h>@2 C5h@5 | F4q>@1 A4q@3 C5q@5 Re A4e@3 | Bb4q>@4 G4q@2 Bb4q@4 Re G4e@2 | A4q>@3 G4q@2 F4q@1 Re G4e@2 | F4h.>@1 Rq',
+ L:'F2+A2+C3w@531 | E2+Bb2+C3w@521 | F2+A2+C3w@531 | E2+Bb2+C3w@521 | F2+A2+C3w@531 | E2+Bb2+C3w@521 | F2+A2+C3h@531 E2+Bb2+C3h@521 | F2+A2+C3h.@531 Rq'},
+{ch:12,id:'b-entertainer',bp:94,title:'The Entertainer (Joplin)',hands:'RL',bpm:76,pickup:1,
+ text:'Scott Joplins Ragtime von 1902 ist gemeinfrei. Hier eine eigene, vereinfachte Fassung des Hauptthemas mit Achteln. Viele Haltebögen: verbundene Töne nur einmal anschlagen und weiterhalten. Joplin schrieb selbst darüber: nicht schnell!',
+ R:'D4e@1 D#4e@2 | E4e@3 C5q@5 E4e@3 C5q@5 E4e@3 C5e~@5 | C5h~ C5e C5e@1 D5e@2 D#5e@3 | E5e@4 C5e@1 D5e@2 E5q@4 B4e@1 D5q@3 | C5h.@2 D4e@1 D#4e@2 | E4e@3 C5q@5 E4e@3 C5q@5 E4e@3 C5e~@5 | C5h~ C5e A4e@3 G4e@2 F#4e@1 | A4e@2 C5e@3 E5q@5 D5e@4 C5e@3 A4e@2 D5e~@4 | D5h. D4e@1 D#4e@2 | E4e@3 C5q@5 E4e@3 C5q@5 E4e@3 C5e~@5 | C5h~ C5e C5e@1 D5e@2 D#5e@3 | E5e@4 C5e@1 D5e@2 E5q@4 B4e@1 D5q@3 | C5h.@2',
+ L:'Rq | C3+E3+G3h@531 C3+E3+G3h | C3+E3+G3h C3+E3+G3h | C3+E3+G3h@531 B2+F3+G3h@521 | C3+E3+G3h.@531 Rq | C3+E3+G3h C3+E3+G3h | C3+E3+G3h F#2+C3+D3h@521 | F#2+C3+D3w | G2+B2+D3h.@531 Rq | C3+E3+G3h@531 C3+E3+G3h | C3+E3+G3h C3+E3+G3h | C3+E3+G3h@531 B2+F3+G3h@521 | C3+E3+G3h.@531'},
+{ch:12,id:'b-triolen',bp:96,title:'Achteltriolen',hands:'RL',bpm:72,
+ text:'Drei Achtel mit einer 3 darüber heißen Triole: Sie teilen einen Schlag in drei gleiche Teile statt in zwei. Zähl pro Schlag „Ei-ne-und“ oder „Mar-zi-pan“, die Viertel danach wieder normal.',
+ R:'C4e3@1 D4e3@2 E4e3@3 F4e3@4 G4e3@5 F4e3@4 E4q@3 C4q@1 | D4e3@2 E4e3@3 F4e3@4 G4e3@5 F4e3@4 E4e3@3 D4h@2 | C4e3@1 E4e3@3 G4e3@5 E4e3@3 C4e3@1 E4e3@3 G4h@5 | G4e3@5 F4e3@4 E4e3@3 D4e3@2 C4e3@1 D4e3@2 C4h@1',
+ L:'C3+E3+G3w@531 | B2+F3+G3w@521 | C3+E3+G3w@531 | B2+F3+G3h@521 C3+E3+G3h@531'},
+{ch:12,id:'b-amazing',bp:96,title:'Amazing Grace',hands:'RL',bpm:72,time:[3,4],pickup:1,
+ text:'Ein amerikanisches Kirchenlied (Melodie um 1829), gemeinfrei. Wie im Buch kommen Triolen als Verzierung vor: E, D und C teilen sich einen Schlag. Langsam und gesungen spielen, gern mit Pedal bei jedem Akkordwechsel. Begleitung eigene.',
+ R:'G4q@1 | C5h@3 E5e3@5 D5e3@4 C5e3@3 | E5h@5 D5q@4 | C5h@3 A4q@2 | G4h@1 G4q | C5h@3 E5e3@5 D5e3@4 C5e3@3 | E5h@5 D5q@4 | G5h.~@5 | G5h E5q@3 | G5h@5 E5e3@3 D5e3@2 C5e3@1 | E5h@3 D5q@2 | C5h@3 A4q@2 | G4h@1 G4q | C5h@3 E5e3@5 D5e3@4 C5e3@3 | E5h@5 D5q@4 | C5h.~@3 | C5h',
+ L:'Rq | C3+E3+G3h.@531 | C3+E3+G3h. | C3+F3+A3h.@521 | C3+E3+G3h.@531 | C3+E3+G3h. | C3+E3+G3h. | B2+D3+G3h.@531 | B2+D3+G3h. | C3+E3+G3h.@531 | C3+E3+G3h. | C3+F3+A3h.@521 | C3+E3+G3h.@531 | C3+E3+G3h. | B2+F3+G3h.@521 | C3+E3+G3h.@531 | C3+E3+G3h'},
+{ch:13,id:'kanon',title:'Kanon in D (Pachelbel)',hands:'RL',bpm:60,key:2,
+ text:'Die berühmte Bassmelodie von Pachelbel wiederholt sich immer wieder: D, A, H, Fis, G, D, G, A. Darüber spielt die rechte Hand lange, absteigende Töne. Neu sind zwei Kreuze vorne, D-Dur: Jedes F ist hier ein Fis und jedes C ein Cis.',
+ R:'F#5h E5h | D5h C#5h | B4h A4h | B4h C#5h | D5h C#5h | B4h A4h | G4h F#4h | G4h E4h | F#4w',
+ L:'D3h A2h | B2h F#2h | G2h D2h | G2h A2h | D3h A2h | B2h F#2h | G2h D2h | G2h A2h | D3w'},
+{ch:13,id:'menuett',title:'Menuett in G (Petzold)',hands:'R',bpm:84,time:[3,4],key:1,
+ text:'Lange Bach zugeschrieben, heute Christian Petzold: eines der bekanntesten Anfängerstücke. 3/4-Takt, G-Dur mit Fis als Vorzeichen. Die Achtel laufen gleichmäßig, die Viertel danach ganz ruhig. Hier die ersten acht Takte der rechten Hand.',
+ R:'D5q@5 G4e@1 A4e@2 B4e@3 C5e@4 | D5q@5 G4q@1 G4q@1 | E5q@5 C5e@1 D5e@2 E5e@3 F#5e@4 | G5q@5 G4q@1 G4q@1 | C5q@4 D5e@5 C5e@4 B4e@3 A4e@2 | B4q@3 C5e@4 B4e@3 A4e@2 G4e@1 | F#4q@2 G4e@1 A4e@2 B4e@3 G4e@1 | A4h.@2'},
+{ch:13,id:'praeludium',title:'Präludium in C (Bach)',hands:'R',bpm:66,
+ text:'Der Anfang von Bachs Präludium C-Dur aus dem Wohltemperierten Klavier, vereinfacht: Jeder Takt ist ein gebrochener Akkord, den das Original zweimal in Sechzehnteln spielt, hier einmal in Achteln. Die zwei tiefen Töne am Taktanfang gehören der linken Hand, die spielt zuerst die App.',
+ R:'Rq G4e C5e E5e G4e C5e E5e | Rq A4e D5e F5e A4e D5e F5e | Rq G4e D5e F5e G4e D5e F5e | Rq G4e C5e E5e G4e C5e E5e | Rq A4e E5e A5e A4e E5e A5e | Rq F#4e A4e D5e F#4e A4e D5e | Rq G4e D5e G5e G4e D5e G5e | Rq E4e G4e C5e E4e G4e C5e | E4+G4+C5w',
+ L:'C4e E4e Rq Rh | C4e D4e Rq Rh | B3e D4e Rq Rh | C4e E4e Rq Rh | C4e E4e Rq Rh | C4e D4e Rq Rh | B3e D4e Rq Rh | B3e C4e Rq Rh | C3w'},
+{ch:13,id:'l19',title:'Für Elise',hands:'R',bpm:72,time:[3,4],pickup:1,
+ text:'Der berühmte Anfang von Beethovens „Für Elise“, vereinfacht und mit doppelten Notenwerten (Achtel statt Sechzehntel). Es beginnt mit einem Auftakt. Das Dis, also D mit Kreuz, ist die schwarze Taste rechts neben dem D. Die linke Hand spielt zuerst die App.',
+ R:'E5e@5 D#5e@4 | E5e@5 D#5e@4 E5e@5 B4e@2 D5e@4 C5e@3 | A4q@1 Re C4e@1 E4e@2 A4e@3 | B4q@4 Re E4e@1 G#4e@2 B4e@3 | C5q@4 Re E4e@1 E5e@5 D#5e@4 | E5e@5 D#5e@4 E5e@5 B4e@2 D5e@4 C5e@3 | A4q@1 Re C4e@1 E4e@2 A4e@3 | B4q@4 Re E4e@1 C5e@4 B4e@3 | A4h.@2',
+ L:'Rq | Rh. | A2e E3e A3e Rq. | E2e E3e G#3e Rq. | A2e E3e A3e Rq. | Rh. | A2e E3e A3e Rq. | E2e E3e G#3e Rq. | A2e E3e A3e Rq.'},
 ];
 /* ---------- Erklärseiten ----------
    Jeweils vor der Lektion, in der etwas Neues zum ersten Mal vorkommt. Hier wird nichts gespielt,
    die Beispiele lassen sich aber anhören. */
 const INFO=[
-{beforeId:'b-c-rh',id:'i-b-start',title:'So arbeitest du mit dem Buch',
- text:'Dieser Teil begleitet „Alfreds Klavierschule für Erwachsene 1“. Die Lektionen folgen den Seiten des Buchs, neben jeder Lektion steht die Seitenzahl.',
+{beforeId:'b-claire',id:'i-dynamik',title:'Laut und leise',
+ text:'Musik lebt davon, dass nicht alles gleich laut ist. Die Zeichen dafür stehen unter den Noten.',
  page:[
- {h:'Was hier drin ist',p:'Gemeinfreie Lieder wie „Aura Lee“, „When the Saints“, „Greensleeves“ oder „The Entertainer“ findest du mit derselben Melodie wie im Buch, die Begleitung ist aber jeweils eine eigene und meist einfacher. Stücke, die das Buch selbst geschrieben hat oder die noch geschützt sind, sind durch eigene Übungen zum gleichen Thema ersetzt.'},
- {h:'Buch und App zusammen',p:'Lies im Buch die Erklärung und spiel das Stück dort, dann übst du in der App dasselbe Thema mit Rückmeldung. Neue Zeichen wie Haltebogen, Synkope oder Triole erklären kurze Seiten hier zusätzlich.',
-  tip:'Im Bereich „Heute“ kannst du oben umschalten: „Plan: Buch“ stellt den Tagesplan aus diesen Lektionen zusammen, „Plan: Kurs“ aus dem Kurs.'}
+ {h:'Die Lautstärkezeichen',p:'Sie kommen aus dem Italienischen: p (piano) heißt leise, mf (mezzoforte) mittellaut, f (forte) laut. pp und ff bedeuten sehr leise und sehr laut. Ein Zeichen gilt, bis ein neues kommt.',
+  fig:[{score:{R:'p C4h E4h | mf G4h E4h | f C5w',bpm:80},cap:'leise, mittel, laut'}]},
+ {h:'Lauter und leiser werden',p:'cresc. (crescendo) heißt allmählich lauter, dim. (diminuendo) allmählich leiser. Auf dem E-Piano steuerst du die Lautstärke über die Anschlagstärke: Je schneller die Taste runtergeht, desto lauter.',
+  tip:'Die App prüft die Lautstärke nicht. Hör selbst hin, ob man den Unterschied merkt.'}
  ]},
-{beforeId:'b-merrily',id:'i-b-bogen',title:'Haltebogen und Legatobogen',
+{beforeId:'b-g7-l',id:'i-g7',title:'Der Septakkord G7',
+ text:'Zum Begleiten nimmt man statt G-Dur oft G7. Er klingt, als wolle er unbedingt zurück nach C.',
+ page:[
+ {h:'Vier Töne, drei gespielt',p:'G7 besteht aus G, H, D und F: dem G-Dur-Dreiklang plus der Septime F obendrauf. Zum Begleiten lässt man das D meist weg und stellt die Töne um: H, F, G. So bleibt die Hand fast in der C-Lage liegen.',
+  fig:[{score:{L:'C3+E3+G3h B2+F3+G3h | C3+E3+G3w',bpm:72},cap:'C-Dur – G7 – C-Dur'}]},
+ {h:'G oder G7?',p:'Beide passen zu Liedern in C-Dur. G7 zieht stärker zurück zum C, deshalb steht er oft kurz vor dem Schluss. Ab jetzt begleitest du mit C-Dur, F-Dur und G7, so wie in Alfreds Klavierschule.'}
+ ]},
+{beforeId:'haltebogen',id:'i-b-bogen',title:'Haltebogen und Legatobogen',
  text:'Zwei Bögen sehen ähnlich aus, bedeuten aber etwas anderes.',
  page:[
  {h:'Der Haltebogen',p:'Er verbindet zwei Noten mit derselben Tonhöhe. Du schlägst nur die erste an und hältst die Taste, bis beide Notenwerte vorbei sind. So kann ein Ton über den Taktstrich hinweg klingen.',
@@ -991,7 +959,7 @@ const INFO=[
   tip:'Ab jetzt lohnt es sich, den Fingersatz in den Einstellungen unter „Notenbild“ ab und zu auszuschalten. Dann liest du die Noten und nicht die Zahlen.'}
  ]},
 {before:'Das Haltepedal',id:'i-pedal',title:'Das Haltepedal',
- text:'Zum Schluss dieses Kapitels kommt der rechte Fuß dazu.',
+ text:'Jetzt kommt der rechte Fuß dazu.',
  page:[
  {h:'Was das Pedal macht',p:'Das rechte Pedal hebt alle Dämpfer an. Dann klingen die Töne weiter, auch wenn du die Tasten loslässt. Beim E-Piano ist es meist ein einzelnes Pedal, das hinten eingesteckt wird. Die App merkt über MIDI, wenn du es trittst: Gehaltene Töne zählen dann auch ohne gedrückte Taste.'},
  {h:'Pedal nach dem Anschlag',p:'Damit die Klänge nicht verschwimmen, wechselst du das Pedal so: Akkord anschlagen, kurz danach das Pedal treten. Beim nächsten Akkord die neuen Tasten anschlagen, im selben Moment das Pedal hochlassen und gleich wieder treten. Der Fuß kommt also immer etwas nach der Hand.'},
@@ -1031,6 +999,8 @@ const INFO=[
   fig:[{kb:{from:48,to:72,names:'none',mark:{48:'C3',60:'C4',72:'C5'}}}]},
  {h:'So übst du mit der App',p:'Jede Lektion hat drei Modi. Bei <b>Warten</b> hält die Musik an, bis du die richtige Taste triffst. Bei <b>Im Takt</b> läuft sie wie echte Musik weiter, das Metronom gibt den Schlag vor. Bei <b>Anhören</b> spielt die App das Stück vor. Im Modus „Warten“ bekommst du bis zu zwei Sterne, den dritten gibt es im Takt.',
   tip:'Oben rechts wählst du, wie du spielst: über dein E-Piano per MIDI, über die Tasten auf dem Bildschirm oder über die PC-Tastatur.'}
+ ,
+ {h:'Mit deinem Klavierbuch',p:'Viele Lektionen passen zu „Alfreds Klavierschule für Erwachsene 1“. Dann steht bei der Lektion die Seite, zum Beispiel „Buch S. 24“. Die Reihenfolge folgt dem Kurs, manche Buchstücke sind deshalb etwas umgebaut, und Stücke, die das Buch selbst geschrieben hat, sind durch eigene Übungen ersetzt.'}
  ]},
 {before:'Das C finden',id:'i-finger',title:'Fingernummern und Handhaltung',
  text:'Damit du weißt, welcher Finger welche Taste spielt, hat jeder Finger eine Nummer.',
@@ -1119,7 +1089,7 @@ const INFO=[
  {h:'So prüft die App',p:'Unter jeder längeren Note läuft beim Spielen ein Balken mit. Halte die Taste, bis er voll ist. Lässt du vorher los, wird die Note violett und zählt als „zu kurz“.'},
  {h:'An- und ausschalten',p:'Mit „Notenlänge“ schaltest du die Prüfung in jeder Lektion aus oder ein. Mit dem Mikrofon wird sie nicht geprüft, weil das Mikrofon das Loslassen nicht zuverlässig hört.'}
  ]},
-{before:'Daumen unter: C bis F',id:'i-tonleiter',title:'Tonleitern und Daumenuntersatz',
+{beforeId:'b-tetra',id:'i-tonleiter',title:'Tonleitern und Daumenuntersatz',
  text:'Eine Tonleiter braucht mehr Töne, als du Finger hast. Hier steht, wie das geht.',
  page:[
  {h:'Ganzton und Halbton',p:'Von einer Taste zur direkten Nachbartaste, egal ob weiß oder schwarz, ist es ein Halbton. Zwei Halbtöne ergeben einen Ganzton. Zwischen E und F und zwischen H und C liegt keine schwarze Taste, dort ist der Schritt nur ein Halbton.',
@@ -1140,7 +1110,7 @@ const INFO=[
  {h:'Vorzeichen am Anfang',p:'Kommt ein Kreuz in einem Stück sehr oft vor, steht es nur einmal vorne hinter dem Schlüssel. Dann gilt es für das ganze Stück und in jeder Oktave. Bei G-Dur steht ein Kreuz auf der F-Linie: Jedes F ist ein Fis, ohne dass das Kreuz noch einmal davorsteht.',
   fig:[{score:{R:'G4q A4q B4q C5q | D5q E5q F#5q G5q',key:1,names:1,bpm:88},cap:'G-Dur: Das F wird durch das Vorzeichen zum Fis'}]}
  ]},
-{before:'Drei Akkorde: C, F und G',id:'i-akkorde',title:'Akkorde',
+{beforeId:'b-cakkord',id:'i-akkorde',title:'Akkorde',
  text:'Ein paar Zusammenklänge hast du schon gespielt. Jetzt lernst du, wie Akkorde gebaut sind und wie du damit begleitest.',
  page:[
  {h:'Drei Töne gleichzeitig',p:'Ein Akkord besteht aus mehreren Tönen, die zusammen klingen. Die Grundform ist der Dreiklang: der Grundton, der übernächste Ton darüber (die Terz) und noch einmal der übernächste (die Quinte). In den Noten stehen sie übereinander wie ein Schneemann, alle auf Linien oder alle in Zwischenräumen.',
@@ -1193,21 +1163,26 @@ function pitch(s){
  const l=LET[m[1]],o=+m[3],a=m[2];
  return {m:12*(o+1)+PCS[l]+(a==='#'?1:a==='b'?-1:0),dg:l+7*o,acc:a};
 }
-/* Token: Ton(+Ton)Wert[.][3][~][@Finger]  3 = Triole, ~ = Haltebogen zum nächsten gleichen Ton */
+/* Token: Ton(+Ton)Wert[.][3][*>^][~][@Finger]
+   3 = Triole, * = staccato, > = Akzent, ^ = Fermate, ~ = Haltebogen zum nächsten gleichen Ton.
+   Eigene Token p pp mp mf f ff cresc dim setzen ein Lautstärkezeichen vor die nächste Note. */
+const DYN=/^(pp|p|mp|mf|f|ff|cresc|dim)$/;
 function parseVoice(str,h,notes,events){
- let t=0,tie=new Map();
+ let t=0,tie=new Map(),dyn=null;
  for(const tok of str.trim().split(/\s+/)){
   if(!tok||tok==='|') continue;
-  const m=tok.match(/^(R|(?:[A-G][#b]?\d\+?)+)([whqes])(\.?)(3?)(~?)(?:@(\d+))?$/);
+  if(DYN.test(tok)){dyn=tok;continue}
+  const m=tok.match(/^(R|(?:[A-G][#b]?\d\+?)+)([whqes])(\.?)(3?)([*>^]*)(~?)(?:@(\d+))?$/);
   if(!m) throw new Error('Token '+tok);
   const d=DUR[m[2]]*(m[3]?1.5:1)*(m[4]?2/3:1),tp=m[4]?{vt:m[2],dots:0,tp:1}:{};
   if(m[1]==='R'){events.push({h,t,d,rest:1,ns:[],...tp});tie=new Map()}
   else{
-   const ev={h,t,d,ns:[],...tp},nt=new Map();
+   const ev={h,t,d,ns:[],...tp},nt=new Map(),ar=m[5];
+   if(ar.includes('*'))ev.stc=1;if(ar.includes('>'))ev.acc=1;if(ar.includes('^'))ev.fer=1;if(dyn){ev.dyn=dyn;dyn=null}
    m[1].split('+').forEach((p,i)=>{
-    const P=pitch(p),k=notes.length,n={...P,t,d,h,ev:events.length,f:m[6]?(+m[6][i]||0):0,st:0},o=tie.get(P.m);
+    const P=pitch(p),k=notes.length,n={...P,t,d,h,ev:events.length,f:m[7]?(+m[7][i]||0):0,st:0,...(ev.stc?{stc:1}:{})},o=tie.get(P.m);
     if(o!=null&&Math.abs(notes[o].t+notes[o].d-t)<.02){n.tie=true;n.tieFrom=o;n.f=0;notes[o].tieTo=k;let r=o;while(notes[r].tieFrom!=null)r=notes[r].tieFrom;notes[r].sd=(notes[r].sd||notes[r].d)+d}
-    ev.ns.push(k);notes.push(n);if(m[5])nt.set(P.m,k)});
+    ev.ns.push(k);notes.push(n);if(m[6])nt.set(P.m,k)});
    tie=nt;events.push(ev);
   }
   t+=d;
@@ -2054,7 +2029,17 @@ function evSvg(ev,i,bm,accMap){
   const fN=ns.filter(n=>n.f).length,y=Math.max(st.top+6.1*sp+.75*fs,Math.max(...ns.map(n=>staffY(n.dg,h)))+(!up&&!whole?4.4:1.4)*sp+.75*fs);let i=0;
   ns.forEach(n=>{if(n.f){g+=`<text class="fgn" x="${cx}" y="${y+(fN-1-i)*1.08*fs}" font-size="${fs}">${n.f}</text>`;i++}})
  }else if(set.fing!==false&&ns.some(n=>n.f)){const y=Math.min(st.top-2.1*sp,Math.min(...ns.map(n=>staffY(n.dg,h)))-(up&&!whole?4.4:1.4)*sp);ns.forEach((n,k)=>{if(n.f)g+=`<text class="fgn" x="${cx}" y="${y-k*1.08*fs}" font-size="${fs}">${n.f}</text>`})}
- if(namesOn()&&!G.quiz){const yl=Math.max(...ns.map(n=>staffY(n.dg,h))),y=Math.max(bot+(G.grand&&h==='R'?2.9:3.1)*sp,yl+1.25*sp+.75*fs);[...ns].reverse().forEach((n,k)=>{if(!n.tie)g+=`<text class="nm" x="${cx}" y="${y+k*1.08*fs}" font-size="${fs}">${nm(n.m)}</text>`})}
+ if(ev.stc||ev.acc||ev.fer||ev.dyn){
+  const ys=ns.map(n=>staffY(n.dg,h)),yt=Math.min(...ys),yb=Math.max(...ys);
+  /* Staccato und Akzent auf der Seite des Notenkopfs, gegenüber dem Hals */
+  let ya=whole||up?yb+1.25*sp:yt-1.25*sp;const v=whole||up?1:-1;
+  if(ev.stc){g+=`<circle class="hd" cx="${cx}" cy="${ya}" r="${.22*sp}"/>`;ya+=v*.9*sp}
+  if(ev.acc)g+=`<path class="artc" d="M${cx-.75*sp} ${ya-.4*sp}L${cx+.75*sp} ${ya}L${cx-.75*sp} ${ya+.4*sp}" stroke-width="${.18*sp}"/>`;
+  if(ev.fer){const yf=Math.min(st.top-1.3*sp,yt-(up&&!whole?4.6:1.6)*sp);g+=`<path class="artc" d="M${cx-1.1*sp} ${yf}a${1.1*sp} ${1.1*sp} 0 0 1 ${2.2*sp} 0" stroke-width="${.2*sp}"/><circle class="hd" cx="${cx}" cy="${yf-.3*sp}" r="${.2*sp}"/>`}
+  if(ev.dyn){const yd=Math.max(bot+2.7*sp,yb+(whole||up?2.6:4.6)*sp),tx={cresc:'cresc.',dim:'dim.'}[ev.dyn]||ev.dyn,big=tx.length<3;
+   g+=`<text class="dyn" x="${cx-.9*sp}" y="${yd}" font-size="${(big?2.1:1.5)*sp}">${tx}</text>`}
+ }
+ if(namesOn()&&!G.quiz){const yl=Math.max(...ns.map(n=>staffY(n.dg,h))),y=Math.max(bot+(G.grand&&h==='R'?2.9:3.1)*sp,yl+1.25*sp+.75*fs)+(ev.dyn?2*sp:0);[...ns].reverse().forEach((n,k)=>{if(!n.tie)g+=`<text class="nm" x="${cx}" y="${y+k*1.08*fs}" font-size="${fs}">${nm(n.m)}</text>`})}
  return [cx,g+'</g>'];
 }
 function curStep(){
@@ -2356,7 +2341,7 @@ function onInput(m,src){
 const holdNeed=n=>n.t+(n.sd||n.d)*.8;
 function holdStart(n,src){
  if(!S.hold||src==='mic'||S.mode==='listen')return;
- if((n.sd||n.d)/speed()<.35){n.hold='ok';return}
+ if(n.stc||(n.sd||n.d)/speed()<.35){n.hold='ok';return}
  n.hold='on';holdMap.set(n.m,n);
 }
 function holdCheck(force){
@@ -2526,7 +2511,6 @@ function renderCourse(){
   <ol>${pl.steps.map((st,k)=>{const d=stepDone(st),l=st.id&&lesById(st.id),on=st.k==='warm'?wOn:S.wi<0&&l&&S.les&&S.les.id===l.id;
    const sub=st.k==='warm'?(both?'ca. 3 Minuten':'ca. 5 Minuten'):l?`Lektion ${l.no}${st.k==='rev'&&!l.quiz&&(P.stars[l.id]||0)>=2?' · diesmal im Takt':''}`:'';
    return `<li><button class="les${on?' on':''}" data-pk="${k}"><span class="no${d?' done':''}">${d?'✓':k+1}</span><span>${esc(stepLabel(st))}<small>${esc(sub)}</small></span></button></li>`}).join('')}</ol>
-  <div class="seg" id="pTrack" role="group" aria-label="Der Plan folgt"><button data-v="kurs" class="${P.track==='buch'?'':'on'}">Plan: Kurs</button><button data-v="buch" class="${P.track==='buch'?'on':''}">Plan: Buch</button></div>
   ${pk>=0?`<button class="pri" id="pGo">${pDone?'Weiter: ':'Los: '}${esc(stepLabel(pl.steps[pk],true))}</button>`:'<p class="small">Für heute ist der Plan erledigt. Du kannst einfach mit der nächsten Lektion weitermachen.</p>'}</section>`;
  h+=`<section class="warm" aria-label="Aufwärmen"><div class="wt"><b>Aufwärmen</b><span class="${wOk?'ok':''}">${wOk?'✓ Heute erledigt':both?'ca. 3 Minuten':'ca. 5 Minuten'}</span></div>
   <p class="small">Hände lockern, dann Fingerübungen und die C-Dur-Tonleiter. Die Hände spielen nacheinander oder zusammen.</p>
@@ -2534,9 +2518,8 @@ function renderCourse(){
   <button class="pri" id="wStart">${wOn?'Von vorn beginnen':wOk?'Nochmal aufwärmen':'Aufwärmen starten'}</button>
   <ol>${WX.map((w,i)=>{const d=warmDid(w.id),on=wOn&&S.les.id===w.id;return `<li><button class="les${on?' on':''}" data-w="${w.id}"><span class="no${d?' done':''}">${d?'✓':i+1}</span><span>${esc(w.title)}</span></button></li>`}).join('')}</ol></section>`;
  CH.forEach((c,ci)=>{
-  if(ci===BOOK0)h+=`<h2 class="bsec">Zum Buch<span>${BOOKNAME}</span></h2><p class="small bnote">Die Lektionen folgen dem Buch, die Seitenzahl steht jeweils dabei. Geschützte Stücke sind durch eigene Übungen zum selben Thema ersetzt.</p>`;
   if(ci===CHMY){h+=`<h3>Eigene Noten<span>${c}</span></h3><div class="imp"><button class="sec" id="impBtn">Stück importieren</button><input type="file" id="impFile" hidden><p class="small" id="impMsg">MuseScore (.mscz, .mscx), MusicXML (.musicxml, .xml, .mxl) oder MIDI (.mid).</p></div><ol>`}
-  else h+=`<h3>${ci>=BOOK0?'Buch · Teil '+(ci-BOOK0+1):'Kapitel '+(ci+1)}<span>${c}</span></h3><ol>`;
+  else h+=`<h3>Kapitel ${ci+1}<span>${c}</span></h3><ol>`;
   L.forEach((l,i)=>{if(l.ch!==ci)return;
    if(l.info){const rd=!!P.read[l.id];h+=`<li><button class="les${S.wi<0&&S.li===i?' on':''}" data-i="${i}"><span class="no inf${rd?' done':''}">${rd?'✓':'i'}</span><span>${esc(l.title)}<small>Neu: kurz erklärt</small></span><span></span></button></li>`;return}
    const st=P.stars[l.id]||0;
@@ -2548,7 +2531,7 @@ function renderCourse(){
 function renderHead(){
  const l=S.les,w=S.wi>=0;
  const pst=!w&&P.plan&&P.plan.day===today()?P.plan.steps.find(x=>x.id===l.id):null;
- $('#where').textContent=(pst?(pst.k==='rev'?'Heute: Wiederholung · ':'Heute: neu · '):'')+(w?`Aufwärmen · Schritt ${S.wi+1} von ${S.wSteps.length}`:l.piece?`Meine Stücke · ${l.piece.src}`:isBook(l)?`Buch · ${CH[l.ch]}${l.bp?' · S. '+l.bp:''}${l.info?' · kurz erklärt':''}`:l.info?`Kapitel ${l.ch+1}: ${CH[l.ch]} · Neu: kurz erklärt`:`Kapitel ${l.ch+1}: ${CH[l.ch]} · Lektion ${l.no} von ${LBN}`);
+ $('#where').textContent=(pst?(pst.k==='rev'?'Heute: Wiederholung · ':'Heute: neu · '):'')+(w?`Aufwärmen · Schritt ${S.wi+1} von ${S.wSteps.length}`:l.piece?`Meine Stücke · ${l.piece.src}`:l.info?`Kapitel ${l.ch+1}: ${CH[l.ch]} · Neu: kurz erklärt`:`Kapitel ${l.ch+1}: ${CH[l.ch]} · Lektion ${l.no} von ${LBN}${l.bp?' · passt zu Buch S. '+l.bp:''}`);
  $('#delRow').hidden=!l.piece;
  $('#ttl').textContent=l.title+(l.hsuf||'');$('#txt').textContent=l.text;
  $('#hstars').hidden=w||!!l.info;if(!w&&!l.info)$('#hstars').innerHTML=stars(P.stars[l.id]||0);
@@ -2561,8 +2544,8 @@ function renderHead(){
 const finToday=id=>!!(P.fin&&P.fin.day===today()&&P.fin.ids.includes(id));
 function markFin(id){if(!P.fin||P.fin.day!==today())P.fin={day:today(),ids:[]};if(!P.fin.ids.includes(id))P.fin.ids.push(id);save()}
 function ensurePlan(){
- if(P.plan&&P.plan.day===today())return P.plan;
- const bk=P.track==='buch',steps=[],course=L.slice(0,LB).filter(l=>isBook(l)===bk),f=course.findIndex(l=>!l.info&&!(P.stars[l.id]>0)),rev=[];
+ if(P.plan&&P.plan.day===today()&&P.plan.steps.every(st=>!st.id||L.some(l=>l.id===st.id)))return P.plan;
+ const steps=[],course=L.slice(0,LB),f=course.findIndex(l=>!l.info&&!(P.stars[l.id]>0)),rev=[];
  if(set.warmAsk!==false)steps.push({k:'warm'});
  if(f>=0){for(let i=f-1;i>=0&&rev.length<2;i--){const l=course[i];if(!l.info&&P.stars[l.id]>0)rev.unshift(l.id)}}
  else course.filter(l=>!l.info).sort((a,b)=>(P.stars[a.id]||0)-(P.stars[b.id]||0)||(P.best[a.id]||0)-(P.best[b.id]||0)).slice(0,2).forEach(l=>rev.push(l.id));
@@ -2658,8 +2641,6 @@ $('#course').addEventListener('click',e=>{
  if(e.target.id==='wStart'){openWarm(0);return}
  if(e.target.id==='pGo'){const k=planNext();if(k>=0)openPlanStep(k);return}
  const pb=e.target.closest('[data-pk]');if(pb){openPlanStep(+pb.dataset.pk);return}
- const tb=e.target.closest('#pTrack button');
- if(tb){const v=tb.dataset.v==='buch'?'buch':'kurs';if((P.track||'kurs')!==v){P.track=v;P.plan=null;save()}renderCourse();return}
  const hb=e.target.closest('#wHands button');
  if(hb){set.warmBoth=hb.dataset.v==='both';save();if(S.wi>=0)openWarm(warmFirst(S.les.id));else renderCourse();return}
  const wb=e.target.closest('[data-w]');if(wb){openWarm(warmFirst(wb.dataset.w));return}
