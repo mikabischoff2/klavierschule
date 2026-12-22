@@ -211,17 +211,27 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
 .loose li.done span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .lbar{height:6px;border-radius:3px;background:var(--line);max-width:680px;overflow:hidden;flex:none;margin:0 12px 4px}
 .lbar i{display:block;height:100%;width:0;background:var(--felt);transition:width .2s linear}
-.info{padding:4px max(16px,2.4vw) 32px;display:grid;gap:22px;max-width:920px}
-.info .blk{display:grid;gap:10px}
-.info h2{font:500 23px/1.2 "Bodoni Moda",Georgia,serif;margin:4px 0 0}
-.info p{margin:0;max-width:70ch}
-.info .fig{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 26px;overflow-x:auto}
-.info figure{margin:0;display:grid;gap:6px;justify-items:start}
-.info figcaption{font-size:14px;color:var(--mute)}
+.info{padding:6px max(16px,2.4vw) 40px;display:grid;gap:18px;align-content:start}
+.info>*{width:100%;max-width:900px}
+.info .blk{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px 22px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);align-items:start}
+.info .blk.side{grid-template-columns:minmax(0,1fr) auto;column-gap:30px}
+.info .blk.side>*{grid-column:1}
+.info .blk.side>.fig{grid-column:2;grid-row:1/span 6;align-self:center}
+.info h2{font:500 25px/1.2 "Bodoni Moda",Georgia,serif;margin:0;display:flex;align-items:center;gap:12px}
+.info h2 .sn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--felt);color:#fff;display:grid;place-items:center;font:600 14px/1 Inter,system-ui,sans-serif}
+.info p{margin:0;max-width:62ch;font-size:17px;line-height:1.6}
+.info .fig{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:18px 30px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px 14px;overflow-x:auto}
+.info figure{margin:0;display:grid;gap:10px;justify-items:center}
+.info .fcap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px}
+.info figcaption{font-size:14px;line-height:1.4;color:var(--mute);text-align:center}
 .info svg.mini{max-width:100%;height:auto;color:var(--ink);overflow:visible}
-.info .play{min-height:36px;font-size:14px;padding:0 14px}
-.info .tip{border-left:3px solid var(--felt);padding:4px 0 4px 12px;color:var(--ink)}
-.info .next{display:flex;gap:10px;flex-wrap:wrap;padding-top:4px}
+.info .play{min-height:36px;font-size:14px;padding:0 16px;border-radius:999px}
+.info .tip{display:flex;gap:12px;align-items:baseline;background:color-mix(in srgb,var(--felt) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--felt) 30%,var(--line));border-radius:12px;padding:12px 16px;font-size:16px;line-height:1.55}
+.info .tip .tl{flex:none;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:light-dark(var(--felt),#ff8f98)}
+.info .next{display:flex;justify-content:flex-end;padding-top:2px}
+.info .next .pri{min-height:48px;padding:0 24px;font-size:16px}
+@media (max-width:1000px){.info .blk.side{grid-template-columns:minmax(0,1fr)}.info .blk.side>.fig{grid-column:1;grid-row:auto}}
+@media (max-width:600px){.info .blk{padding:16px 14px 18px;border-radius:14px}.info h2{font-size:22px}.info p{font-size:16px}}
 .main.infoMode>.ctl,.main.infoMode>.stage,.main.infoMode>.felt,.main.infoMode>.kb,.main.infoMode>.kbbar{display:none}
 .main:not(.infoMode)>.info{display:none}
 .les .no.inf{font:italic 600 14px Georgia,serif}
@@ -246,7 +256,8 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
  .main>.ctl{grid-column:2;grid-row:3}
  .main>.stage,.main>.info{grid-column:1/-1;grid-row:4}
  .main>.info{overflow:auto;min-height:0;max-width:none;padding-left:max(16px,2.4vw);padding-right:max(16px,2.4vw)}
- .main>.info>*{max-width:920px}
+ .app.infoApp .course{grid-row:1/-1}
+ .app.infoApp .main>.info{grid-column:2;grid-row:3/-1}
  .main>.felt{grid-column:1/-1;grid-row:5}
  .main>.kb{grid-column:1/-1;grid-row:6}
  .main>.kbbar{grid-column:1/-1;grid-row:7}
@@ -365,6 +376,7 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
  <h3>Klang und Timing</h3>
  <label for="vol">Lautstärke <input type="range" id="vol" min="0" max="100" step="5"></label>
  <label for="lat"><span>Latenzausgleich <b id="latTxt"></b></span><input type="range" id="lat" min="-100" max="250" step="10"></label>
+ <div class="row" style="gap:8px 12px;flex-wrap:wrap;align-items:center"><button class="sec" id="latCal" type="button">Automatisch messen</button><span class="small" style="flex:1 1 220px">Rechnet deinen Anschlag um diesen Wert zurück. Mit MIDI-Kabel passt meist ein Wert nahe 0. Die Messung stellt ihn passend ein.</span></div>
  <label class="tog" style="width:fit-content"><input type="checkbox" id="oPc">PC-Tasten auf der Klaviatur zeigen</label>
  <h3>Tagesplan und Aufwärmen</h3>
  <label class="tog" style="width:fit-content"><input type="checkbox" id="oPlanAsk">Beim ersten Öffnen am Tag den Plan vorschlagen</label>
@@ -452,6 +464,9 @@ const L=[
 {ch:0,id:'l6',title:'Viertel und Halbe',hands:'R',bpm:80,mode:'rhythm',
  text:'Zähle laut mit: 1, 2, 3, 4. Eine Viertel dauert einen Schlag, eine Halbe zwei. Spiele diese Übung „Im Takt“: Das Metronom zählt einen Takt vor, danach läuft die Musik ohne Warten weiter.',
  R:'C4q@1 C4q C4h | E4q@3 E4q E4h | G4q@5 G4q G4q G4q | E4h@3 C4h@1 | C4q C4q E4q E4q | G4h E4h | C4w'},
+{ch:0,id:'timing',title:'Timing einstellen',calib:1,mode:'rhythm',hands:'R',bpm:76,hold:false,
+ text:'Drück bei jeder Note eine Taste, am einfachsten das C, genau in dem Moment, in dem die Linie die Note erreicht. Nach 16 Noten stellt die App den Latenzausgleich automatisch ein. Wiederholen kannst du die Messung jederzeit, auch über die Einstellungen.',
+ R:'C4q@1 C4q C4q C4q | C4q C4q C4q C4q | C4q C4q C4q C4q | C4q C4q C4q C4q'},
 {ch:0,id:'b-freude',bp:9,title:'An die Freude',hands:'R',bpm:84,
  text:'Beethovens Melodie aus der 9. Sinfonie, hier nur mit Vierteln und Halben wie auf S. 9. Die Melodie ist gemeinfrei. Klopf zuerst den Rhythmus und zähl laut, dann spiel und sag dabei die Notennamen.',
  R:'E4q@3 E4q F4q@4 G4q@5 | G4q@5 F4q@4 E4q@3 D4q@2 | C4q@1 C4q D4q@2 E4q@3 | E4h@3 D4h@2 | E4q@3 E4q F4q@4 G4q@5 | G4q@5 F4q@4 E4q@3 D4q@2 | C4q@1 C4q D4q@2 E4q@3 | D4h@2 C4h@1'},
@@ -897,6 +912,13 @@ const L=[
    Jeweils vor der Lektion, in der etwas Neues zum ersten Mal vorkommt. Hier wird nichts gespielt,
    die Beispiele lassen sich aber anhören. */
 const INFO=[
+{beforeId:'timing',id:'i-timing',title:'Timing einstellen',
+ text:'Im Modus „Im Takt“ vergleicht die App, wann du eine Taste drückst und wann die Note dran ist. Damit das fair ist, misst sie einmal, wie du spielst.',
+ page:[
+ {h:'Warum messen?',p:'Zwischen deinem Anschlag und dem Moment, in dem die App ihn bemerkt, vergeht etwas Zeit: über das MIDI-Kabel nur ein paar Millisekunden, über das Mikrofon deutlich mehr. Außerdem drückt jeder beim Mitlesen ein kleines bisschen früher oder später. Der Latenzausgleich rechnet das heraus, damit „Perfekt“ dann kommt, wenn du die Note triffst.'},
+ {h:'So geht’s',p:'In der nächsten Lektion zählt das Metronom einen Takt vor, dann laufen 16 Viertelnoten durch. Drück bei jeder Note eine Taste, genau wenn die Linie die Note erreicht. Danach siehst du, wie weit du im Schnitt daneben lagst, und die App stellt den Ausgleich passend ein.',
+  tip:'Spiel so, wie du später auch übst, also mit dem E-Piano über das Kabel. Wechselst du etwas am Aufbau, zum Beispiel aufs Mikrofon, miss einfach noch einmal.'}
+ ]},
 {beforeId:'b-claire',id:'i-dynamik',title:'Laut und leise',
  text:'Musik lebt davon, dass nicht alles gleich laut ist. Die Zeichen dafür stehen unter den Noten.',
  page:[
@@ -1578,6 +1600,8 @@ function renderStats(){
 /* ---------- Klang ---------- */
 let ctx=null,bus=null,master=null,noiseB=null;
 function ensureAudio(){
+ /* iPad: Ton auch im Lautlos-Modus, wie bei einer Musik-App */
+ try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
  if(!ctx){
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
   try{ctx=new AC({latencyHint:'interactive'})}catch(e){return false}
@@ -1590,7 +1614,11 @@ function ensureAudio(){
   const conv=ctx.createConvolver();conv.buffer=ir;const wet=ctx.createGain();wet.gain.value=.2;bus.connect(conv);conv.connect(wet);wet.connect(master);
   noiseB=ctx.createBuffer(1,Math.floor(sr*.06),sr);const nd=noiseB.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
  }
- if(ctx.state!=='running')ctx.resume().catch(()=>{});
+ if(ctx.state!=='running'){
+  ctx.resume().catch(()=>{});
+  /* ein stiller Mini-Ton weckt die Ausgabe auf iOS nach einer Unterbrechung */
+  try{const b=ctx.createBuffer(1,1,ctx.sampleRate),z=ctx.createBufferSource();z.buffer=b;z.connect(ctx.destination);z.start(0)}catch(e){}
+ }
  return true;
 }
 /* Additive Klaviersynthese: Teiltöne mit Inharmonizität, zwei leicht verstimmte Saiten, Hammergeräusch */
@@ -2123,25 +2151,43 @@ function miniHands(){
  return `<svg class="mini" viewBox="0 0 ${W} ${pt+88}" width="${W}" height="${pt+88}" role="img" aria-label="Fingernummern beider Hände">${o}</svg>`;
 }
 const infoPlays=[];
+/* Bilder etwas größer zeichnen; liefert auch die Breite, damit kleine Bilder neben den Text passen */
+const svgScale=(v,k)=>v.replace(/ width="([\d.]+)" height="([\d.]+)"/,(_,w,h)=>` width="${(w*k).toFixed(1)}" height="${(h*k).toFixed(1)}"`);
+const svgW=v=>{const m=v.match(/ width="([\d.]+)"/);return m?+m[1]:300};
 function figHTML(f){
- return `<div class="fig">${f.map(it=>{
-  let v='';
-  if(it.kb)v=miniKb(it.kb);
+ let w=0;
+ const html=`<div class="fig">${f.map(it=>{
+  let v='',btn='';
+  if(it.kb)v=svgScale(miniKb(it.kb),1.15);
   else if(it.hands)v=miniHands();
-  else if(it.score){const r=miniScore(it.score);v=r.svg;infoPlays.push({song:r.song,bpm:it.score.bpm||80,click:!!it.score.click});v+=`<button class="sec play" data-play="${infoPlays.length-1}">▶ Anhören</button>`}
-  return `<figure>${v}${it.cap?`<figcaption>${esc(it.cap)}</figcaption>`:''}</figure>`;
+  else if(it.score){const r=miniScore(it.score);v=svgScale(r.svg,1.35);infoPlays.push({song:r.song,bpm:it.score.bpm||80,click:!!it.score.click});btn=`<button class="sec play" data-play="${infoPlays.length-1}">▶ Anhören</button>`}
+  w+=svgW(v)+30;
+  return `<figure>${v}${btn||it.cap?`<div class="fcap">${btn}${it.cap?`<figcaption>${esc(it.cap)}</figcaption>`:''}</div>`:''}</figure>`;
  }).join('')}</div>`;
+ return {html,w};
 }
 function renderInfo(){
  const l=S.les;infoPlays.length=0;
- let h=l.page.map(b=>`<div class="blk">${b.h?`<h2>${b.h}</h2>`:''}${b.p?`<p>${b.p}</p>`:''}${b.fig?figHTML(b.fig):''}${b.tip?`<p class="tip">${b.tip}</p>`:''}</div>`).join('');
+ let k=0,h=l.page.map(b=>{
+  const f=b.fig?figHTML(b.fig):null,side=f&&f.w<=400&&(b.p||'').length>140;
+  return `<section class="blk${side?' side':''}">${b.h?`<h2><span class="sn">${++k}</span>${b.h}</h2>`:''}${b.p?`<p>${b.p}</p>`:''}${f?f.html:''}${b.tip?`<div class="tip"><span class="tl">Tipp</span><span>${b.tip}</span></div>`:''}</section>`;
+ }).join('');
  const nx=L[S.li+1];
- h+=`<div class="next"><button class="pri" id="infoNext">${!nx?'Weiter':nx.info?'Weiter: '+esc(nx.title):'Weiter zur Lektion: '+esc(nx.title)}</button></div>`;
+ h+=`<div class="next"><button class="pri" id="infoNext">${!nx?'Weiter':nx.info?'Weiter: '+esc(nx.title):'Weiter zur Lektion: '+esc(nx.title)} →</button></div>`;
  $('#info').innerHTML=h;$('#main').scrollTop=0;$('#info').scrollTop=0;
 }
+async function audioReady(){
+ if(!ensureAudio())return false;
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ for(let i=0;i<5&&ctx.state!=='running';i++){ctx.resume().catch(()=>{});await wait(50)}
+ if(ctx.state!=='running'){try{ctx.close()}catch(e){}ctx=null;ensureAudio();for(let i=0;i<6&&ctx&&ctx.state!=='running';i++){ctx.resume().catch(()=>{});await wait(50)}}
+ return !!ctx&&ctx.state==='running';
+}
 let infoBusy=0;
-function playInfo(i,btn){
- const p=infoPlays[i];if(!p)return;ensureAudio();if(!ctx)return;
+async function playInfo(i,btn){
+ const p=infoPlays[i];if(!p||btn.disabled)return;
+ btn.disabled=true;btn.textContent='♪ …';
+ if(!await audioReady()){btn.disabled=false;btn.textContent='Kein Ton – nochmal tippen';return}
  const spb=60/p.bpm,t0=ctx.currentTime+.12,s=p.song;
  for(const n of s.notes){if(n.tieFrom!=null)continue;let d=n.d,k=n;while(k.tieTo!=null){k=s.notes[k.tieTo];d+=k.d}voice(n.m,.6,t0+n.t*spb).stop(t0+(n.t+d)*spb*.97+.05)}
  if(p.click){const bars=new Set(barTimes(s).map(rT));bars.add(0);for(let b=0;b<s.len-1e-6;b++)click(t0+b*spb,bars.has(rT(b))&&!(s.pickup&&b<s.pickup))}
@@ -2192,7 +2238,7 @@ function resetPlay(){
  if(S.les.info)return;
  for(const n of S.song.notes){n.st=0;n.hold=undefined}
  holdMap.clear();relList.length=0;S.short=0;S.est=0;S.lastDone=null;S.v=0;
- S.state='idle';S.stepI=nextActive(0);S.hit.clear();S.ok=0;S.wrong=0;S.curI=-1;
+ S.state='idle';S.stepI=nextActive(0);S.hit.clear();S.ok=0;S.wrong=0;S.offs=[];S.curI=-1;
  S.clock=0;S.disp=0;S.sched=0;S.look=null;S.reHint='';
  $('#play').textContent='Start';$('#count').classList.remove('show');
  updateMarks();progText();hint();
@@ -2240,7 +2286,7 @@ function schedule(upto){
    setTimeout(()=>keyVis(n.m,'au'+n.h,true),dl);setTimeout(()=>keyVis(n.m,'au'+n.h,false),dl+dur*920);
   }
  }
- if(ctx&&S.mode!=='wait'&&(set.metro||S.clock<0)){
+ if(ctx&&S.mode!=='wait'&&(set.metro||S.clock<0||S.les.calib)){
   for(let k=Math.ceil(S.sched-1e-9);k<upto;k++){
    if(k>=s.len)break;if(k<S.clock-.1)continue;
    const when=now+Math.max(0,(k-S.clock)/b),bi=(((k-s.pickup)%s.bpb)+s.bpb)%s.bpb;
@@ -2326,8 +2372,13 @@ function onInput(m,src){
   return;
  }
  if(S.state!=='play')return;
- const lat=(ctx?(ctx.outputLatency||ctx.baseLatency||0):0)+set.lat/1000+(src==='mic'?.08:0);
- const b=S.clock+(performance.now()-S.lastT)/1000*bps()-lat*bps(),bp=bps();
+ /* Bezug ist die Laufmarke im Notenbild: es zählen nur die Mikrofon-Verzögerung und der eigene Ausgleich */
+ const bp=bps(),raw=S.clock+(performance.now()-S.lastT)/1000*bp-(src==='mic'?.08:0)*bp,b=raw-set.lat/1000*bp;
+ if(S.les.calib){
+  let best=null,bd=1e9;for(const n of S.song.notes){if(!isAct(n)||n.st)continue;const dd=Math.abs(n.t-raw)/bp;if(dd<bd){bd=dd;best=n}}
+  if(best&&bd<=.45){best.st=1;S.offs.push((raw-best.t)/bp*1000);flashKey(m,'okf');fb('Erkannt','ok');updateMarks();progText()}
+  return;
+ }
  let best=null,bd=1e9;
  for(const n of S.song.notes){if(!isAct(n)||n.st||n.m!==m)continue;const dd=Math.abs(n.t-b)/bp;if(dd<bd){bd=dd;best=n}}
  if(best&&bd<=.3){
@@ -2380,6 +2431,7 @@ function finish(){
  holdCheck(true);
  S.state='done';$('#play').textContent='Start';$('#count').classList.remove('show');setTargets([]);
  P.sec+=S.secAcc;S.secAcc=0;
+ if(S.les.calib){calibDone();return}
  let pct,st,facts,h='';
  if(S.mode==='wait'){
   pct=Math.round(100*N/(N+S.wrong+.5*S.short));st=pct>=85?2:1;
@@ -2393,6 +2445,20 @@ function finish(){
  }
  if(S.short)h=(h?h+' ':'')+'Halte lange Noten, bis der Balken unter der Note voll ist.';
  showResult(st,pct,facts,h);
+}
+/* Timing-Messung: Mittelwert (Median) der Abweichungen wird der neue Latenzausgleich */
+function calibDone(){
+ const o=[...(S.offs||[])].sort((a,b)=>a-b),n=o.length,med=n?o[n>>1]:0,
+  mad=n?o.map(x=>Math.abs(x-med)).sort((a,b)=>a-b)[n>>1]:0,ok=n>=8&&mad<=110,old=set.lat,fmt=v=>(v>0?'+':'')+v+' ms';
+ let nw=old;
+ if(ok){nw=clamp(Math.round(med/10)*10,-100,250);set.lat=nw;$('#lat').value=nw;latT();save()}
+ const N=S.song.notes.filter(isAct).length||1;
+ showResult(ok?3:0,ok?100:Math.round(100*n/N),[['Anschläge',n+' von '+N],['im Schnitt',fmt(Math.round(med))],['Schwankung','± '+Math.round(mad)+' ms'],['Ausgleich',fmt(nw)]],
+  ok?(nw===old?`Der Latenzausgleich passt schon und bleibt bei ${fmt(old)}.`:`Der Latenzausgleich steht jetzt auf ${fmt(nw)} (vorher ${fmt(old)}). Du findest ihn unter Einstellungen → Klang und Timing.`)
+   :n<8?'Zu wenige Anschläge erkannt. Drück bei jeder Note eine Taste, genau wenn die Linie die Note erreicht, und versuch es noch einmal.'
+   :'Die Anschläge schwanken zu stark für eine sichere Messung. Spiel ruhig und gleichmäßig und versuch es noch einmal.');
+ $('#resT').textContent=ok?'Timing eingestellt':'Noch einmal messen';
+ $('#resP').textContent=!ok?'Der Ausgleich wurde nicht geändert.':Math.abs(med)<15?'Du triffst die Noten sehr genau.':med>0?`Du drückst im Schnitt ${Math.round(med)} ms nach der Note.`:`Du drückst im Schnitt ${Math.round(-med)} ms vor der Note.`;
 }
 function showResult(st,pct,facts,h){
  if(S.les.warm){
@@ -2523,7 +2589,7 @@ function renderCourse(){
   L.forEach((l,i)=>{if(l.ch!==ci)return;
    if(l.info){const rd=!!P.read[l.id];h+=`<li><button class="les${S.wi<0&&S.li===i?' on':''}" data-i="${i}"><span class="no inf${rd?' done':''}">${rd?'✓':'i'}</span><span>${esc(l.title)}<small>Neu: kurz erklärt</small></span><span></span></button></li>`;return}
    const st=P.stars[l.id]||0;
-   h+=`<li><button class="les${S.wi<0&&S.li===i?' on':''}" data-i="${i}"><span class="no${st?' done':''}">${l.piece?'♪':l.no}</span><span>${esc(l.title)}${l.quiz?'<small>Notenquiz</small>':''}${l.bp?`<small>Buch S. ${l.bp}</small>`:''}${l.piece?`<small>${esc(keyName(l.piece))}</small>`:''}</span><span class="stars" aria-label="${st} von 3 Sternen">${stars(st)}</span></button></li>`});
+   h+=`<li><button class="les${S.wi<0&&S.li===i?' on':''}" data-i="${i}"><span class="no${st?' done':''}">${l.piece?'♪':l.no}</span><span>${esc(l.title)}${l.quiz?'<small>Notenquiz</small>':''}${l.calib?'<small>Messung</small>':''}${l.bp?`<small>Buch S. ${l.bp}</small>`:''}${l.piece?`<small>${esc(keyName(l.piece))}</small>`:''}</span><span class="stars" aria-label="${st} von 3 Sternen">${stars(st)}</span></button></li>`});
   h+='</ol>';
  });
  $('#course').innerHTML=h;
@@ -2583,8 +2649,9 @@ function renderBanner(){
 function segSet(id,v){for(const b of document.querySelectorAll('#'+id+' button'))b.classList.toggle('on',b.dataset.v===v)}
 function syncControls(){
  const l=S.les,lo=!!l.loose,q=!!l.quiz||lo||!!l.info;
- $('#main').classList.toggle('infoMode',!!l.info);if(!l.info)$('#info').innerHTML='';
+ $('#main').classList.toggle('infoMode',!!l.info);$('.app').classList.toggle('infoApp',!!l.info);if(!l.info)$('#info').innerHTML='';
  for(const id of ['gMode','gHand','gTempo','gView','gOpt'])$('#'+id).hidden=q;
+ if(l.calib)for(const id of ['gMode','gHand','gTempo'])$('#'+id).hidden=true;
  $('#loose').hidden=!lo;
  if(!q){
   segSet('mode',S.mode);segSet('hand',S.hands);segSet('view',set.view);
@@ -2734,7 +2801,7 @@ $('#oPc').checked=set.pcLab;$('#oPc').onchange=e=>{set.pcLab=e.target.checked;sa
 $('#micSens').value=set.micSens;$('#micSens').oninput=e=>{set.micSens=+e.target.value;save()};
 $('#vol').value=set.vol;$('#vol').oninput=e=>{set.vol=+e.target.value;if(master)master.gain.value=set.vol/100;save()};
 const latT=()=>$('#latTxt').textContent=(set.lat>0?'+':'')+set.lat+' ms';
-$('#lat').value=set.lat;latT();$('#lat').oninput=e=>{set.lat=+e.target.value;latT();save()};
+$('#lat').value=set.lat;latT();$('#latCal').onclick=()=>{$('#setDlg').hidden=true;openLesson(L.findIndex(l=>l.id==='timing'))};$('#lat').oninput=e=>{set.lat=+e.target.value;latT();save()};
 let resetArm=false;
 $('#resetBtn').onclick=e=>{
  if(!resetArm){resetArm=true;e.target.textContent='Wirklich alles löschen?';setTimeout(()=>{resetArm=false;e.target.textContent='Fortschritt zurücksetzen'},4000);return}
