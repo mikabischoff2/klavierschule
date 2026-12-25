@@ -100,6 +100,10 @@ Gezeichnet werden sie mit `renderInfo`, `figHTML` und `miniScore`. Das Layout si
   - Bezug ist die Laufmarke, nicht der Ton. Abgezogen werden nur der Latenzausgleich `set.lat` und beim Mikrofon 80 ms.
 - **Timing-Messung:** Lektion `timing` mit `calib:1`. Die App nimmt den Median der Abweichungen und setzt ihn als `set.lat`. Messen kann man auch über Einstellungen → „Automatisch messen“.
 - **Tagesplan:** `ensurePlan` stellt zusammen: Aufwärmen, zwei Wiederholungen vor der ersten ungeschafften Lektion, dann diese als „Neu“. Aufwärmübungen stehen in `WX`.
+- **Kapitelverzeichnis:** `renderCourse` zeichnet die Kapitel zum Auf- und Zuklappen.
+  - `P.open` sind die aufgeklappten Kapitel, `P.last` ist die ID der zuletzt geöffneten oder gespielten Lektion.
+  - Was die App beim Start selbst öffnet, zählt erst als „Zuletzt“, wenn darin gespielt wird (`booted`, `markLast`).
+  - „Am weitesten“ ist die hinterste Kurslektion mit mindestens einem Stern (`farIdx`).
 - **Audio:**
   - `ensureAudio` und `audioReady` starten den Ton, inklusive iOS-Absicherung, dabei wird `navigator.audioSession.type` auf `'playback'` gesetzt.
   - Der Klavierklang (`voice`) ist eine additive Synthese, `click` ist das Metronom.
@@ -137,4 +141,5 @@ Die bisherigen Tests waren Node-Skripte. So geht's:
 
 - Prüfung auf zu lange gehaltene Noten (bewusst verschoben).
 - Repo privat machen, wenn GitHub Pro über das Student Developer Pack da ist. Pages läuft dann weiter.
+- Das Kapitelverzeichnis ist noch nicht im Browser angesehen.
 - Die neuen Erklärseiten und die Zeichen (Dynamik, Staccato usw.) sind noch nicht im Browser angesehen. Mika gibt Rückmeldung.

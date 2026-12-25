@@ -57,3 +57,7 @@ Jede Version liegt als Commit auf GitHub. Hier steht, was sich geändert hat und
 - „Anhören“ auf den Erklärseiten zuverlässiger, weil der Ton oft fehlte.
 - Problem im Takt: Noten wurden erst gegen Ende erkannt. Ursache war ein zu hoher Latenzausgleich. Neu ist eine Timing-Messung (Kapitel 1), die den Ausgleich automatisch einstellt.
 - Ab jetzt lädt Claude Änderungen direkt auf GitHub hoch.
+
+## 25. Dezember – Kapitelverzeichnis
+- Die Lektionsliste ist jetzt ein Verzeichnis: Jedes Kapitel lässt sich auf- und zuklappen, weil man sonst durch alle Lektionen scrollen musste.
+- Markiert sind die zuletzt benutzte Lektion („Zuletzt“) und die am weitesten fortgeschrittene („Am weitesten“). Beide stehen auch als Sprungknöpfe über den Kapiteln.
