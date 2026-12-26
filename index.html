@@ -2805,6 +2805,8 @@ function syncControls(){
 }
 function openLesson(i){
  i=clamp(i,0,L.length-1);
+ /* Neues Kapitel: seine Lektionen zeigen, die anderen Kapitel zuklappen */
+ S.chNew=L[i].ch!==S.och;if(S.chNew){S.och=L[i].ch;P.open=[S.och]}
  S.li=i;S.wi=-1;if(booted){P.last=L[i].id;save()}loadLes(L[i]);
  const want='lektion-'+(i+1);if(location.hash.slice(1)!==want){try{history.replaceState(null,'','#'+want)}catch(e){location.hash=want}}
 }
@@ -2835,9 +2837,10 @@ function loadLes(l){
  if(l.info)renderInfo();else if(l.loose)looseReset();else if(l.quiz)startQuiz();else{layout();resetPlay()}
  $('#course').classList.remove('open');$('.app').classList.remove('full');
  /* In der Liste zur aktuellen Lektion scrollen, bei zugeklapptem Kapitel zum Kapitel */
+ const toCh=booted&&S.chNew;S.chNew=false;
  requestAnimationFrame(()=>{const c=$('#course'),H=c.clientHeight;if(!H)return;
   const ct=c.getBoundingClientRect().top,on=[...c.querySelectorAll('.les.on,.chp.on')].filter(e=>e.offsetHeight),y=e=>e.getBoundingClientRect().top-ct;
-  const les=on.filter(e=>e.classList.contains('les')),cand=les.length?les:on;
+  const les=on.filter(e=>e.classList.contains('les')),inCh=les.filter(e=>e.closest('.chb')),cand=toCh&&inCh.length?inCh:les.length?les:on;
   if(cand.length&&!cand.some(e=>y(e)>=0&&y(e)<=H-e.offsetHeight))c.scrollTop=Math.max(0,c.scrollTop+y(cand[0])-H/3)});
 }
 

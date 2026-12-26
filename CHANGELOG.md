@@ -66,3 +66,4 @@ Jede Version liegt als Commit auf GitHub. Hier steht, was sich geändert hat und
 - Die App erfasst über MIDI, wie kräftig angeschlagen wird, und vergleicht es mit den Lautstärkezeichen (pp bis ff, cresc., dim.). Gewünscht, weil die Lautstärke im Kurs jetzt früh vorkommt.
 - Kleiner Balken im Notenfeld mit Zielbereich, Rückmeldung wie „zu laut für p“ und eine Prozentzahl im Ergebnis. Für die Sterne zählt es nicht.
 - Eigener Anschlag messbar: Einstellungen → „Laut und leise“ → „Anschlag messen“. Mit dem Mikrofon bewusst nicht.
+- Kapitelverzeichnis: Beim Wechsel in ein anderes Kapitel klappt dieses automatisch auf, das vorige klappt zu.

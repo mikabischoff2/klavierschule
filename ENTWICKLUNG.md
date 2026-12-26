@@ -105,6 +105,7 @@ Gezeichnet werden sie mit `renderInfo`, `figHTML` und `miniScore`. Das Layout si
   - Hat eine Hand keine eigenen Zeichen, gelten die festen Stufen der anderen Hand, aber kein cresc/dim.
   - `set.dynC` sind die gemessenen Werte `{p,mf,f}`, `set.dyn` ist der Schalter. Zeichen gibt es bisher nur in `b-claire`, `b-harm` und `b-crescendo`.
 - **Kapitelverzeichnis:** `renderCourse` zeichnet die Kapitel zum Auf- und Zuklappen.
+  - Wechselt `openLesson` in ein anderes Kapitel (auch beim Start), klappt dieses auf und alle anderen zu (`S.och`).
   - `P.open` sind die aufgeklappten Kapitel, `P.last` ist die ID der zuletzt geöffneten oder gespielten Lektion.
   - Was die App beim Start selbst öffnet, zählt erst als „Zuletzt“, wenn darin gespielt wird (`booted`, `markLast`).
   - „Am weitesten“ ist die hinterste Kurslektion mit mindestens einem Stern (`farIdx`).
