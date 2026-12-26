@@ -61,3 +61,8 @@ Jede Version liegt als Commit auf GitHub. Hier steht, was sich geändert hat und
 ## 25. Dezember – Kapitelverzeichnis
 - Die Lektionsliste ist jetzt ein Verzeichnis: Jedes Kapitel lässt sich auf- und zuklappen, weil man sonst durch alle Lektionen scrollen musste.
 - Markiert sind die zuletzt benutzte Lektion („Zuletzt“) und die am weitesten fortgeschrittene („Am weitesten“). Beide stehen auch als Sprungknöpfe über den Kapiteln.
+
+## 26. Dezember – Laut und leise
+- Die App erfasst über MIDI, wie kräftig angeschlagen wird, und vergleicht es mit den Lautstärkezeichen (pp bis ff, cresc., dim.). Gewünscht, weil die Lautstärke im Kurs jetzt früh vorkommt.
+- Kleiner Balken im Notenfeld mit Zielbereich, Rückmeldung wie „zu laut für p“ und eine Prozentzahl im Ergebnis. Für die Sterne zählt es nicht.
+- Eigener Anschlag messbar: Einstellungen → „Laut und leise“ → „Anschlag messen“. Mit dem Mikrofon bewusst nicht.

@@ -131,6 +131,12 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
 .ph{stroke:var(--felt);stroke-width:2;opacity:.6}
 .hud{position:absolute;left:12px;right:12px;top:5px;display:flex;align-items:center;justify-content:flex-end;gap:8px;pointer-events:none}
 #prog{white-space:nowrap;flex:none;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--paper) 85%,transparent);padding:2px 8px;border-radius:8px}
+#dynM{flex:none;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);background:color-mix(in srgb,var(--paper) 85%,transparent);padding:2px 8px;border-radius:8px}
+#dynM b{font:italic 700 15px "Bodoni Moda",Georgia,serif;color:var(--ink);min-width:20px;text-align:right}
+#dynM .bar{position:relative;width:90px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+#dynM .bar u{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--ok) 45%,transparent)}
+#dynM .bar i{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;border-radius:2px;background:var(--ink)}
+#dynM .bar i.bad{background:var(--bad)}
 #fb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%;font-size:14px;font-weight:600;padding:2px 10px;border-radius:8px;background:var(--panel);opacity:0;transition:opacity .2s}
 #fb.show{opacity:1}
 #fb.ok{color:var(--ok)}
@@ -347,6 +353,7 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
     <label class="tog" id="tHelp"><input type="checkbox" id="oHelp">Tastenhilfe</label>
     <label class="tog" id="tAcc"><input type="checkbox" id="oAcc">Begleitung</label>
     <label class="tog" id="tHold" title="Prüft, ob du jede Note lange genug hältst. Nicht beim Mikrofon."><input type="checkbox" id="oHold">Notenlänge</label>
+    <label class="tog" id="tDyn" title="Prüft über MIDI, ob du so leise oder laut anschlägst, wie es in den Noten steht. Zählt nicht für die Sterne."><input type="checkbox" id="oDyn">Laut und leise</label>
    </div>
    <div class="grp" id="gView"><div class="seg" id="view"><button data-v="score">Noten</button><button data-v="fall">Wasserfall</button></div></div>
   </section>
@@ -355,7 +362,7 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
    <div class="sheet" id="sheet"><svg id="lines" aria-hidden="true"></svg><div id="notes" class="mv" role="img" aria-label="Noten"></div><svg id="holdL" aria-hidden="true"></svg><svg id="over" aria-hidden="true"></svg></div>
    <canvas id="fall" hidden></canvas>
    <div class="loose" id="loose" hidden><div class="lbar"><i id="looseBar"></i></div><ol id="looseL"></ol></div>
-   <div class="hud"><span class="hint" id="hint"></span><span id="fb"></span><span id="prog"></span></div>
+   <div class="hud"><span class="hint" id="hint"></span><span id="fb"></span><span id="dynM" hidden aria-hidden="true"></span><span id="prog"></span></div>
    <div class="count" id="count"></div>
   </section>
   <div class="felt"></div>
@@ -395,6 +402,9 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
  <label for="lat"><span>Latenzausgleich <b id="latTxt"></b></span><input type="range" id="lat" min="-100" max="250" step="10"></label>
  <div class="row" style="gap:8px 12px;flex-wrap:wrap;align-items:center"><button class="sec" id="latCal" type="button">Automatisch messen</button><span class="small" style="flex:1 1 220px">Rechnet deinen Anschlag um diesen Wert zurück. Mit MIDI-Kabel passt meist ein Wert nahe 0. Die Messung stellt ihn passend ein.</span></div>
  <label class="tog" style="width:fit-content"><input type="checkbox" id="oPc">PC-Tasten auf der Klaviatur zeigen</label>
+ <h3>Laut und leise</h3>
+ <p class="small">Über das MIDI-Kabel merkt die App, wie kräftig du anschlägst, und vergleicht es mit p, mf, f und so weiter. Jedes E-Piano fühlt sich anders an, deshalb misst du einmal deinen eigenen Anschlag.</p>
+ <div class="row" style="gap:8px 12px;flex-wrap:wrap;align-items:center"><button class="sec" id="dynCal" type="button">Anschlag messen</button><span class="small" id="dynTxt" style="flex:1 1 220px" aria-live="polite"></span></div>
  <h3>Tagesplan und Aufwärmen</h3>
  <label class="tog" style="width:fit-content"><input type="checkbox" id="oPlanAsk">Beim ersten Öffnen am Tag den Plan vorschlagen</label>
  <label class="tog" style="width:fit-content"><input type="checkbox" id="oWarmAsk">Aufwärmen gehört zum Plan</label>
@@ -941,8 +951,9 @@ const INFO=[
  page:[
  {h:'Die Lautstärkezeichen',p:'Sie kommen aus dem Italienischen: p (piano) heißt leise, mf (mezzoforte) mittellaut, f (forte) laut. pp und ff bedeuten sehr leise und sehr laut. Ein Zeichen gilt, bis ein neues kommt.',
   fig:[{score:{R:'p C4h E4h | mf G4h E4h | f C5w',bpm:80},cap:'leise, mittel, laut'}]},
- {h:'Lauter und leiser werden',p:'cresc. (crescendo) heißt allmählich lauter, dim. (diminuendo) allmählich leiser. Auf dem E-Piano steuerst du die Lautstärke über die Anschlagstärke: Je schneller die Taste runtergeht, desto lauter.',
-  tip:'Die App prüft die Lautstärke nicht. Hör selbst hin, ob man den Unterschied merkt.'}
+ {h:'Lauter und leiser werden',p:'cresc. (crescendo) heißt allmählich lauter, dim. (diminuendo) allmählich leiser. Auf dem E-Piano steuerst du die Lautstärke über die Anschlagstärke: Je schneller die Taste runtergeht, desto lauter.'},
+ {h:'So prüft die App',p:'Mit dem MIDI-Kabel merkt die App, wie kräftig du anschlägst. In Stücken mit Lautstärkezeichen zeigt ein kleiner Balken oben im Notenfeld deinen Anschlag, der grüne Bereich ist das Ziel. Am Ende siehst du, wie oft es gepasst hat. Für die Sterne zählt es nicht, und über das Mikrofon geht es nicht.',
+  tip:'Miss vorher einmal deinen Anschlag: Einstellungen → „Laut und leise“ → „Anschlag messen“. Ausschalten kannst du die Prüfung mit „Laut und leise“ über den Noten.'}
  ]},
 {beforeId:'b-g7-l',id:'i-g7',title:'Der Septakkord G7',
  text:'Zum Begleiten nimmt man statt G-Dur oft G7. Er klingt, als wolle er unbedingt zurück nach C.',
@@ -1228,14 +1239,26 @@ function parseVoice(str,h,notes,events){
  }
  return t;
 }
+/* Lautstärke je Note: n.lv = Stufe oder cresc/dim. Zeichen gelten bis zum nächsten. Hat eine Hand
+   keine eigenen Zeichen, gelten die der anderen, aber nur feste Stufen, kein cresc/dim. Rückgabe: Abschnitte je Hand oder null. */
+function dynPlan(notes,events){
+ const mk={R:[],L:[]},segs=[];for(const e of events)if(e.dyn)mk[e.h].push({t:e.t,lv:e.dyn});
+ if(!mk.R.length&&!mk.L.length)return null;
+ for(const h of ['R','L']){
+  const a=mk[h].length?mk[h]:mk[h==='R'?'L':'R'],hn=notes.filter(n=>n.h===h&&!n.tie);
+  a.forEach((x,i)=>{const e=i+1<a.length?a[i+1].t:Infinity,ns=hn.filter(n=>n.t>=x.t-1e-6&&n.t<e-1e-6);if(!ns.length||(!mk[h].length&&/^[cd]/.test(x.lv)))return;
+   for(const n of ns)n.lv=x.lv;segs.push({h,lv:x.lv,ns})});
+ }
+ return segs;
+}
 function buildSong(l){
  const notes=[],events=[];let len=0;const hs=[];
  for(const h of ['R','L']) if(l[h]){hs.push(h);len=Math.max(len,parseVoice(l[h],h,notes,events))}
  const map=new Map();
  notes.forEach((n,i)=>{if(n.tie)return;const k=Math.round(n.t*1000);if(!map.has(k))map.set(k,{t:n.t,ns:[]});map.get(k).ns.push(i)});
  const steps=[...map.values()].sort((a,b)=>a.t-b.t);
- const time=l.time||[4,4];
- return {notes,events,steps,len,hs,bpb:time[0]*4/time[1],unit:time[1],tsN:time[0],tsD:time[1],key:l.key||0,clefs:l.clefs,pickup:l.pickup||0,minDur:Math.min(...events.map(e=>e.d)),lo:Math.min(...notes.map(n=>n.m)),hi:Math.max(...notes.map(n=>n.m))};
+ const time=l.time||[4,4],dyn=dynPlan(notes,events);
+ return {dyn,notes,events,steps,len,hs,bpb:time[0]*4/time[1],unit:time[1],tsN:time[0],tsD:time[1],key:l.key||0,clefs:l.clefs,pickup:l.pickup||0,minDur:Math.min(...events.map(e=>e.d)),lo:Math.min(...notes.map(n=>n.m)),hi:Math.max(...notes.map(n=>n.m))};
 }
 
 /* ---------- MusicXML ---------- */
@@ -1734,7 +1757,8 @@ function noteOn(m,vel,src){
   v=voice(m,vel,ctx.currentTime);
  }
  held.set(m,{v,src});keyVis(m,'dn',true);
- onInput(m,src);
+ if(DC&&src==='midi'&&!$('#setDlg').hidden)dynCalNote(vel);
+ onInput(m,src,vel);
 }
 function noteOff(m){
  const h=held.get(m);if(!h)return;held.delete(m);keyVis(m,'dn',false);
@@ -2253,7 +2277,8 @@ function resetPlay(){
  if(S.les.quiz){startQuiz();return}
  if(S.les.loose){looseReset();return}
  if(S.les.info)return;
- for(const n of S.song.notes){n.st=0;n.hold=undefined}
+ for(const n of S.song.notes){n.st=0;n.hold=undefined;n.vel=undefined}
+ S.dynL=null;
  holdMap.clear();relList.length=0;S.short=0;S.est=0;S.lastDone=null;S.v=0;
  S.state='idle';S.stepI=nextActive(0);S.hit.clear();S.ok=0;S.wrong=0;S.offs=[];S.curI=-1;
  S.clock=0;S.disp=0;S.sched=0;S.look=null;S.reHint='';
@@ -2358,7 +2383,7 @@ function tick(now){
   if(!cv.hidden)drawFall();
  }
 }
-function onInput(m,src){
+function onInput(m,src,vel){
  if(!S.song||!$('#setDlg').hidden||!$('#res').hidden)return;
  if(S.les.info)return;
  if(S.les.quiz){quizInput(m);return}
@@ -2374,6 +2399,7 @@ function onInput(m,src){
   const j=need.find(j=>S.song.notes[j].m===m&&!S.hit.has(j));
   if(j!==undefined){
    S.hit.add(j);S.song.notes[j].st=1;flashKey(m,'okf');holdStart(S.song.notes[j],src);
+   const dy=dynHit(S.song.notes[j],src,vel);if(dy)fb(dy[0].toUpperCase()+dy.slice(1),'');
    if(src==='mic'){for(const k of need){S.hit.add(k);S.song.notes[k].st=1;if(ctx)micIgnore.set(S.song.notes[k].m,ctx.currentTime+2)}}
    if(need.every(k=>S.hit.has(k))){
     const tN=performance.now()/1000;
@@ -2401,10 +2427,79 @@ function onInput(m,src){
  if(best&&bd<=.3){
   best.st=bd<=.1?1:2;flashKey(m,'okf');holdStart(best,src);
   if(src==='mic')for(const n of S.song.notes)if(isAct(n)&&!n.st&&Math.abs(n.t-best.t)<1e-6){n.st=best.st;if(ctx)micIgnore.set(n.m,ctx.currentTime+2)}
-  fb(bd<=.1?'Perfekt':(b<best.t?'Etwas zu früh':'Etwas zu spät'),bd<=.1?'ok':'');
+  const dy=dynHit(best,src,vel);
+  fb((bd<=.1?'Perfekt':(b<best.t?'Etwas zu früh':'Etwas zu spät'))+(dy?' · '+dy:''),bd<=.1&&!dy?'ok':'');
   updateMarks();progText();
  }else{S.wrong++;flashKey(m,'badf');fb('Falscher Ton: '+nmo(m),'bad');progText()}
 }
+/* ---------- Laut und leise ----------
+   Anschlagstärke (MIDI-Velocity 1–127) gegen die Lautstärkezeichen. set.dynC = eigene Messwerte {p,mf,f}.
+   Zählt nicht für die Sterne. */
+const dynC=()=>set.dynC||{p:45,mf:70,f:95};
+const dynOn=()=>!!(S.song&&S.song.dyn&&set.dyn!==false&&S.mode!=='listen');
+/* Erlaubter Bereich je Stufe. Leiser als p und lauter als f ist nie falsch. */
+function dynRange(lv){
+ const {p,mf,f}=dynC(),tol=Math.max(6,.3*(f-p));
+ return {pp:[0,p-.4*(mf-p)+tol*.6],p:[0,p+tol],mp:[(p+mf)/2-tol,(p+mf)/2+tol],mf:[mf-tol,mf+tol],f:[f-tol,127],ff:[Math.min(115,f+.4*(f-mf)-tol*.6),127]}[lv]||null;
+}
+function dynHit(n,src,vel){
+ if(src!=='midi'||!dynOn()||!n.lv)return '';
+ n.vel=Math.round(vel*127);const r=dynRange(n.lv),t=!r?'':n.vel>r[1]?'zu laut':n.vel<r[0]?'zu leise':'';
+ S.dynL={v:n.vel,bad:!!t};return t&&`${t} für ${n.lv}`;
+}
+function dynMeter(){
+ const e=$('#dynM'),on=dynOn()&&(S.dynL||midiNames.length>0);e.hidden=!on;if(!on)return;
+ let nx=null;for(const n of S.song.notes)if(n.lv&&isAct(n)&&!n.st&&(!nx||n.t<nx.t))nx=n;
+ const r=nx&&dynRange(nx.lv),x=v=>clamp(v/127*100,0,100);
+ e.innerHTML=`<b>${nx?({cresc:'cresc.',dim:'dim.'}[nx.lv]||nx.lv):''}</b><span class="bar">${r?`<u style="left:${x(r[0])}%;right:${100-x(r[1])}%"></u>`:''}${S.dynL?`<i class="${S.dynL.bad?'bad':''}" style="left:${clamp(x(S.dynL.v),2,98)}%"></i>`:''}</span>`;
+}
+/* Ein cresc oder dim ist gelungen, wenn die Anschläge insgesamt deutlich steigen oder fallen */
+function dynTrend(all,g){
+ const ts=new Map(),add=n=>{if(n.vel!=null){const k=Math.round(n.t*1000);if(!ts.has(k))ts.set(k,[]);ts.get(k).push(n.vel)}};
+ const t0=g.ns[0].t,t1=g.ns[g.ns.length-1].t,hn=all.filter(n=>n.h===g.h&&!n.tie);
+ const pre=hn.filter(n=>n.t<t0-1e-6),pt=pre.length?Math.max(...pre.map(n=>n.t)):null;
+ pre.filter(n=>n.t===pt).forEach(add);g.ns.forEach(add);
+ if(ts.size<3){const post=hn.filter(n=>n.t>t1+1e-6),q=post.length?Math.min(...post.map(n=>n.t)):null;post.filter(n=>n.t===q).forEach(add)}
+ const y=[...ts].sort((a,b)=>a[0]-b[0]).map(([,v])=>v.reduce((a,b)=>a+b,0)/v.length),n=y.length;if(n<2)return null;
+ const mx=(n-1)/2,my=y.reduce((a,b)=>a+b,0)/n;let u=0,w=0;y.forEach((v,i)=>{u+=(i-mx)*(v-my);w+=(i-mx)**2});
+ const rise=u/w*(n-1),c=dynC(),min=Math.max(4,.15*(c.f-c.p));return g.lv==='cresc'?rise>=min:rise<=-min;
+}
+function dynResult(){
+ if(!dynOn())return null;
+ const pl=S.song.notes.filter(n=>n.lv&&isAct(n)&&n.vel!=null);if(pl.length<4)return null;
+ const vs=pl.map(n=>n.vel);
+ if(vs.length>=8&&Math.max(...vs)-Math.min(...vs)<2)return {pct:null,h:'Dein E-Piano schickt immer dieselbe Anschlagstärke. Schau in seinen Einstellungen nach „Touch“ oder „Anschlagdynamik“.'};
+ let ok=0,tot=0;const bad={};const miss=(k,n)=>bad[k]=(bad[k]||0)+n;
+ for(const g of S.song.dyn){
+  const ns=g.ns.filter(n=>isAct(n)&&n.vel!=null);if(!ns.length)continue;const rg=dynRange(g.lv);
+  if(rg)for(const n of ns){tot++;if(n.vel>rg[1])miss(`Bei ${g.lv} darfst du leiser anschlagen.`,1);else if(n.vel<rg[0])miss(`Bei ${g.lv} darfst du kräftiger anschlagen.`,1);else ok++}
+  else{const t=dynTrend(S.song.notes,g);if(t===null)continue;tot+=ns.length;if(t)ok+=ns.length;else miss(g.lv==='cresc'?'Beim cresc. darfst du deutlicher lauter werden.':'Beim dim. darfst du deutlicher leiser werden.',ns.length)}
+ }
+ if(!tot)return null;
+ const pct=Math.round(100*ok/tot),top=Object.entries(bad).sort((a,b)=>b[1]-a[1])[0];
+ return {pct,h:pct<80&&top?top[0]+(set.dynC?'':' Miss einmal deinen Anschlag unter Einstellungen → „Laut und leise“, dann passt die Bewertung genauer.'):''};
+}
+/* Anschlag messen: je acht Töne leise, mittel, laut. Der Median zählt. */
+const DYNQ=[['p','leise'],['mf','mittellaut'],['f','laut']];let DC=null;
+function dynTxt(t){$('#dynTxt').textContent=t||(set.dynC?`Gemessen: leise ${set.dynC.p}, mittel ${set.dynC.mf}, laut ${set.dynC.f} (von 127).`:'Noch nicht gemessen. Die App nimmt übliche Werte.')}
+function dynCalAsk(){const k=DC.v.length,q=DYNQ[k];dynTxt(`Schritt ${k+1} von 3: Spiel acht Töne ${q[1]} (${q[0]}). Noch ${8-DC.cur.length}.`)}
+function dynCalStop(t){DC=null;$('#dynCal').textContent=set.dynC?'Neu messen':'Anschlag messen';dynTxt(t)}
+function dynCalStart(){
+ if(DC){dynCalStop();return}
+ if(!midiNames.length){dynTxt('Dafür muss dein E-Piano per MIDI-Kabel verbunden sein.');return}
+ DC={v:[],cur:[],wait:0};$('#dynCal').textContent='Abbrechen';dynCalAsk();
+}
+function dynCalNote(vel){
+ const now=performance.now();if(now<DC.wait)return;
+ DC.cur.push(Math.round(vel*127));
+ if(DC.cur.length>=8){DC.v.push(DC.cur.sort((a,b)=>a-b)[4]);DC.cur=[];DC.wait=now+1000}
+ if(DC.v.length<3){dynCalAsk();return}
+ const [p,mf,f]=DC.v;
+ if(Math.max(p,mf,f)-Math.min(p,mf,f)<3)dynCalStop('Dein E-Piano schickt immer fast dieselbe Stärke. Schau in seinen Einstellungen nach „Touch“ oder „Anschlagdynamik“ und miss dann noch einmal.');
+ else if(mf-p<4||f-mf<4)dynCalStop('Die drei Stufen lagen zu nah beieinander. Miss noch einmal und übertreib den Unterschied ruhig. Es wurde nichts geändert.');
+ else{set.dynC={p,mf,f};save();dynCalStop()}
+}
+
 /* Notenlänge: Taste muss gehalten werden, bis die Linie 80 % der Note erreicht hat */
 const holdNeed=n=>n.t+(n.sd||n.d)*.8;
 function holdStart(n,src){
@@ -2436,6 +2531,7 @@ let fbT=0;
 function fb(t,c){const e=$('#fb');e.textContent=t;e.className='show '+(c||'');clearTimeout(fbT);fbT=setTimeout(()=>e.className='',1300)}
 function progText(){
  const s=S.song;if(!s||S.les.quiz)return;
+ dynMeter();
  const act=s.notes.filter(isAct),N=act.length;
  if(S.mode==='listen'){$('#prog').textContent='Zuhören';return}
  const done=act.filter(n=>n.st===1||n.st===2).length;
@@ -2461,6 +2557,8 @@ function finish(){
   h=st===3?'':S.tempo>.75?'Tipp: Stell das Tempo auf 70 % und steigere es Schritt für Schritt.':'Tipp: Übe schwierige Stellen zuerst im Modus „Warten“.';
  }
  if(S.short)h=(h?h+' ':'')+'Halte lange Noten, bis der Balken unter der Note voll ist.';
+ const dr=dynResult();
+ if(dr){facts.push(['Laut/leise',dr.pct===null?'–':dr.pct+' %']);if(dr.h)h=(h?h+' ':'')+dr.h}
  showResult(st,pct,facts,h);
 }
 /* Timing-Messung: Mittelwert (Median) der Abweichungen wird der neue Latenzausgleich */
@@ -2701,6 +2799,7 @@ function syncControls(){
  $('#stage').classList.toggle('fallv',set.view==='fall');
  $('#oMetro').checked=set.metro;$('#oNames').checked=namesOn();$('#oHelp').checked=set.help;$('#oAcc').checked=set.acc;$('#oHold').checked=S.hold;
  $('#tHold').hidden=q||S.mode==='listen';
+ $('#tDyn').hidden=q||S.mode==='listen'||!S.song.dyn;$('#oDyn').checked=set.dyn!==false;if(q||S.mode==='listen')$('#dynM').hidden=true;
  $('#restart').hidden=q;
  const fall=set.view==='fall'&&!q;cv.hidden=!fall;$('#sheet').hidden=fall||lo;
 }
@@ -2812,6 +2911,8 @@ $('#oVor').onchange=e=>{set.vorsp=e.target.checked;save();ensureAudio();hint()};
 $('#oNames').onchange=e=>{if(S.les&&S.les.names)S.namesL=e.target.checked;else{set.names=e.target.checked;save()}labelKeys();if(!S.les.quiz){drawMoving()}};
 $('#oHelp').onchange=e=>{set.help=e.target.checked;save();updateMarks()};
 $('#oAcc').onchange=e=>{set.acc=e.target.checked;save()};
+$('#oDyn').onchange=e=>{set.dyn=e.target.checked;save();dynMeter()};
+$('#dynCal').onclick=dynCalStart;dynCalStop();
 $('#oHold').onchange=e=>{S.hold=e.target.checked;set.holdL[S.les.id]=S.hold;save();resetPlay()};
 $('#rAgain').onclick=()=>{$('#res').hidden=true;S.les.quiz?startQuiz():(resetPlay(),S.mode==='wait'||start())};
 $('#rRhythm').onclick=()=>{$('#res').hidden=true;S.mode='rhythm';syncControls();modeLayout();resetPlay()};
@@ -2819,7 +2920,7 @@ $('#rNext').onclick=()=>{if(S.wi>=0)warmNext();else if(S.nextPlan>=0){const k=S.
 $('#res').addEventListener('click',e=>{if(e.target.id==='res')$('#res').hidden=true});
 
 /* Einstellungen */
-const openSet=()=>{$('#setDlg').hidden=false;$('#setClose').focus()};
+const openSet=()=>{$('#setDlg').hidden=false;dynCalStop();$('#setClose').focus()};
 $('#setBtn').onclick=openSet;$('#inBtn').onclick=openSet;
 $('#setClose').onclick=()=>$('#setDlg').hidden=true;
 $('#setDlg').addEventListener('click',e=>{if(e.target.id==='setDlg')$('#setDlg').hidden=true});
