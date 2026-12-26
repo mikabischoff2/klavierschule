@@ -100,6 +100,7 @@ Gezeichnet werden sie mit `renderInfo`, `figHTML` und `miniScore`. Das Layout si
   - Bezug ist die Laufmarke, nicht der Ton. Abgezogen werden nur der Latenzausgleich `set.lat` und beim Mikrofon 80 ms.
 - **Timing-Messung:** Lektion `timing` mit `calib:1`. Die App nimmt den Median der Abweichungen und setzt ihn als `set.lat`. Messen kann man auch über Einstellungen → „Automatisch messen“.
 - **Tagesplan:** `ensurePlan` stellt zusammen: Aufwärmen, zwei Wiederholungen vor der ersten ungeschafften Lektion, dann diese als „Neu“. Aufwärmübungen stehen in `WX`.
+- **Eine Hand allein:** Wird ein zweihändiges Stück mit nur einer Hand gespielt (`oneHand`), landet das Ergebnis in `P.hand[id]` (`handResult`). Sterne, Tagesplan und „Am weitesten“ ändern sich nur, wenn beide Hände gespielt werden.
 - **Laut und leise:** nur über MIDI (Velocity), zählt nicht für die Sterne.
   - `dynPlan` gibt jeder Note ihre Stufe `n.lv`, `dynHit` merkt sich den Anschlag `n.vel`, `dynMeter` zeichnet den Balken, `dynResult` wertet aus.
   - Hat eine Hand keine eigenen Zeichen, gelten die festen Stufen der anderen Hand, aber kein cresc/dim.

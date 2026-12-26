@@ -2575,6 +2575,25 @@ function calibDone(){
  $('#resT').textContent=ok?'Timing eingestellt':'Noch einmal messen';
  $('#resP').textContent=!ok?'Der Ausgleich wurde nicht geändert.':Math.abs(med)<15?'Du triffst die Noten sehr genau.':med>0?`Du drückst im Schnitt ${Math.round(med)} ms nach der Note.`:`Du drückst im Schnitt ${Math.round(-med)} ms vor der Note.`;
 }
+/* Zweihändiges Stück mit nur einer Hand gespielt: Das Ergebnis zählt nur für diese Hand (P.hand),
+   nicht als Sterne für das Stück und nicht als erledigt im Tagesplan. */
+const HN={R:'Rechte Hand',L:'Linke Hand'};
+const oneHand=()=>!!(S.song&&S.song.hs&&S.song.hs.length>1&&S.hands.length===1&&!S.les.warm&&!S.les.quiz);
+function handResult(st,pct,facts,h){
+ const id=S.les.id,me=S.hands,ot=me==='R'?'L':'R';
+ if(!P.hand)P.hand={};const all=P.hand[id]||(P.hand[id]={}),old=all[me]||{st:0,pct:0};
+ all[me]={st:Math.max(old.st,st),pct:Math.max(old.pct,pct)};save();renderStats();renderHead();
+ S.nextPlan=-1;S.nextHand=all[ot]&&all[ot].st>0?'RL':ot;
+ $('#resT').textContent=st===3?'Hervorragend!':st===2?'Sehr gut!':st===1?'Geschafft!':'Fast. Noch einmal?';
+ $('#resS').innerHTML=stars(st);
+ $('#resP').textContent=`Nur ${me==='R'?'rechte':'linke'} Hand · ${pct} % Punkte${st>old.st?' · neuer Bestwert':''}`;
+ $('#resF').innerHTML=facts.map(([k,v])=>`<div><b>${v}</b>${k}</div>`).join('');
+ $('#resH').textContent=(h?h+' ':'')+'Das zählt nur für diese Hand. Sterne für das ganze Stück gibt es, wenn du beide Hände spielst.';$('#resH').hidden=false;
+ $('#rRhythm').hidden=S.mode!=='wait';
+ $('#rNext').textContent=S.nextHand==='RL'?'Beide Hände spielen':HN[ot]+' spielen';
+ $('#rNext').hidden=false;$('#res').hidden=false;$('#rNext').focus();
+}
+function setHands(v){S.hands=v;const act=S.song.notes.filter(isAct).map(n=>n.m);if(act.length)pcBase=Math.floor(Math.min(...act)/12)*12;labelKeys();syncControls();resetPlay()}
 function showResult(st,pct,facts,h){
  if(S.les.warm){
   markWarm(S.les.id);renderCourse();
@@ -2590,7 +2609,9 @@ function showResult(st,pct,facts,h){
   $('#res').hidden=false;$('#rNext').focus();
   return;
  }
- const id=S.les.id,old=P.stars[id]||0;
+ const id=S.les.id;
+ if(oneHand()){handResult(st,pct,facts,h);return}
+ S.nextHand='';const old=P.stars[id]||0;
  const inPlan=ensurePlan().steps.some(x=>x.id===id);markFin(id);
  S.nextPlan=inPlan?planNext():-1;
  $('#rNext').textContent=S.nextPlan>=0?'Weiter: '+stepLabel(ensurePlan().steps[S.nextPlan]):'Nächste Lektion';
@@ -2733,6 +2754,7 @@ function renderHead(){
  const l=S.les,w=S.wi>=0;
  const pst=!w&&P.plan&&P.plan.day===today()?P.plan.steps.find(x=>x.id===l.id):null;
  $('#where').textContent=(pst?(pst.k==='rev'?'Heute: Wiederholung · ':'Heute: neu · '):'')+(w?`Aufwärmen · Schritt ${S.wi+1} von ${S.wSteps.length}`:l.piece?`Meine Stücke · ${l.piece.src}`:l.info?`Kapitel ${l.ch+1}: ${CH[l.ch]} · Neu: kurz erklärt`:`Kapitel ${l.ch+1}: ${CH[l.ch]} · Lektion ${l.no} von ${LBN}${l.bp?' · passt zu Buch S. '+l.bp:''}`);
+ const ph=!w&&P.hand&&P.hand[l.id];if(ph)$('#where').textContent+=' · einzeln: '+['R','L'].filter(k=>ph[k]).map(k=>`${k==='R'?'rechts':'links'} ${ph[k].pct} %`).join(', ');
  $('#delRow').hidden=!l.piece;
  $('#ttl').textContent=l.title+(l.hsuf||'');$('#txt').textContent=l.text;
  $('#hstars').hidden=w||!!l.info;if(!w&&!l.info)$('#hstars').innerHTML=stars(P.stars[l.id]||0);
@@ -2812,7 +2834,7 @@ function openLesson(i){
 }
 function loadLes(l){
  clearInterval(looseT);
- S.les=l;S.namesL=undefined;S.state='idle';S.quiz=null;$('#res').hidden=true;
+ S.les=l;S.nextHand='';S.namesL=undefined;S.state='idle';S.quiz=null;$('#res').hidden=true;
  for(const m of [...held.keys()])noteOff(m);
  if(l.loose||l.info){
   S.song={hs:['R'],notes:[],events:[],steps:[],len:1,minDur:4,bpb:4,unit:4,pickup:0,lo:60,hi:71};
@@ -2866,7 +2888,7 @@ let delArm=false;
 $('#delPiece').onclick=e=>{
  if(!delArm){delArm=true;e.target.textContent='Wirklich entfernen?';setTimeout(()=>{delArm=false;e.target.textContent='Stück entfernen'},4000);return}
  delArm=false;e.target.textContent='Stück entfernen';
- const id=S.les.piece&&S.les.piece.id;MY=MY.filter(pc=>pc.id!==id);saveMy();delete P.stars[S.les.id];delete P.best[S.les.id];save();
+ const id=S.les.piece&&S.les.piece.id;MY=MY.filter(pc=>pc.id!==id);saveMy();delete P.stars[S.les.id];delete P.best[S.les.id];if(P.hand)delete P.hand[S.les.id];save();
  syncLessons();openLesson(Math.min(S.li,L.length-1));
 };
 $('#menuBtn').onclick=()=>$('#course').classList.toggle('open');
@@ -2877,7 +2899,7 @@ $('#restart').onclick=()=>resetPlay();
 /* Beim Wechsel zwischen „Warten“ und den Modi nach der Uhr ändern sich die Notenabstände */
 const modeLayout=()=>{if(S.song&&G&&!S.les.quiz&&!S.les.loose&&G.lin!==(S.mode!=='wait'))layout()};
 $('#mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.v;syncControls();modeLayout();resetPlay()};
-$('#hand').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.hands=b.dataset.v;const act=S.song.notes.filter(isAct).map(n=>n.m);if(act.length)pcBase=Math.floor(Math.min(...act)/12)*12;labelKeys();syncControls();resetPlay()};
+$('#hand').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;setHands(b.dataset.v)};
 /* Durch die Noten blättern, solange nicht gespielt wird: wischen/ziehen, Mausrad oder Trackpad.
    Doppeltippen springt zurück an die eigene Stelle. */
 const canLook=()=>!!(S.song&&G&&S.les&&!S.les.quiz&&!S.les.loose&&!S.les.info&&S.state!=='play'&&$('#res').hidden);
@@ -2919,7 +2941,7 @@ $('#dynCal').onclick=dynCalStart;dynCalStop();
 $('#oHold').onchange=e=>{S.hold=e.target.checked;set.holdL[S.les.id]=S.hold;save();resetPlay()};
 $('#rAgain').onclick=()=>{$('#res').hidden=true;S.les.quiz?startQuiz():(resetPlay(),S.mode==='wait'||start())};
 $('#rRhythm').onclick=()=>{$('#res').hidden=true;S.mode='rhythm';syncControls();modeLayout();resetPlay()};
-$('#rNext').onclick=()=>{if(S.wi>=0)warmNext();else if(S.nextPlan>=0){const k=S.nextPlan;S.nextPlan=-1;openPlanStep(k)}else openLesson(S.li+1)};
+$('#rNext').onclick=()=>{if(S.wi>=0)warmNext();else if(S.nextHand){const v=S.nextHand;S.nextHand='';$('#res').hidden=true;setHands(v)}else if(S.nextPlan>=0){const k=S.nextPlan;S.nextPlan=-1;openPlanStep(k)}else openLesson(S.li+1)};
 $('#res').addEventListener('click',e=>{if(e.target.id==='res')$('#res').hidden=true});
 
 /* Einstellungen */
@@ -2952,7 +2974,7 @@ $('#lat').value=set.lat;latT();$('#latCal').onclick=()=>{$('#setDlg').hidden=tru
 let resetArm=false;
 $('#resetBtn').onclick=e=>{
  if(!resetArm){resetArm=true;e.target.textContent='Wirklich alles löschen?';setTimeout(()=>{resetArm=false;e.target.textContent='Fortschritt zurücksetzen'},4000);return}
- P.stars={};P.best={};P.days=[];P.sec=0;P.warm=null;P.warmSkip=null;P.read={};P.plan=null;P.fin=null;P.planSkip=null;P.last=null;save();renderStats();renderCourse();renderHead();resetArm=false;e.target.textContent='Fortschritt gelöscht';
+ P.stars={};P.best={};P.days=[];P.sec=0;P.warm=null;P.warmSkip=null;P.read={};P.plan=null;P.fin=null;P.planSkip=null;P.last=null;P.hand=null;save();renderStats();renderCourse();renderHead();resetArm=false;e.target.textContent='Fortschritt gelöscht';
 };
 
 addEventListener('visibilitychange',()=>{

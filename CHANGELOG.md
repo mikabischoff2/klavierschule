@@ -67,3 +67,4 @@ Jede Version liegt als Commit auf GitHub. Hier steht, was sich geändert hat und
 - Kleiner Balken im Notenfeld mit Zielbereich, Rückmeldung wie „zu laut für p“ und eine Prozentzahl im Ergebnis. Für die Sterne zählt es nicht.
 - Eigener Anschlag messbar: Einstellungen → „Laut und leise“ → „Anschlag messen“. Mit dem Mikrofon bewusst nicht.
 - Kapitelverzeichnis: Beim Wechsel in ein anderes Kapitel klappt dieses automatisch auf, das vorige klappt zu.
+- Fehler behoben: Wer ein zweihändiges Stück nur mit einer Hand spielte, bekam die Wertung für das ganze Stück. Jetzt zählt das Ergebnis nur für diese Hand, und die Sterne gibt es mit beiden Händen.
