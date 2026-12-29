@@ -72,5 +72,6 @@ Jede Version liegt als Commit auf GitHub. Hier steht, was sich geändert hat und
 ## 29. Dezember – Leiste und Kursübersicht
 - Auf breiten Bildschirmen (iPad quer) ist die Liste links jetzt eine schmale Leiste. Sie zeigt nur die Nummern des aktuellen Kapitels und lässt mit ▲ und ▼ durch die Kapitel blättern. So bleibt beim Spielen mehr Platz, gewünscht war „beim Spielen nur noch die Lektionszahlen“.
 - Fertige Lektionen sind gefüllt, mit drei Sternen rot, die aktuelle ist blau umrandet. Dazu gibt es einen Knopf „Heute“ für den nächsten Schritt im Tagesplan.
-- Der Knopf ☰ oben öffnet die Kursübersicht über die ganze Fläche: Tagesplan, Aufwärmen und alle Kapitel als Karten in Spalten. Sie schließt mit „✕ Schließen“, mit Esc oder sobald man eine Lektion wählt.
+- Der Knopf ☰ oben öffnet die Kursübersicht über die ganze Fläche. Sie schließt mit „✕ Schließen“, mit Esc oder sobald man eine Lektion wählt.
+- Am Abend überarbeitet, weil die Übersicht nicht gut funktionierte: Die Kapitel in Spalten verschoben sich beim Auf- und Zuklappen. Jetzt stehen links fest Tagesplan, Aufwärmen und alle Kapitel mit Fortschrittsbalken, rechts die Lektionen des gewählten Kapitels als Kacheln. Oben sind Sprungknöpfe zu „Zuletzt“ und „Am weitesten“.
 - Auf schmalen Bildschirmen bleibt das Menü wie bisher zum Ausklappen.
