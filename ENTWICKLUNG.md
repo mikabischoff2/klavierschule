@@ -105,6 +105,7 @@ Gezeichnet werden sie mit `renderInfo`, `figHTML` und `miniScore`. Das Layout si
   - `dynPlan` gibt jeder Note ihre Stufe `n.lv`, `dynHit` merkt sich den Anschlag `n.vel`, `dynMeter` zeichnet den Balken, `dynResult` wertet aus.
   - Hat eine Hand keine eigenen Zeichen, gelten die festen Stufen der anderen Hand, aber kein cresc/dim.
   - `set.dynC` sind die gemessenen Werte `{p,mf,f}`, `set.dyn` ist der Schalter. Zeichen gibt es bisher nur in `b-claire`, `b-harm` und `b-crescendo`.
+- **Leiste und Kursübersicht (ab 861 px Breite):** Die linke Spalte ist 72 px breit. `renderCourse` zeichnet dort mit `railHTML` nur die Nummern eines Kapitels: `S.rch` ist das angezeigte Kapitel, `null` bedeutet das der aktuellen Lektion. Die Klasse `.app.full` legt die volle Übersicht über die ganze Fläche (`.ovh` Kopf, `.ovb` Spalten, Kapitel als `.chs`-Karten). `openLesson`, Esc und ein Breitenwechsel schließen sie. Unter 861 px gibt es weiter das ausklappbare Menü mit der vollen Liste.
 - **Kapitelverzeichnis:** `renderCourse` zeichnet die Kapitel zum Auf- und Zuklappen.
   - Wechselt `openLesson` in ein anderes Kapitel (auch beim Start), klappt dieses auf und alle anderen zu (`S.och`).
   - `P.open` sind die aufgeklappten Kapitel, `P.last` ist die ID der zuletzt geöffneten oder gespielten Lektion.
@@ -147,5 +148,6 @@ Die bisherigen Tests waren Node-Skripte. So geht's:
 
 - Prüfung auf zu lange gehaltene Noten (bewusst verschoben).
 - Repo privat machen, wenn GitHub Pro über das Student Developer Pack da ist. Pages läuft dann weiter.
+- Die Leiste mit den Lektionsnummern und die Kursübersicht über die ganze Fläche (29. Dezember) sind noch nicht im Browser angesehen.
 - Das Kapitelverzeichnis und der Balken für „Laut und leise“ sind noch nicht im Browser angesehen. Die Lautstärke ist nur mit simulierten MIDI-Daten getestet.
 - Die neuen Erklärseiten und die Zeichen (Dynamik, Staccato usw.) sind noch nicht im Browser angesehen. Mika gibt Rückmeldung.

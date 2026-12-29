@@ -68,3 +68,9 @@ Jede Version liegt als Commit auf GitHub. Hier steht, was sich geändert hat und
 - Eigener Anschlag messbar: Einstellungen → „Laut und leise“ → „Anschlag messen“. Mit dem Mikrofon bewusst nicht.
 - Kapitelverzeichnis: Beim Wechsel in ein anderes Kapitel klappt dieses automatisch auf, das vorige klappt zu.
 - Fehler behoben: Wer ein zweihändiges Stück nur mit einer Hand spielte, bekam die Wertung für das ganze Stück. Jetzt zählt das Ergebnis nur für diese Hand, und die Sterne gibt es mit beiden Händen.
+
+## 29. Dezember – Leiste und Kursübersicht
+- Auf breiten Bildschirmen (iPad quer) ist die Liste links jetzt eine schmale Leiste. Sie zeigt nur die Nummern des aktuellen Kapitels und lässt mit ▲ und ▼ durch die Kapitel blättern. So bleibt beim Spielen mehr Platz, gewünscht war „beim Spielen nur noch die Lektionszahlen“.
+- Fertige Lektionen sind gefüllt, mit drei Sternen rot, die aktuelle ist blau umrandet. Dazu gibt es einen Knopf „Heute“ für den nächsten Schritt im Tagesplan.
+- Der Knopf ☰ oben öffnet die Kursübersicht über die ganze Fläche: Tagesplan, Aufwärmen und alle Kapitel als Karten in Spalten. Sie schließt mit „✕ Schließen“, mit Esc oder sobald man eine Lektion wählt.
+- Auf schmalen Bildschirmen bleibt das Menü wie bisher zum Ausklappen.

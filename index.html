@@ -38,7 +38,7 @@ button{cursor:pointer}
 .dot{width:9px;height:9px;border-radius:50%;background:#8a8c93;flex:none;transition:transform .08s}
 .dot.on{background:#3cc77b}
 #menuBtn{display:none}
-.app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:0}
+.app{display:grid;grid-template-columns:72px minmax(0,1fr);min-height:0}
 .course{background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:14px 12px 24px}
 .course ol{list-style:none;margin:0;padding:0}
 .dir{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 8px 6px}
@@ -270,21 +270,50 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
 .mht{font:700 12px Inter,system-ui,sans-serif;fill:var(--paper);text-anchor:middle;dominant-baseline:central}
 .mhc{font:500 13px Inter,system-ui,sans-serif;fill:var(--mute);text-anchor:middle}
 .cfull{display:none}
+/* Schmale Leiste: nur die Nummern des Kapitels */
+.rmenu,.rtoday{display:grid;justify-items:center;gap:3px;width:100%;min-height:54px;padding:7px 0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:21px;line-height:1;cursor:pointer}
+.rmenu small,.rtoday small{font:600 10px/1.2 Inter,system-ui,sans-serif;color:var(--mute);letter-spacing:.02em}
+.rtoday{margin-top:8px;font-size:14px}.rtoday b{font:700 14px/1 Inter,system-ui,sans-serif}
+.rch{display:grid;justify-items:center;gap:2px;margin:14px 0 8px}
+.rch>span{display:grid;justify-items:center;gap:1px}
+.rch small{font:600 10px/1.2 Inter,system-ui,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.rch b{font:500 25px/1.1 "Bodoni Moda",Georgia,serif}
+.rarr{width:44px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--mute);font-size:12px;cursor:pointer}
+.rarr:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.rarr:disabled{opacity:.25;cursor:default}
+.rl{list-style:none;margin:0;padding:0 0 8px;display:grid;justify-items:center;gap:7px}
+.rn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 14px/1 Inter,system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;padding:0}
+.rn:hover{border-color:var(--ink)}
+.rn.done{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rn.done.s3{background:var(--felt);border-color:var(--felt);color:#fff}
+.rn.inf{width:30px;height:30px;font:italic 600 14px/1 Georgia,serif;color:var(--mute)}
+.rn.inf.done{background:color-mix(in srgb,var(--ink) 12%,transparent);border-color:transparent;color:var(--mute)}
+.rn.on{outline:3px solid #1f5be0;outline-offset:2px}
+/* Kursübersicht über die ganze Fläche */
+.ovh{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0 12px;margin:0 0 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.ovh b{display:block;font:500 28px/1.15 "Bodoni Moda",Georgia,serif}
+.ovh small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.ovh .sec{min-height:44px;padding:0 18px;flex:none}
+.ovb{column-width:330px;column-gap:26px}
+.ovb>*{break-inside:avoid}
+.ovb>.warm{margin-top:0}
+.ovb .chs{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:6px;margin:0 0 14px}
+.ovb .dir{margin-top:4px}
 @media (min-width:861px){
  .app{grid-template-rows:auto auto auto minmax(240px,1fr) auto auto auto;overflow:auto}
  .main{display:contents}
- .course{grid-column:1;grid-row:1/4;contain:size;border-bottom:1px solid var(--line);padding-top:10px}
+ .course{grid-column:1;grid-row:1/5;contain:size;padding:8px 6px 16px}
  .main>.wban{grid-column:2;grid-row:1;align-self:start}
  .main>.head{grid-column:2;grid-row:2}
  .main>.ctl{grid-column:2;grid-row:3}
- .main>.stage,.main>.info{grid-column:1/-1;grid-row:4}
+ .main>.stage,.main>.info{grid-column:2;grid-row:4}
  .main>.info{overflow:auto;min-height:0;max-width:none;padding-left:max(16px,2.4vw);padding-right:max(16px,2.4vw)}
  .app.infoApp .course{grid-row:1/-1}
  .app.infoApp .main>.info{grid-column:2;grid-row:3/-1}
  .main>.felt{grid-column:1/-1;grid-row:5}
  .main>.kb{grid-column:1/-1;grid-row:6}
  .main>.kbbar{grid-column:1/-1;grid-row:7}
- .app.full .course{grid-row:1/-1;z-index:12;box-shadow:10px 0 40px rgba(0,0,0,.25);border-bottom:0}
+ .app.full .course{grid-column:1/-1;grid-row:1/-1;z-index:30;padding:0 max(18px,3vw) 40px;border:0}
  .cfull{display:flex;position:sticky;top:-10px;z-index:3;width:100%;justify-content:center;align-items:center;gap:6px;min-height:34px;margin:0 0 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
 }
 @media (max-width:860px){
@@ -1784,6 +1813,7 @@ keysEl.addEventListener('pointerup',pUp);keysEl.addEventListener('pointercancel'
 keysEl.addEventListener('contextmenu',e=>e.preventDefault());
 
 addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('.app').classList.contains('full')){$('.app').classList.remove('full');renderCourse();e.preventDefault();return}
  if(locked){if(/^[0-9]$/.test(e.key))pinPress(e.key);else if(e.key==='Backspace')pinPress('del');else if(e.key==='Enter')pinPress('ok');e.preventDefault();return}
  if(e.target.closest&&e.target.closest('input,select,textarea'))return;
  if(e.metaKey||e.ctrlKey||e.altKey)return;
@@ -2716,10 +2746,27 @@ function farIdx(){for(let i=LB-1;i>=0;i--)if(!L[i].info&&P.stars[L[i].id]>0)retu
 function markLast(){const l=S.les;if(!l||S.wi>=0||l.warm||P.last===l.id)return;P.last=l.id;save();renderCourse()}
 
 /* ---------- Oberfläche ---------- */
+const wideNav=()=>{try{return matchMedia('(min-width:861px)').matches}catch(e){return false}};
+function railHTML(){
+ const w=S.wi>=0,cur=w?-1:(L[S.li]?L[S.li].ch:0),rc=S.rch!=null?S.rch:cur,pl=ensurePlan(),pk=planNext();
+ let h=`<button class="rmenu" id="cFull" aria-expanded="false" aria-label="Kursübersicht öffnen" title="Kursübersicht"><span aria-hidden="true">☰</span><small>Kurs</small></button>`;
+ if(pl.steps.length&&pk>=0)h+=`<button class="rtoday" id="pGo" title="Heute: ${esc(stepLabel(pl.steps[pk],true))}"><small>Heute</small><b>${pl.steps.filter(stepDone).length}/${pl.steps.length}</b></button>`;
+ if(w||rc<0){
+  h+=`<div class="rch"><span><small>Auf-</small><small>wärmen</small></span></div><ol class="rl">`+WX.map((x,i)=>`<li><button class="rn${S.les&&S.les.id===x.id?' on':''}${warmDid(x.id)?' done':''}" data-w="${x.id}" title="${esc(x.title)}" aria-label="Aufwärmen ${i+1}: ${esc(x.title)}">${i+1}</button></li>`).join('')+'</ol>';
+  return h;
+ }
+ h+=`<div class="rch"><button class="rarr" data-rch="${rc-1}"${rc<=0?' disabled':''} aria-label="Voriges Kapitel">▲</button><span title="${esc(CH[rc])}"><small>${rc===CHMY?'Eigene':'Kapitel'}</small><b>${rc===CHMY?'♪':rc+1}</b></span><button class="rarr" data-rch="${rc+1}"${rc>=CH.length-1?' disabled':''} aria-label="Nächstes Kapitel">▼</button></div><ol class="rl">`;
+ L.forEach((l,i)=>{if(l.ch!==rc)return;const c='rn'+(S.li===i?' on':'');
+  if(l.info){const rd=!!P.read[l.id];h+=`<li><button class="${c} inf${rd?' done':''}" data-i="${i}" title="${esc(l.title)} (kurz erklärt)" aria-label="Erklärseite: ${esc(l.title)}">i</button></li>`;return}
+  const st=P.stars[l.id]||0;
+  h+=`<li><button class="${c}${st?' done':''}${st===3?' s3':''}" data-i="${i}" title="${l.piece?'':l.no+' · '}${esc(l.title)}" aria-label="${l.piece?'':'Lektion '+l.no+': '}${esc(l.title)}, ${st} von 3 Sternen">${l.piece?'♪':l.no}</button></li>`});
+ return h+'</ol>';
+}
 function renderCourse(){
+ if(wideNav()&&!$('.app').classList.contains('full')){const box=$('#course'),top=box.scrollTop;box.innerHTML=railHTML();box.scrollTop=top;return}
  const wOn=S.wi>=0,wOk=warmOk(),both=warmBoth();
  const pl=ensurePlan(),pk=planNext(),pDone=pl.steps.filter(stepDone).length,full=$('.app').classList.contains('full');
- let h=`<button class="cfull" id="cFull" aria-expanded="${full}">${full?'▴ Liste verkleinern':'▾ Ganze Liste anzeigen'}</button>`;
+ let h='';
  if(pl.steps.length)h+=`<section class="warm" aria-label="Plan für heute"><div class="wt"><b>Heute</b><span class="${pk<0?'ok':''}">${pk<0?'✓ Alles geschafft':pDone+' von '+pl.steps.length}</span></div>
   <ol>${pl.steps.map((st,k)=>{const d=stepDone(st),l=st.id&&lesById(st.id),on=st.k==='warm'?wOn:S.wi<0&&l&&S.les&&S.les.id===l.id;
    const sub=st.k==='warm'?(both?'ca. 3 Minuten':'ca. 5 Minuten'):l?`Lektion ${l.no}${st.k==='rev'&&!l.quiz&&(P.stars[l.id]||0)>=2?' · diesmal im Takt':''}`:'';
@@ -2738,7 +2785,7 @@ function renderCourse(){
  }
  CH.forEach((c,ci)=>{
   const my=ci===CHMY,ls=L.filter(l=>l.ch===ci&&!l.info),dn=ls.filter(l=>P.stars[l.id]>0).length,op=open.includes(ci),all=ls.length>0&&dn===ls.length;
-  h+=`<button class="chp${S.wi<0&&L[S.li]&&L[S.li].ch===ci?' on':''}" data-ch="${ci}" aria-expanded="${op}" aria-controls="chb${ci}"><span class="no${all?' done':''}">${my?'♪':all?'✓':ci+1}</span><span><span class="ct">${esc(c)}</span><small>${my?(ls.length===1?'1 Stück':ls.length+' Stücke'):`${dn} von ${ls.length} geschafft`}</small>${tags(i=>i>=0&&L[i].ch===ci)}</span><span class="ar" aria-hidden="true">▶</span></button><div class="chb" id="chb${ci}"${op?'':' hidden'}>`;
+  h+=`<section class="chs"><button class="chp${S.wi<0&&L[S.li]&&L[S.li].ch===ci?' on':''}" data-ch="${ci}" aria-expanded="${op}" aria-controls="chb${ci}"><span class="no${all?' done':''}">${my?'♪':all?'✓':ci+1}</span><span><span class="ct">${esc(c)}</span><small>${my?(ls.length===1?'1 Stück':ls.length+' Stücke'):`${dn} von ${ls.length} geschafft`}</small>${tags(i=>i>=0&&L[i].ch===ci)}</span><span class="ar" aria-hidden="true">▶</span></button><div class="chb" id="chb${ci}"${op?'':' hidden'}>`;
   if(my)h+=`<div class="imp"><button class="sec" id="impBtn">Stück importieren</button><input type="file" id="impFile" hidden><p class="small" id="impMsg">MuseScore (.mscz, .mscx), MusicXML (.musicxml, .xml, .mxl) oder MIDI (.mid).</p></div>`;
   h+='<ol>';
   L.forEach((l,i)=>{if(l.ch!==ci)return;
@@ -2746,8 +2793,10 @@ function renderCourse(){
    if(l.info){const rd=!!P.read[l.id];h+=`<li><button class="les${S.wi<0&&S.li===i?' on':''}" data-i="${i}"><span class="no inf${rd?' done':''}">${rd?'✓':'i'}</span><span>${esc(l.title)}<small>Neu: kurz erklärt</small>${tg}</span><span></span></button></li>`;return}
    const st=P.stars[l.id]||0;
    h+=`<li><button class="les${S.wi<0&&S.li===i?' on':''}" data-i="${i}"><span class="no${st?' done':''}">${l.piece?'♪':l.no}</span><span>${esc(l.title)}${l.quiz?'<small>Notenquiz</small>':''}${l.calib?'<small>Messung</small>':''}${l.bp?`<small>Buch S. ${l.bp}</small>`:''}${l.piece?`<small>${esc(keyName(l.piece))}</small>`:''}${tg}</span><span class="stars" aria-label="${st} von 3 Sternen">${stars(st)}</span></button></li>`});
-  h+='</ol></div>';
+  h+='</ol></div></section>';
  });
+ if(full){const dn=L.filter(l=>!l.info&&l.ch!==CHMY&&P.stars[l.id]>0).length;
+  h=`<div class="ovh"><div><b>Kursübersicht</b><small>${dn} von ${LBN} Lektionen geschafft</small></div><button class="sec" id="cFull" aria-expanded="true">✕ Schließen</button></div><div class="ovb">${h}</div>`}
  const box=$('#course'),top=box.scrollTop;box.innerHTML=h;box.scrollTop=top;
 }
 function renderHead(){
@@ -2828,7 +2877,7 @@ function syncControls(){
 function openLesson(i){
  i=clamp(i,0,L.length-1);
  /* Neues Kapitel: seine Lektionen zeigen, die anderen Kapitel zuklappen */
- S.chNew=L[i].ch!==S.och;if(S.chNew){S.och=L[i].ch;P.open=[S.och]}
+ S.rch=null;S.chNew=L[i].ch!==S.och;if(S.chNew){S.och=L[i].ch;P.open=[S.och]}
  S.li=i;S.wi=-1;if(booted){P.last=L[i].id;save()}loadLes(L[i]);
  const want='lektion-'+(i+1);if(location.hash.slice(1)!==want){try{history.replaceState(null,'','#'+want)}catch(e){location.hash=want}}
 }
@@ -2861,24 +2910,27 @@ function loadLes(l){
  /* In der Liste zur aktuellen Lektion scrollen, bei zugeklapptem Kapitel zum Kapitel */
  const toCh=booted&&S.chNew;S.chNew=false;
  requestAnimationFrame(()=>{const c=$('#course'),H=c.clientHeight;if(!H)return;
-  const ct=c.getBoundingClientRect().top,on=[...c.querySelectorAll('.les.on,.chp.on')].filter(e=>e.offsetHeight),y=e=>e.getBoundingClientRect().top-ct;
-  const les=on.filter(e=>e.classList.contains('les')),inCh=les.filter(e=>e.closest('.chb')),cand=toCh&&inCh.length?inCh:les.length?les:on;
+  const ct=c.getBoundingClientRect().top,on=[...c.querySelectorAll('.les.on,.chp.on,.rn.on')].filter(e=>e.offsetHeight),y=e=>e.getBoundingClientRect().top-ct;
+  const les=on.filter(e=>e.classList.contains('les')||e.classList.contains('rn')),inCh=les.filter(e=>e.closest('.chb')),cand=toCh&&inCh.length?inCh:les.length?les:on;
   if(cand.length&&!cand.some(e=>y(e)>=0&&y(e)<=H-e.offsetHeight))c.scrollTop=Math.max(0,c.scrollTop+y(cand[0])-H/3)});
 }
 
 $('#course').addEventListener('click',e=>{
  if(e.target.id==='impBtn'){$('#impFile').value='';$('#impFile').click();return}
- if(e.target.closest('#cFull')){$('.app').classList.toggle('full');renderCourse();return}
- if(e.target.id==='wStart'){openWarm(0);return}
- if(e.target.id==='pGo'){const k=planNext();if(k>=0)openPlanStep(k);return}
- const pb=e.target.closest('[data-pk]');if(pb){openPlanStep(+pb.dataset.pk);return}
+ if(e.target.closest('#cFull')){const o=$('.app').classList.toggle('full');renderCourse();
+  if(o)requestAnimationFrame(()=>{const c=$('#course'),a=c.querySelector('.les.on');c.scrollTop=0;if(a)c.scrollTop=Math.max(0,a.getBoundingClientRect().top-c.getBoundingClientRect().top-c.clientHeight/3)});return}
+ const closeFull=()=>$('.app').classList.remove('full');
+ const rb=e.target.closest('[data-rch]');if(rb){S.rch=Math.max(0,Math.min(CH.length-1,+rb.dataset.rch));renderCourse();return}
+ if(e.target.id==='wStart'){closeFull();openWarm(0);return}
+ if(e.target.closest('#pGo')){closeFull();const k=planNext();if(k>=0)openPlanStep(k);return}
+ const pb=e.target.closest('[data-pk]');if(pb){closeFull();openPlanStep(+pb.dataset.pk);return}
  const hb=e.target.closest('#wHands button');
  if(hb){set.warmBoth=hb.dataset.v==='both';save();if(S.wi>=0)openWarm(warmFirst(S.les.id));else renderCourse();return}
- const wb=e.target.closest('[data-w]');if(wb){openWarm(warmFirst(wb.dataset.w));return}
+ const wb=e.target.closest('[data-w]');if(wb){closeFull();openWarm(warmFirst(wb.dataset.w));return}
  if(e.target.id==='dirAll'){P.open=openCh().length?[]:CH.map((c,i)=>i);save();renderCourse();return}
  const cb=e.target.closest('[data-ch]');if(cb){const ci=+cb.dataset.ch;setCh(ci,!openCh().includes(ci));renderCourse();return}
  const jp=e.target.closest('[data-jump]');if(jp){const i=+jp.dataset.jump;if(L[i]){setCh(L[i].ch,true);openLesson(i)}return}
- const b=e.target.closest('.les');if(b)openLesson(+b.dataset.i)});
+ const b=e.target.closest('.les,.rn');if(b)openLesson(+b.dataset.i)});
 $('#wSkip').onclick=()=>warmNext();
 $('#wEnd').onclick=()=>openLesson(S.li);
 $('#wBanGo').onclick=()=>{const k=planNext();if(k>=0)openPlanStep(k);else openWarm(0)};
@@ -2986,6 +3038,7 @@ let rz=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAni
 ro.observe($('#stage'));
 const mo=new MutationObserver(readColors);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors)}catch(e){}
+try{matchMedia('(min-width:861px)').addEventListener('change',()=>{$('.app').classList.remove('full');renderCourse()})}catch(e){}
 
 const unlock=()=>{ensureAudio();if(ctx&&ctx.state==='running'){removeEventListener('pointerdown',unlock,true);removeEventListener('keydown',unlock,true)}};
 addEventListener('pointerdown',unlock,true);addEventListener('keydown',unlock,true);
