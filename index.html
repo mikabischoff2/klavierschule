@@ -620,7 +620,7 @@ const L=[
  R:'C4q@1 D4q@2 E4q@3 F4q@4 | Rw | G4q@5 F4q@4 E4q@3 D4q@2 | Rw | E4q@3 D4q@2 C4h@1 | Rw | E4q@3 G4q@5 C4h@1 | Rw',
  L:'Rw | C4q@1 B3q@2 A3q@3 G3q@4 | Rw | F3q@5 G3q@4 A3q@3 B3q@2 | Rw | A3q@3 B3q@2 C4h@1 | Rw | A3q@3 F3q@5 C4h@1'},
 {ch:3,id:'b-crescendo',bp:43,title:'Crescendo und Diminuendo',hands:'RL',bpm:100,time:[3,4],
- text:'Beide Daumen teilen sich das mittlere C, wie in der Mittel-C-Lage. Neu sind cresc. (allmählich lauter) und dim. (allmählich leiser): In jeder Vier-Takt-Gruppe wirst du bis zum höchsten Ton lauter und danach wieder leiser. Statt „Walzer“ aus dem Buch ein eigenes Stück.',
+ text:'Beide Daumen teilen sich das mittlere C, wie in der Mittel-C-Lage. Neu sind cresc. (allmählich lauter) und dim. (allmählich leiser): In jeder Vier-Takt-Gruppe wirst du bis zum höchsten Ton lauter und danach wieder leiser. Am Schluss steht das C in beiden Systemen: Das ist nur eine Taste, du schlägst sie einmal an. Statt „Walzer“ aus dem Buch ein eigenes Stück.',
  R:'mp E4h.@3 | cresc F4h.@4 | dim G4q@5 F4q@4 E4q@3 | D4h.@2 | cresc E4q@3 F4q@4 G4q@5 | G4h.@5 | dim F4q@4 E4q@3 D4q@2 | C4h.@1',
  L:'C4h.@1 | A3h.@3 | C4h.@1 | G3h.@4 | C4h.@1 | B3h.@2 | G3h.@4 | C4h.@1'},
 {ch:3,id:'intervalle',title:'Quarte und Quinte',hands:'R',bpm:76,
@@ -2480,6 +2480,8 @@ function onInput(m,src,vel){
   const j=need.find(j=>S.song.notes[j].m===m&&!S.hit.has(j));
   if(j!==undefined){
    S.hit.add(j);S.song.notes[j].st=1;flashKey(m,'okf');holdStart(S.song.notes[j],src);
+   /* Derselbe Ton in beiden Händen ist eine Taste: ein Anschlag zählt für beide */
+   for(const k of need)if(k!==j&&S.song.notes[k].m===m&&!S.hit.has(k)){S.hit.add(k);S.song.notes[k].st=1}
    const dy=dynHit(S.song.notes[j],src,vel);if(dy)fb(dy[0].toUpperCase()+dy.slice(1),'');
    if(src==='mic'){for(const k of need){S.hit.add(k);S.song.notes[k].st=1;if(ctx)micIgnore.set(S.song.notes[k].m,ctx.currentTime+2)}}
    if(need.every(k=>S.hit.has(k))){
@@ -2507,6 +2509,7 @@ function onInput(m,src,vel){
  for(const n of S.song.notes){if(!isAct(n)||n.st||n.m!==m)continue;const dd=Math.abs(n.t-b)/bp;if(dd<bd){bd=dd;best=n}}
  if(best&&bd<=.3){
   best.st=bd<=.1?1:2;flashKey(m,'okf');holdStart(best,src);
+  for(const n of S.song.notes)if(n!==best&&isAct(n)&&!n.st&&n.m===m&&Math.abs(n.t-best.t)<1e-6)n.st=best.st;
   if(src==='mic')for(const n of S.song.notes)if(isAct(n)&&!n.st&&Math.abs(n.t-best.t)<1e-6){n.st=best.st;if(ctx)micIgnore.set(n.m,ctx.currentTime+2)}
   const dy=dynHit(best,src,vel);
   fb((bd<=.1?'Perfekt':(b<best.t?'Etwas zu früh':'Etwas zu spät'))+(dy?' · '+dy:''),bd<=.1&&!dy?'ok':'');
