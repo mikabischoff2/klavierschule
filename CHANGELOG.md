@@ -82,4 +82,4 @@ Jede Version liegt als Commit auf GitHub. Hier steht, was sich geändert hat und
 - Neues Extra „Notenlesen“ mit fünf Notenquizzen außerhalb des Kurses, für zwischendurch: rechts vom mittleren C zwei Oktaven hoch, rechts bis ganz oben, links vom mittleren C zwei Oktaven tief, links bis ganz unten und beide Schlüssel gemischt.
 - Ganz hohe und tiefe Töne stehen mit 8va bzw. 8vb im Notenbild, so wie in echten Noten.
 - Die Extras zählen nicht als Kurslektionen und nicht für den Tagesplan.
-
+- Fehler behoben: Wer aus der großen Übersicht eine Lektion öffnete, sah links den abgeschnittenen Inhalt der Übersicht statt der schmalen Leiste. Erst nach dem Neuladen war es richtig. Die Übersicht wird jetzt geschlossen, bevor die Liste neu gezeichnet wird.

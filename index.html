@@ -3043,6 +3043,8 @@ function loadLes(l){
   const act=S.song.notes.filter(isAct).map(n=>n.m);pcBase=act.length?Math.floor(Math.min(...act)/12)*12:60;
   buildKeys(Math.max(21,lo),Math.min(108,hi));
  }
+ /* Übersicht zuerst schließen, sonst landet ihr Inhalt in der schmalen Leiste */
+ $('.app').classList.remove('full');
  renderHead();renderCourse();syncControls();
  if(l.info)renderInfo();else if(l.loose)looseReset();else if(l.quiz)startQuiz();else{layout();resetPlay()}
  $('#course').classList.remove('open');$('.app').classList.remove('full');
