@@ -83,3 +83,4 @@ Jede Version liegt als Commit auf GitHub. Hier steht, was sich geändert hat und
 - Ganz hohe und tiefe Töne stehen mit 8va bzw. 8vb im Notenbild, so wie in echten Noten.
 - Die Extras zählen nicht als Kurslektionen und nicht für den Tagesplan.
 - Fehler behoben: Wer aus der großen Übersicht eine Lektion öffnete, sah links den abgeschnittenen Inhalt der Übersicht statt der schmalen Leiste. Erst nach dem Neuladen war es richtig. Die Übersicht wird jetzt geschlossen, bevor die Liste neu gezeichnet wird.
+- Fehler behoben: Im Wasserfall trafen die fallenden Balken nicht ihre Tasten, weil die Tastatur breiter war als das Notenfeld neben der Leiste. Die Balken richten sich jetzt nach der echten Lage der Tasten, und im Wasserfall steht die Tastatur genau unter dem Notenfeld, damit keine Taste unter der Leiste verschwindet.
