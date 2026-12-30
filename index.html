@@ -322,6 +322,15 @@ input[type=range]{accent-color:var(--ink);width:140px;height:28px}
 .ovl .les.on{box-shadow:0 0 0 2px #1f5be0;background:var(--panel)}
 .ovl .les.ovi{background:transparent;border-style:dashed}
 .ovmain .imp{margin:14px 0 0}
+.ladh{font:500 21px/1.2 "Bodoni Moda",Georgia,serif;margin:22px 0 2px}
+.ladmini{display:flex;gap:3px;margin-top:7px;max-width:180px}
+.ladmini i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.ladmini i.d{background:var(--felt)}
+.ladbar{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:6px 0 2px}
+.ladbar b{font:600 12px/1 Inter,system-ui,sans-serif;margin-right:4px}
+.ladbar span{font:600 11px/1 Inter,system-ui,sans-serif;padding:4px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.ladbar span.d{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ladbar span.c{border-color:#1f5be0;color:var(--ink);box-shadow:0 0 0 1px #1f5be0}
 @media (min-width:861px){
  .app{grid-template-rows:auto auto auto minmax(240px,1fr) auto auto auto;overflow:auto}
  .main{display:contents}
@@ -514,8 +523,8 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const stars=(n,max=3)=>Array.from({length:max},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<n?'f':''}">${STAR}</svg>`).join('');
 
 /* ---------- Kurs ---------- */
-const CH=['Erste Töne','Die linke Hand','Beide Hände zusammen','Neue Handlagen','Rhythmus: Achtel und Auftakt','Höher und tiefer','Schwarze Tasten: Vorzeichen','Tonleitern','Akkorde: C, F und G7','Akkorde in G und das Pedal','Hauptdreiklänge und Begleitung','Moll','Synkopen und Triolen','Dein erstes Klassikstück','Meine Stücke'];
-const CHMY=CH.length-1,BOOKNAME='Alfreds Klavierschule für Erwachsene 1';
+const CH=['Erste Töne','Die linke Hand','Beide Hände zusammen','Neue Handlagen','Rhythmus: Achtel und Auftakt','Höher und tiefer','Schwarze Tasten: Vorzeichen','Tonleitern','Akkorde: C, F und G7','Akkorde in G und das Pedal','Hauptdreiklänge und Begleitung','Moll','Synkopen und Triolen','Dein erstes Klassikstück','Notenlesen','Meine Stücke'];
+const CHMY=CH.length-1,CHNL=CH.indexOf('Notenlesen'),BOOKNAME='Alfreds Klavierschule für Erwachsene 1';
 const L=[
 {ch:0,id:'l1',title:'Das C finden',hands:'R',bpm:76,mark:[48,60,72],
  text:'Das C liegt immer direkt links neben den zwei schwarzen Tasten. Das mittlere C (C4) findest du ungefähr in der Mitte deines Klaviers. Spiele es mit dem Daumen der rechten Hand, Finger 1. Im Modus „Warten“ geht es erst weiter, wenn du die richtige Taste triffst.',
@@ -986,6 +995,17 @@ const L=[
  text:'Der berühmte Anfang von Beethovens „Für Elise“, vereinfacht und mit doppelten Notenwerten (Achtel statt Sechzehntel). Es beginnt mit einem Auftakt. Das Dis, also D mit Kreuz, ist die schwarze Taste rechts neben dem D. Die linke Hand spielt zuerst die App.',
  R:'E5e@5 D#5e@4 | E5e@5 D#5e@4 E5e@5 B4e@2 D5e@4 C5e@3 | A4q@1 Re C4e@1 E4e@2 A4e@3 | B4q@4 Re E4e@1 G#4e@2 B4e@3 | C5q@4 Re E4e@1 E5e@5 D#5e@4 | E5e@5 D#5e@4 E5e@5 B4e@2 D5e@4 C5e@3 | A4q@1 Re C4e@1 E4e@2 A4e@3 | B4q@4 Re E4e@1 C5e@4 B4e@3 | A4h.@2',
  L:'Rq | Rh. | A2e E3e A3e Rq. | E2e E3e G#3e Rq. | A2e E3e A3e Rq. | Rh. | A2e E3e A3e Rq. | E2e E3e G#3e Rq. | A2e E3e A3e Rq.'},
+
+{ch:14,id:'nq-r1',title:'Rechts: vom mittleren C zwei Oktaven hoch',extra:1,quiz:{pool:['C4','D4','E4','F4','G4','A4','B4','C5','D5','E5','F5','G5','A5','B5','C6'],n:20},
+ text:'Alle weißen Tasten vom mittleren C bis zum C zwei Oktaven höher, im Violinschlüssel. Das sind die Töne, die die rechte Hand am häufigsten braucht. Ganz oben kommen Hilfslinien dazu.'},
+{ch:14,id:'nq-r2',title:'Rechts: ganz nach oben',extra:1,quiz:{pool:['C6','D6','E6','F6','G6','A6','B6','C7','D7','E7','F7','G7','A7','B7','C8'],n:20},
+ text:'Vom hohen C bis zur obersten Taste. Über dem C mit fünf Hilfslinien schreibt man 8va: Die Note eine Oktave höher spielen, als sie dasteht.'},
+{ch:14,id:'nq-l1',title:'Links: vom mittleren C zwei Oktaven tief',extra:1,quiz:{pool:['C2','D2','E2','F2','G2','A2','B2','C3','D3','E3','F3','G3','A3','B3','C4'],n:20,clef:'L'},
+ text:'Alle weißen Tasten vom mittleren C bis zum C zwei Oktaven tiefer, im Bassschlüssel. Das mittlere C steht hier auf der Hilfslinie über dem Bassschlüssel.'},
+{ch:14,id:'nq-l2',title:'Links: ganz nach unten',extra:1,quiz:{pool:['A0','B0','C1','D1','E1','F1','G1','A1','B1','C2'],n:20,clef:'L'},
+ text:'Vom tiefen C bis zur untersten Taste. Unter dem tiefen C mit zwei Hilfslinien schreibt man 8vb: Die Note eine Oktave tiefer spielen, als sie dasteht.'},
+{ch:14,id:'nq-mix',title:'Beide Schlüssel durcheinander',extra:1,quiz:{pool:['C2','D2','E2','F2','G2','A2','B2','C3','D3','E3','F3','G3','A3','B3','C4','D4','E4','F4','G4','A4','B4','C5','D5','E5','F5','G5','A5','B5','C6'],n:24,grand:1},
+ text:'Vier Oktaven gemischt, mal im Violin-, mal im Bassschlüssel. Achte zuerst auf den Schlüssel, dann auf die Linie.'},
 ];
 /* ---------- Erklärseiten ----------
    Jeweils vor der Lektion, in der etwas Neues zum ersten Mal vorkommt. Hier wird nichts gespielt,
@@ -1231,10 +1251,10 @@ const INFO=[
  ]}
 ];
 for(const pg of INFO){const i=L.findIndex(l=>pg.beforeId?l.id===pg.beforeId:l.title===pg.before);if(i<0)continue;const {before,beforeId,...rest}=pg;L.splice(i,0,{...rest,ch:L[i].ch,info:true})}
-{let k=0,n=0;L.forEach(l=>{if(!l.id){k++;l.id='l'+k}if(!l.info)l.no=++n})}
+{let k=0,n=0,x=0;L.forEach(l=>{if(!l.id){k++;l.id='l'+k}if(!l.info)l.no=l.extra?'N'+(++x):++n})}
 /* Ab der Lektion „Töne aushalten“ wird die Notenlänge standardmäßig geprüft */
 {const hi=L.findIndex(l=>l.id==='halten');L.forEach((l,i)=>{if(i>=hi&&!l.quiz&&!l.info&&l.hold===undefined)l.hold=true})}
-const LB=L.length,LBN=L.filter(l=>!l.info).length;
+const LB=L.length,LBN=L.filter(l=>!l.info&&!l.extra).length;
 /* ---------- Aufwärmen ---------- */
 const WX=[
 {id:'w-lockern',title:'Hände lockern',
@@ -1626,7 +1646,7 @@ function lessonOf(pc){
  return {ch:CHMY,id:'u'+pc.id,title:pc.title,piece:pc,bpm:pc.bpm,hold:true,hands:hs.includes('R')?'R':'L',
   text:`${pc.bars.length+1} Takte · ${keyName(pc)} · ${pc.beats}/${pc.beatType}-Takt · ${pc.notes.length} Noten.${pc.hasRep?' Wiederholungen werden einmal durchgespielt, nicht wiederholt.':''}${pc.from==='midi'?' Aus einer MIDI-Datei umgewandelt: Notenwerte sind auf Sechzehntel gerundet, Auftakte und Fingersätze fehlen.':''} Fang mit einer Hand im Modus „Warten“ an und lass die App die andere Hand spielen.`};
 }
-function syncLessons(){L.splice(LB);for(const pc of MY)L.push(lessonOf(pc));let n=0;L.forEach(l=>{if(!l.info)l.no=++n})}
+function syncLessons(){L.splice(LB);for(const pc of MY)L.push(lessonOf(pc));let n=0,x=0;L.forEach(l=>{if(!l.info)l.no=l.extra?'N'+(++x):++n})}
 syncLessons();
 const saveMy=()=>{try{localStorage.setItem(MYKEY,JSON.stringify(MY));return true}catch(e){return false}};
 async function importFile(f){
@@ -1685,7 +1705,7 @@ function warmLes(stp){
  return {...ex,R:h.includes('R')?ex.R:null,L:h.includes('L')?ex.L:null,hands:h,hsuf:h==='R'?', rechte Hand':h==='L'?', linke Hand':''};
 }
 function renderStats(){
- const tot=L.slice(0,LB).reduce((a,l)=>a+(l.info?0:P.stars[l.id]||0),0),st=streak(),min=Math.round(P.sec/60);
+ const tot=L.slice(0,LB).reduce((a,l)=>a+(l.info||l.extra?0:P.stars[l.id]||0),0),st=streak(),min=Math.round(P.sec/60);
  $('#stats').innerHTML=`<span><b>${tot}</b> von ${LBN*3} Sternen</span><span><b>${st}</b> ${st===1?'Tag':'Tage'} in Folge</span><span><b>${min}</b> min geübt</span>`;
 }
 
@@ -2151,13 +2171,14 @@ function evSvg(ev,i,bm,accMap){
   const fN=ns.filter(n=>n.f).length,y=Math.max(st.top+6.1*sp+.75*fs,Math.max(...ns.map(n=>staffY(n.dg,h)))+(!up&&!whole?4.4:1.4)*sp+.75*fs);let i=0;
   ns.forEach(n=>{if(n.f){g+=`<text class="fgn" x="${cx}" y="${y+(fN-1-i)*1.08*fs}" font-size="${fs}">${n.f}</text>`;i++}})
  }else if(set.fing!==false&&ns.some(n=>n.f)){const y=Math.min(st.top-2.1*sp,Math.min(...ns.map(n=>staffY(n.dg,h)))-(up&&!whole?4.4:1.4)*sp);ns.forEach((n,k)=>{if(n.f)g+=`<text class="fgn" x="${cx}" y="${y-k*1.08*fs}" font-size="${fs}">${n.f}</text>`})}
- if(ev.stc||ev.acc||ev.fer||ev.dyn){
+ if(ev.stc||ev.acc||ev.fer||ev.dyn||ev.ott){
   const ys=ns.map(n=>staffY(n.dg,h)),yt=Math.min(...ys),yb=Math.max(...ys);
   /* Staccato und Akzent auf der Seite des Notenkopfs, gegenüber dem Hals */
   let ya=whole||up?yb+1.25*sp:yt-1.25*sp;const v=whole||up?1:-1;
   if(ev.stc){g+=`<circle class="hd" cx="${cx}" cy="${ya}" r="${.22*sp}"/>`;ya+=v*.9*sp}
   if(ev.acc)g+=`<path class="artc" d="M${cx-.75*sp} ${ya-.4*sp}L${cx+.75*sp} ${ya}L${cx-.75*sp} ${ya+.4*sp}" stroke-width="${.18*sp}"/>`;
   if(ev.fer){const yf=Math.min(st.top-1.3*sp,yt-(up&&!whole?4.6:1.6)*sp);g+=`<path class="artc" d="M${cx-1.1*sp} ${yf}a${1.1*sp} ${1.1*sp} 0 0 1 ${2.2*sp} 0" stroke-width="${.2*sp}"/><circle class="hd" cx="${cx}" cy="${yf-.3*sp}" r="${.2*sp}"/>`}
+  if(ev.ott){const a8=ev.ott==='8va',y8=a8?Math.min(st.top-1.6*sp,yt-2.4*sp):Math.max(bot+3.2*sp,yb+3.4*sp);g+=`<text class="dyn" x="${cx-1.4*sp}" y="${y8}" font-size="${1.6*sp}">${ev.ott}</text>`}
   if(ev.dyn){const yd=Math.max(bot+2.7*sp,yb+(whole||up?2.6:4.6)*sp),tx={cresc:'cresc.',dim:'dim.'}[ev.dyn]||ev.dyn,big=tx.length<3;
    g+=`<text class="dyn" x="${cx-.9*sp}" y="${yd}" font-size="${(big?2.1:1.5)*sp}">${tx}</text>`}
  }
@@ -2612,7 +2633,9 @@ function finish(){
  if(S.short)h=(h?h+' ':'')+'Halte lange Noten, bis der Balken unter der Note voll ist.';
  const dr=dynResult();
  if(dr){facts.push(['Laut/leise',dr.pct===null?'–':dr.pct+' %']);if(dr.h)h=(h?h+' ':'')+dr.h}
+ const ld=ladOn()&&!oneHand()&&S.mode===LAD[S.lad.k].m&&(S.mode==='wait'||Math.abs(S.tempo*100-LAD[S.lad.k].t)<1);
  showResult(st,pct,facts,h);
+ if(ld)ladAfter(S.mode==='wait'?S.wrong<=1:act.filter(n=>n.st===3||!n.st).length===0&&S.wrong<=1);
 }
 /* Timing-Messung: Mittelwert (Median) der Abweichungen wird der neue Latenzausgleich */
 function calibDone(){
@@ -2725,6 +2748,67 @@ function warmNext(){
 }
 const warmFirst=id=>Math.max(0,warmSteps().findIndex(s=>s.ex.id===id));
 
+/* ---------- Tempo-Treppe ----------
+   Ein Stück Stufe für Stufe aufs Tempo bringen: erst „Warten“, dann im Takt von 40 bis 100 %.
+   Eine Stufe gilt, wenn nichts verpasst wurde und höchstens ein Fehlgriff passiert ist. P.lad[id].k = nächste offene Stufe. */
+const LAD=[{m:'wait',t:100,lab:'Warten'},...[40,50,60,70,80,90,100].map(t=>({m:'rhythm',t,lab:t+' %'}))];
+const ladE=id=>(P.lad||{})[id];
+const ladOK=l=>!!l&&!l.info&&!l.quiz&&!l.loose&&!l.calib&&!l.warm;
+const ladOn=()=>!!(S.lad&&S.les&&S.lad.id===S.les.id&&S.wi<0);
+function ladGroups(){
+ const fi=farIdx(),run=[],fin=[],pr=[],pf=[],cur=[];
+ L.forEach((l,i)=>{if(!ladOK(l))return;const e=ladE(l.id);if(e&&e.k>=LAD.length)fin.push(i);else if(e&&e.k>0)run.push(i)});
+ const used=i=>run.includes(i)||fin.includes(i)||pr.includes(i)||pf.includes(i)||cur.includes(i);
+ for(let i=fi+1;i<LB&&pr.length<3;i++){const l=L[i];if(ladOK(l)&&!l.extra&&!(P.stars[l.id]>0)&&!used(i))pr.push(i)}
+ for(let i=LB-1;i>=0&&pf.length<6;i--){const l=L[i];if(ladOK(l)&&!l.extra&&(P.stars[l.id]||0)>=2&&!used(i))pf.push(i)}
+ const my=L.map((l,i)=>i).filter(i=>L[i].piece&&!used(i));
+ if(S.wi<0&&ladOK(L[S.li])&&!used(S.li)&&!my.includes(S.li))cur.push(S.li);
+ return {cur,run,pr,pf,my,fin};
+}
+function ladTile(i){
+ const l=L[i],e=ladE(l.id),k=e?Math.min(e.k,LAD.length):0,done=k>=LAD.length;
+ return `<li><button class="les" data-lad="${l.id}"><span class="no${done?' done':''}">${l.piece?'♪':l.no}</span><span>${esc(l.title)}<small>${done?'Alle Stufen geschafft':k?'Weiter bei '+LAD[k].lab:'Beginnt mit „Warten“'}</small><span class="ladmini" aria-hidden="true">${LAD.map((x,j)=>`<i class="${j<k?'d':''}"></i>`).join('')}</span></span><span></span></button></li>`;
+}
+function ladPage(){
+ const g=ladGroups(),grp=(t,sub,a)=>a.length?`<h3 class="ladh">${t}</h3><p class="small">${sub}</p><ol class="ovl">${a.map(ladTile).join('')}</ol>`:'';
+ return `<div class="ovmh"><small>Extra</small><h2>Tempo-Treppe</h2><p class="small">Erst muss jeder Ton sitzen, dann wird es Stufe für Stufe schneller: ${LAD.map(x=>x.lab).join(' → ')}. Eine Stufe ist geschafft, wenn du nichts verpasst und dich höchstens einmal vergreifst.</p></div>`
+  +grp('Gerade offen','Die Lektion, in der du gerade bist.',g.cur)
+  +grp('Läuft gerade','Hier geht es weiter, wo du aufgehört hast.',g.run)
+  +grp('Üben: knapp über deinem Stand','Die nächsten Lektionen nach deinem Fortschritt. Am meisten lernst du, wenn es sich etwas zu schwer anfühlt.',g.pr)
+  +grp('Festigen: sitzt schon','Das kannst du bereits. Jetzt sauber bis ins volle Tempo bringen.',g.pf)
+  +grp('Meine Stücke','Deine eigenen Noten Schritt für Schritt aufs Tempo bringen.',g.my)
+  +grp('Ganz geschafft','Alle Stufen bis 100 %.',g.fin);
+}
+function openLadder(id){
+ const i=L.findIndex(l=>l.id===id);if(i<0)return;
+ if(!P.lad)P.lad={};const e=P.lad[id]||(P.lad[id]={k:0});
+ const k=Math.min(e.k,LAD.length-1);
+ S.ladKeep=true;openLesson(i);S.ladKeep=false;
+ S.lad={id,k};S.mode=LAD[k].m;S.tempo=LAD[k].t/100;S.hands=S.song.hs.join('');
+ save();syncControls();modeLayout();resetPlay();renderHead();renderCourse();
+}
+function ladAfter(pass){
+ const ld=S.lad,cur=LAD[ld.k],nx=LAD[ld.k+1];if(!P.lad)P.lad={};const e=P.lad[ld.id]||(P.lad[ld.id]={k:0});
+ S.ladNext=false;
+ if(pass){if(e.k<=ld.k)e.k=ld.k+1;save();
+  $('#resT').textContent=nx?'Stufe geschafft!':'Ganze Treppe geschafft!';
+  $('#resP').textContent=nx?`„${cur.lab}“ sitzt. Als Nächstes: ${nx.lab}.`:'Du spielst das Stück jetzt sauber im vollen Tempo.';
+  if(nx){S.ladNext=true;$('#rNext').textContent='Nächste Stufe: '+nx.lab;$('#rNext').hidden=false}else $('#rNext').hidden=true;
+ }else{
+  $('#resT').textContent='Noch nicht ganz';
+  $('#resP').textContent=`Für die Stufe „${cur.lab}“ muss jeder Ton sitzen: nichts verpasst, höchstens ein Fehlgriff.`;
+  $('#rNext').hidden=true;
+ }
+ $('#rRhythm').hidden=true;renderHead();renderCourse();
+ ($('#rNext').hidden?$('#rAgain'):$('#rNext')).focus();
+}
+function ladBarRender(){
+ let b=$('#ladBar');if(!b){b=document.createElement('div');b.id='ladBar';b.className='ladbar';$('#where').after(b)}
+ if(!ladOn()){b.hidden=true;return}
+ const e=ladE(S.lad.id),done=e?e.k:0;b.hidden=false;
+ b.innerHTML='<b>Tempo-Treppe</b>'+LAD.map((x,j)=>`<span class="${j<done?'d':''}${j===S.lad.k?' c':''}">${x.lab}</span>`).join('');
+}
+
 /* ---------- Notenquiz ---------- */
 function startQuiz(){
  const q=S.les.quiz;S.quiz={pool:q.pool,n:q.n,i:0,ok:0,wrong:0,times:[],prev:null,cur:null};S.state='quiz';
@@ -2735,8 +2819,10 @@ function quizNext(){
  if(Q.i>=Q.n){quizFinish();return}
  let p;do{p=Q.pool[Math.floor(Math.random()*Q.pool.length)]}while(Q.pool.length>1&&p===Q.prev);
  Q.prev=p;Q.cur=pitch(p);Q.first=true;Q.miss=0;Q.t0=performance.now();
- const h=Q.cur.m>=60?'R':'L',hs=S.les.quiz.grand?['R','L']:[h];
- S.song={notes:[{...Q.cur,t:0,d:4,h,ev:0,f:0,st:0}],events:[{h,t:0,d:4,ns:[0]}],steps:[{t:0,ns:[0]}],len:1,hs,bpb:4,unit:4,pickup:0,minDur:4};
+ const h=S.les.quiz.clef||(Q.cur.m>=60?'R':'L'),hs=S.les.quiz.grand?['R','L']:[h];
+ /* Ganz hohe und tiefe Töne schreibt man mit Oktavzeichen statt mit vielen Hilfslinien */
+ let dn={...Q.cur},ott='';if(h==='R'&&Q.cur.m>96){dn.dg-=7;ott='8va'}else if(h==='L'&&Q.cur.m<36){dn.dg+=7;ott='8vb'}
+ S.song={notes:[{...dn,t:0,d:4,h,ev:0,f:0,st:0}],events:[{h,t:0,d:4,ns:[0],...(ott?{ott}:{})}],steps:[{t:0,ns:[0]}],len:1,hs,bpb:4,unit:4,pickup:0,minDur:4};
  S.clock=0;S.disp=0;layout();svgN.style.transform=`translateX(${G.playX-(G.X(0)+G.off)}px)`;
  $('#prog').textContent=`Note ${Q.i+1} von ${Q.n} · ${Q.ok} richtig`;
 }
@@ -2765,7 +2851,7 @@ let booted=false;
 const openCh=()=>Array.isArray(P.open)?P.open:[];
 function setCh(ci,on){const o=openCh().filter(x=>x!==ci);if(on)o.push(ci);P.open=o;save()}
 function lastIdx(){const id=P.last||(P.fin&&P.fin.ids&&P.fin.ids[P.fin.ids.length-1]);return id?L.findIndex(l=>l.id===id):-1}
-function farIdx(){for(let i=LB-1;i>=0;i--)if(!L[i].info&&P.stars[L[i].id]>0)return i;return -1}
+function farIdx(){for(let i=LB-1;i>=0;i--)if(!L[i].info&&!L[i].extra&&P.stars[L[i].id]>0)return i;return -1}
 function markLast(){const l=S.les;if(!l||S.wi>=0||l.warm||P.last===l.id)return;P.last=l.id;save();renderCourse()}
 
 /* ---------- Oberfläche ---------- */
@@ -2774,11 +2860,12 @@ function railHTML(){
  const w=S.wi>=0,cur=w?-1:(L[S.li]?L[S.li].ch:0),rc=S.rch!=null?S.rch:cur,pl=ensurePlan(),pk=planNext();
  let h=`<button class="rmenu" id="cFull" aria-expanded="false" aria-label="Kursübersicht öffnen" title="Kursübersicht"><span aria-hidden="true">☰</span><small>Kurs</small></button>`;
  if(pl.steps.length&&pk>=0)h+=`<button class="rtoday" id="pGo" title="Heute: ${esc(stepLabel(pl.steps[pk],true))}"><small>Heute</small><b>${pl.steps.filter(stepDone).length}/${pl.steps.length}</b></button>`;
+ h+=`<button class="rtoday" data-ovopen="lad" title="Tempo-Treppe"><small>Tempo-</small><small>Treppe</small></button>`;
  if(w||rc<0){
   h+=`<div class="rch"><span><small>Auf-</small><small>wärmen</small></span></div><ol class="rl">`+WX.map((x,i)=>`<li><button class="rn${S.les&&S.les.id===x.id?' on':''}${warmDid(x.id)?' done':''}" data-w="${x.id}" title="${esc(x.title)}" aria-label="Aufwärmen ${i+1}: ${esc(x.title)}">${i+1}</button></li>`).join('')+'</ol>';
   return h;
  }
- h+=`<div class="rch"><button class="rarr" data-rch="${rc-1}"${rc<=0?' disabled':''} aria-label="Voriges Kapitel">▲</button><span title="${esc(CH[rc])}"><small>${rc===CHMY?'Eigene':'Kapitel'}</small><b>${rc===CHMY?'♪':rc+1}</b></span><button class="rarr" data-rch="${rc+1}"${rc>=CH.length-1?' disabled':''} aria-label="Nächstes Kapitel">▼</button></div><ol class="rl">`;
+ h+=`<div class="rch"><button class="rarr" data-rch="${rc-1}"${rc<=0?' disabled':''} aria-label="Voriges Kapitel">▲</button><span title="${esc(CH[rc])}"><small>${rc===CHMY?'Eigene':rc===CHNL?'Extra':'Kapitel'}</small><b>${rc===CHMY?'♪':rc===CHNL?'♫':rc+1}</b></span><button class="rarr" data-rch="${rc+1}"${rc>=CH.length-1?' disabled':''} aria-label="Nächstes Kapitel">▼</button></div><ol class="rl">`;
  L.forEach((l,i)=>{if(l.ch!==rc)return;const c='rn'+(S.li===i?' on':'');
   if(l.info){const rd=!!P.read[l.id];h+=`<li><button class="${c} inf${rd?' done':''}" data-i="${i}" title="${esc(l.title)} (kurz erklärt)" aria-label="Erklärseite: ${esc(l.title)}">i</button></li>`;return}
   const st=P.stars[l.id]||0;
@@ -2788,16 +2875,18 @@ function railHTML(){
 function overviewHTML(pw){
  const li=lastIdx(),fi=farIdx(),cur=S.wi>=0?-1:(L[S.li]?L[S.li].ch:0),oc=S.ovc!=null?S.ovc:Math.max(0,cur);
  const tags=t=>(t(li)?'<span class="tag last">Zuletzt</span>':'')+(t(fi)?'<span class="tag far">Am weitesten</span>':'');
- const dnAll=L.filter(l=>!l.info&&l.ch!==CHMY&&P.stars[l.id]>0).length;
+ const dnAll=L.filter(l=>!l.info&&!l.extra&&l.ch!==CHMY&&P.stars[l.id]>0).length;
  const jb=(i,t)=>`<button class="sec" data-jump="${i}" title="${esc(L[i].title)}">${t}${esc(L[i].title)}</button>`;
  let h=`<div class="ovh"><div class="ovt1"><b>Kursübersicht</b><small>${dnAll} von ${LBN} Lektionen geschafft</small></div><div class="ovq">`;
  if(li>=0)h+=jb(li,li===fi?'<span class="tag last">Zuletzt</span><span class="tag far">Am weitesten</span>':'<span class="tag last">Zuletzt</span>');
  if(fi>=0&&fi!==li)h+=jb(fi,'<span class="tag far">Am weitesten</span>');
  h+=`</div><button class="sec ovx" id="cFull" aria-expanded="true">✕ Schließen</button></div><div class="ovg"><div class="ovside">${pw}<div class="dt">Kapitel</div>`;
  CH.forEach((c,ci)=>{const my=ci===CHMY,ls=L.filter(l=>l.ch===ci&&!l.info),dn=ls.filter(l=>P.stars[l.id]>0).length,all=ls.length>0&&dn===ls.length,pc=ls.length?Math.round(100*dn/ls.length):0;
-  h+=`<button class="ovch${ci===oc?' on':''}${ci===cur?' cur':''}" data-ovc="${ci}" aria-pressed="${ci===oc}"><span class="no${all?' done':''}">${my?'♪':all?'✓':ci+1}</span><span><span class="ct">${esc(c)}</span><small>${my?(ls.length===1?'1 Stück':ls.length+' Stücke'):dn+' von '+ls.length+' geschafft'}</small>${my?'':`<span class="bar"><i style="width:${pc}%"></i></span>`}</span></button>`});
+  if(ci===CHNL){const g=ladGroups();h+=`<div class="dt">Extra</div><button class="ovch${oc==='lad'?' on':''}" data-ovc="lad" aria-pressed="${oc==='lad'}"><span class="no">⇡</span><span><span class="ct">Tempo-Treppe</span><small>${g.run.length} laufen · ${g.fin.length} ganz geschafft</small></span></button>`}
+  h+=`<button class="ovch${ci===oc?' on':''}${ci===cur?' cur':''}" data-ovc="${ci}" aria-pressed="${ci===oc}"><span class="no${all?' done':''}">${my?'♪':ci===CHNL?'♫':all?'✓':ci+1}</span><span><span class="ct">${esc(c)}</span><small>${my?(ls.length===1?'1 Stück':ls.length+' Stücke'):dn+' von '+ls.length+' geschafft'}</small>${my?'':`<span class="bar"><i style="width:${pc}%"></i></span>`}</span></button>`});
+ if(oc==='lad')return h+`</div><div class="ovmain">${ladPage()}</div></div>`;
  const ls=L.map((l,i)=>[l,i]).filter(([l])=>l.ch===oc),n=ls.filter(([l])=>!l.info).length,dn=ls.filter(([l])=>!l.info&&P.stars[l.id]>0).length;
- h+=`</div><div class="ovmain"><div class="ovmh"><small>${oc===CHMY?'Eigene Noten':'Kapitel '+(oc+1)}</small><h2>${esc(CH[oc])}</h2><p class="small">${oc===CHMY?'Eigene Stücke importieren und üben.':dn+' von '+n+' Lektionen geschafft'}</p></div>`;
+ h+=`</div><div class="ovmain"><div class="ovmh"><small>${oc===CHMY?'Eigene Noten':oc===CHNL?'Extra':'Kapitel '+(oc+1)}</small><h2>${esc(CH[oc])}</h2><p class="small">${oc===CHMY?'Eigene Stücke importieren und üben.':oc===CHNL?'Notenquizze für zwischendurch, nicht Teil des Kurses.':dn+' von '+n+' Lektionen geschafft'}</p></div>`;
  if(oc===CHMY)h+=`<div class="imp"><button class="sec" id="impBtn">Stück importieren</button><input type="file" id="impFile" hidden><p class="small" id="impMsg">MuseScore (.mscz, .mscx), MusicXML (.musicxml, .xml, .mxl) oder MIDI (.mid).</p></div>`;
  h+='<ol class="ovl">';
  for(const [l,i] of ls){const on=S.wi<0&&S.li===i?' on':'',tg=tags(j=>j===i);
@@ -2825,6 +2914,8 @@ function renderCourse(){
   <ol>${WX.map((w,i)=>{const d=warmDid(w.id),on=wOn&&S.les.id===w.id;return `<li><button class="les${on?' on':''}" data-w="${w.id}"><span class="no${d?' done':''}">${d?'✓':i+1}</span><span>${esc(w.title)}</span></button></li>`}).join('')}</ol></section>`;
  if(full&&wideNav()){const box=$('#course'),os=box.querySelector('.ovside'),om=box.querySelector('.ovmain'),a=os?os.scrollTop:0,b=om&&S.ovLast===S.ovc?om.scrollTop:0;
   box.innerHTML=overviewHTML(h);S.ovLast=S.ovc;const os2=box.querySelector('.ovside'),om2=box.querySelector('.ovmain');if(os2)os2.scrollTop=a;if(om2)om2.scrollTop=b;return}
+ if(!wideNav()){const g=ladGroups(),its=[...g.cur,...g.run,...g.pr.slice(0,2),...g.pf.slice(0,2)];
+  h+=`<section class="warm" aria-label="Tempo-Treppe"><div class="wt"><b>Tempo-Treppe</b><span>${LAD.length} Stufen</span></div><p class="small">Erst „Warten“, dann im Takt von 40 bis 100 %. Jede Stufe muss sitzen: nichts verpasst, höchstens ein Fehlgriff.</p>${its.length?`<ol>${its.map(ladTile).join('')}</ol>`:''}</section>`}
  const li=lastIdx(),fi=farIdx(),open=openCh(),tags=t=>(t(li)?'<span class="tag last">Zuletzt</span>':'')+(t(fi)?'<span class="tag far">Am weitesten</span>':'');
  h+=`<div class="dir"><b>Kapitel</b><button id="dirAll">${open.length?'Alle zuklappen':'Alle aufklappen'}</button></div>`;
  if(li>=0||fi>=0){
@@ -2833,7 +2924,7 @@ function renderCourse(){
  }
  CH.forEach((c,ci)=>{
   const my=ci===CHMY,ls=L.filter(l=>l.ch===ci&&!l.info),dn=ls.filter(l=>P.stars[l.id]>0).length,op=open.includes(ci),all=ls.length>0&&dn===ls.length;
-  h+=`<section class="chs"><button class="chp${S.wi<0&&L[S.li]&&L[S.li].ch===ci?' on':''}" data-ch="${ci}" aria-expanded="${op}" aria-controls="chb${ci}"><span class="no${all?' done':''}">${my?'♪':all?'✓':ci+1}</span><span><span class="ct">${esc(c)}</span><small>${my?(ls.length===1?'1 Stück':ls.length+' Stücke'):`${dn} von ${ls.length} geschafft`}</small>${tags(i=>i>=0&&L[i].ch===ci)}</span><span class="ar" aria-hidden="true">▶</span></button><div class="chb" id="chb${ci}"${op?'':' hidden'}>`;
+  h+=`<section class="chs"><button class="chp${S.wi<0&&L[S.li]&&L[S.li].ch===ci?' on':''}" data-ch="${ci}" aria-expanded="${op}" aria-controls="chb${ci}"><span class="no${all?' done':''}">${my?'♪':ci===CHNL?'♫':all?'✓':ci+1}</span><span><span class="ct">${esc(c)}</span><small>${my?(ls.length===1?'1 Stück':ls.length+' Stücke'):`${dn} von ${ls.length} geschafft`}</small>${tags(i=>i>=0&&L[i].ch===ci)}</span><span class="ar" aria-hidden="true">▶</span></button><div class="chb" id="chb${ci}"${op?'':' hidden'}>`;
   if(my)h+=`<div class="imp"><button class="sec" id="impBtn">Stück importieren</button><input type="file" id="impFile" hidden><p class="small" id="impMsg">MuseScore (.mscz, .mscx), MusicXML (.musicxml, .xml, .mxl) oder MIDI (.mid).</p></div>`;
   h+='<ol>';
   L.forEach((l,i)=>{if(l.ch!==ci)return;
@@ -2848,12 +2939,13 @@ function renderCourse(){
 function renderHead(){
  const l=S.les,w=S.wi>=0;
  const pst=!w&&P.plan&&P.plan.day===today()?P.plan.steps.find(x=>x.id===l.id):null;
- $('#where').textContent=(pst?(pst.k==='rev'?'Heute: Wiederholung · ':'Heute: neu · '):'')+(w?`Aufwärmen · Schritt ${S.wi+1} von ${S.wSteps.length}`:l.piece?`Meine Stücke · ${l.piece.src}`:l.info?`Kapitel ${l.ch+1}: ${CH[l.ch]} · Neu: kurz erklärt`:`Kapitel ${l.ch+1}: ${CH[l.ch]} · Lektion ${l.no} von ${LBN}${l.bp?' · passt zu Buch S. '+l.bp:''}`);
+ $('#where').textContent=(pst?(pst.k==='rev'?'Heute: Wiederholung · ':'Heute: neu · '):'')+(w?`Aufwärmen · Schritt ${S.wi+1} von ${S.wSteps.length}`:l.piece?`Meine Stücke · ${l.piece.src}`:l.extra?'Extra · Notenlesen':l.info?`Kapitel ${l.ch+1}: ${CH[l.ch]} · Neu: kurz erklärt`:`Kapitel ${l.ch+1}: ${CH[l.ch]} · Lektion ${l.no} von ${LBN}${l.bp?' · passt zu Buch S. '+l.bp:''}`);
  const ph=!w&&P.hand&&P.hand[l.id];if(ph)$('#where').textContent+=' · einzeln: '+['R','L'].filter(k=>ph[k]).map(k=>`${k==='R'?'rechts':'links'} ${ph[k].pct} %`).join(', ');
  $('#delRow').hidden=!l.piece;
  $('#ttl').textContent=l.title+(l.hsuf||'');$('#txt').textContent=l.text;
  $('#hstars').hidden=w||!!l.info;if(!w&&!l.info)$('#hstars').innerHTML=stars(P.stars[l.id]||0);
  $('#wSkip').hidden=$('#wEnd').hidden=!w;
+ ladBarRender();
  renderBanner();
 }
 /* ---------- Tagesplan ----------
@@ -2863,7 +2955,7 @@ const finToday=id=>!!(P.fin&&P.fin.day===today()&&P.fin.ids.includes(id));
 function markFin(id){if(!P.fin||P.fin.day!==today())P.fin={day:today(),ids:[]};if(!P.fin.ids.includes(id))P.fin.ids.push(id);save()}
 function ensurePlan(){
  if(P.plan&&P.plan.day===today()&&P.plan.steps.every(st=>!st.id||L.some(l=>l.id===st.id)))return P.plan;
- const steps=[],course=L.slice(0,LB),f=course.findIndex(l=>!l.info&&!(P.stars[l.id]>0)),rev=[];
+ const steps=[],course=L.slice(0,LB).filter(l=>!l.extra),f=course.findIndex(l=>!l.info&&!(P.stars[l.id]>0)),rev=[];
  if(set.warmAsk!==false)steps.push({k:'warm'});
  if(f>=0){for(let i=f-1;i>=0&&rev.length<2;i--){const l=course[i];if(!l.info&&P.stars[l.id]>0)rev.unshift(l.id)}}
  else course.filter(l=>!l.info).sort((a,b)=>(P.stars[a.id]||0)-(P.stars[b.id]||0)||(P.best[a.id]||0)-(P.best[b.id]||0)).slice(0,2).forEach(l=>rev.push(l.id));
@@ -2912,6 +3004,7 @@ function syncControls(){
   $('#tempo').value=Math.round(S.tempo*100);$('#tempoTxt').textContent=`${Math.round(S.tempo*100)} % · ${Math.round(l.bpm*S.tempo)} BPM`;
   $('#tMetro').hidden=S.mode==='wait';
  }
+ if(ladOn())for(const id of ['gMode','gHand','gTempo'])$('#'+id).hidden=true;
  $('#tVor').hidden=q||S.mode!=='listen';$('#oVor').checked=set.vorsp!==false;
  $('#stage').classList.toggle('fallv',set.view==='fall');
  $('#oMetro').checked=set.metro;$('#oNames').checked=namesOn();$('#oHelp').checked=set.help;$('#oAcc').checked=set.acc;$('#oHold').checked=S.hold;
@@ -2921,7 +3014,7 @@ function syncControls(){
  const fall=set.view==='fall'&&!q;cv.hidden=!fall;$('#sheet').hidden=fall||lo;
 }
 function openLesson(i){
- i=clamp(i,0,L.length-1);
+ i=clamp(i,0,L.length-1);if(!S.ladKeep)S.lad=null;
  /* Neues Kapitel: seine Lektionen zeigen, die anderen Kapitel zuklappen */
  S.rch=null;S.chNew=L[i].ch!==S.och;if(S.chNew){S.och=L[i].ch;P.open=[S.och]}
  S.li=i;S.wi=-1;if(booted){P.last=L[i].id;save()}loadLes(L[i]);
@@ -2937,7 +3030,7 @@ function loadLes(l){
   if(l.info&&!P.read[l.id]){P.read[l.id]=1;save()}
  }else if(l.quiz){
   const ps=l.quiz.pool.map(p=>pitch(p).m),lo=Math.floor(Math.min(...ps)/12)*12,hi=Math.max(Math.ceil((Math.max(...ps)+1)/12)*12-1,lo+23);
-  pcBase=lo;buildKeys(lo,hi);
+  pcBase=Math.max(21,lo);buildKeys(Math.max(21,lo),Math.min(108,hi));
   S.song={hs:['R'],notes:[],events:[],steps:[],len:1,minDur:4,bpb:4,unit:4,pickup:0};
  }else{
   S.song=l.piece?songFromPiece(l.piece):buildSong(l);
@@ -2965,7 +3058,9 @@ $('#course').addEventListener('click',e=>{
  if(e.target.id==='impBtn'){$('#impFile').value='';$('#impFile').click();return}
  if(e.target.closest('#cFull')){const app=$('.app'),o=!app.classList.contains('full');if(o){setAppTop();S.ovc=null;S.ovLast=undefined}app.classList.toggle('full',o);renderCourse();
   if(o)requestAnimationFrame(()=>{const c=$('#course .ovmain'),a=c&&c.querySelector('.les.on');if(a)c.scrollTop=Math.max(0,a.getBoundingClientRect().top-c.getBoundingClientRect().top-c.clientHeight/3)});return}
- const ob=e.target.closest('[data-ovc]');if(ob){S.ovc=+ob.dataset.ovc;renderCourse();return}
+ const ob=e.target.closest('[data-ovc]');if(ob){const v=ob.dataset.ovc;S.ovc=v==='lad'?'lad':+v;renderCourse();return}
+ const lb=e.target.closest('[data-lad]');if(lb){closeFull();openLadder(lb.dataset.lad);return}
+ const oo=e.target.closest('[data-ovopen]');if(oo){setAppTop();S.ovc=oo.dataset.ovopen;S.ovLast=undefined;$('.app').classList.add('full');renderCourse();return}
  const closeFull=()=>$('.app').classList.remove('full');
  const rb=e.target.closest('[data-rch]');if(rb){S.rch=Math.max(0,Math.min(CH.length-1,+rb.dataset.rch));renderCourse();return}
  if(e.target.id==='wStart'){closeFull();openWarm(0);return}
@@ -3040,7 +3135,7 @@ $('#dynCal').onclick=dynCalStart;dynCalStop();
 $('#oHold').onchange=e=>{S.hold=e.target.checked;set.holdL[S.les.id]=S.hold;save();resetPlay()};
 $('#rAgain').onclick=()=>{$('#res').hidden=true;S.les.quiz?startQuiz():(resetPlay(),S.mode==='wait'||start())};
 $('#rRhythm').onclick=()=>{$('#res').hidden=true;S.mode='rhythm';syncControls();modeLayout();resetPlay()};
-$('#rNext').onclick=()=>{if(S.wi>=0)warmNext();else if(S.nextHand){const v=S.nextHand;S.nextHand='';$('#res').hidden=true;setHands(v)}else if(S.nextPlan>=0){const k=S.nextPlan;S.nextPlan=-1;openPlanStep(k)}else openLesson(S.li+1)};
+$('#rNext').onclick=()=>{if(S.ladNext){S.ladNext=false;$('#res').hidden=true;openLadder(S.les.id);return}if(S.wi>=0)warmNext();else if(S.nextHand){const v=S.nextHand;S.nextHand='';$('#res').hidden=true;setHands(v)}else if(S.nextPlan>=0){const k=S.nextPlan;S.nextPlan=-1;openPlanStep(k)}else openLesson(S.li+1)};
 $('#res').addEventListener('click',e=>{if(e.target.id==='res')$('#res').hidden=true});
 
 /* Einstellungen */

@@ -75,3 +75,11 @@ Jede Version liegt als Commit auf GitHub. Hier steht, was sich geändert hat und
 - Der Knopf ☰ oben öffnet die Kursübersicht über die ganze Fläche. Sie schließt mit „✕ Schließen“, mit Esc oder sobald man eine Lektion wählt.
 - Am Abend überarbeitet, weil die Übersicht nicht gut funktionierte: Die Kapitel in Spalten verschoben sich beim Auf- und Zuklappen. Jetzt stehen links fest Tagesplan, Aufwärmen und alle Kapitel mit Fortschrittsbalken, rechts die Lektionen des gewählten Kapitels als Kacheln. Oben sind Sprungknöpfe zu „Zuletzt“ und „Am weitesten“.
 - Auf schmalen Bildschirmen bleibt das Menü wie bisher zum Ausklappen.
+
+## 30. Dezember – Tempo-Treppe und Notenlesen
+- Neue Rubrik „Tempo-Treppe“ unter „Extra“, nach der Idee „Practice“ (knapp über dem Können) und „Performance“ (sitzt schon). Ein Stück wird Stufe für Stufe aufs Tempo gebracht: Warten → 40 % → 50 % … → 100 %. Eine Stufe gilt erst, wenn nichts verpasst ist und höchstens ein Fehlgriff passiert. Modus, Tempo und Hände legt die Treppe fest.
+- Die Treppe schlägt Stücke vor: die nächsten drei Lektionen nach dem Fortschritt (Üben), schon gekonnte mit zwei oder mehr Sternen (Festigen), laufende Treppen und eigene Stücke. Oben im Notenfeld zeigt eine Stufenleiste den Stand.
+- Neues Extra „Notenlesen“ mit fünf Notenquizzen außerhalb des Kurses, für zwischendurch: rechts vom mittleren C zwei Oktaven hoch, rechts bis ganz oben, links vom mittleren C zwei Oktaven tief, links bis ganz unten und beide Schlüssel gemischt.
+- Ganz hohe und tiefe Töne stehen mit 8va bzw. 8vb im Notenbild, so wie in echten Noten.
+- Die Extras zählen nicht als Kurslektionen und nicht für den Tagesplan.
+

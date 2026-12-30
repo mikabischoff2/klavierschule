@@ -47,6 +47,7 @@ Diese Datei fasst zusammen, wie die App aufgebaut ist und wie an ihr gearbeitet 
 12. Moll
 13. Synkopen und Triolen
 14. Dein erstes Klassikstück
+15. Notenlesen (Extra, Index `CHNL`): Notenquizze mit `extra:1`, Nummern `N1` …, zählen nicht in `LBN`, im Tagesplan und bei „Am weitesten“
 
 ### Lektionen
 
@@ -106,6 +107,11 @@ Gezeichnet werden sie mit `renderInfo`, `figHTML` und `miniScore`. Das Layout si
   - Hat eine Hand keine eigenen Zeichen, gelten die festen Stufen der anderen Hand, aber kein cresc/dim.
   - `set.dynC` sind die gemessenen Werte `{p,mf,f}`, `set.dyn` ist der Schalter. Zeichen gibt es bisher nur in `b-claire`, `b-harm` und `b-crescendo`.
 - **Leiste und Kursübersicht (ab 861 px Breite):** Die linke Spalte ist 72 px breit. `renderCourse` zeichnet dort mit `railHTML` nur die Nummern eines Kapitels: `S.rch` ist das angezeigte Kapitel, `null` bedeutet das der aktuellen Lektion. Die Klasse `.app.full` legt die volle Übersicht (`overviewHTML`) fest über die Fläche unter der Kopfleiste (`position:fixed`, Oberkante `--appTop`, gesetzt mit `setAppTop`). Links in `.ovside` stehen Plan, Aufwärmen und die Kapitel (`data-ovc`), rechts in `.ovmain` die Lektionen des Kapitels `S.ovc` als Kacheln. Beim Öffnen wird das Kapitel der aktuellen Lektion gewählt. `openLesson`, Esc und ein Breitenwechsel schließen sie. Unter 861 px gibt es weiter das ausklappbare Menü mit der vollen Liste.
+- **Tempo-Treppe:** Stufen in `LAD` (Warten, dann im Takt 40–100 %).
+  - `P.lad[id].k` ist die nächste offene Stufe, `S.lad` die laufende Treppe. `openLadder(id)` setzt Modus, Tempo und Hände, `ladAfter(pass)` wertet am Ende von `finish` aus.
+  - Bestanden heißt: nichts verpasst, höchstens ein Fehlgriff. Ohne Zählung bleibt es, wenn nur eine Hand gespielt wurde.
+  - `ladGroups` liefert die Vorschläge, `ladPage` die Seite in der Übersicht (`S.ovc='lad'`), `ladBarRender` die Stufenleiste im Kopf.
+- **Notenquiz-Optionen:** `quiz.clef:'L'` zwingt den Bassschlüssel, `quiz.grand:1` zeigt beide Systeme. Über C7 bzw. unter C2 zeichnet `quizNext` die Note eine Oktave versetzt mit `8va`/`8vb` (`ev.ott`).
 - **Kapitelverzeichnis:** `renderCourse` zeichnet die Kapitel zum Auf- und Zuklappen.
   - Wechselt `openLesson` in ein anderes Kapitel (auch beim Start), klappt dieses auf und alle anderen zu (`S.och`).
   - `P.open` sind die aufgeklappten Kapitel, `P.last` ist die ID der zuletzt geöffneten oder gespielten Lektion.
