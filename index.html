@@ -2358,7 +2358,7 @@ function resetPlay(){
  if(S.les.quiz){startQuiz();return}
  if(S.les.loose){looseReset();return}
  if(S.les.info)return;
- for(const n of S.song.notes){n.st=0;n.hold=undefined;n.vel=undefined}
+ for(const n of S.song.notes){n.st=0;n.hold=undefined;n.vel=undefined;n.tw=undefined}
  S.dynL=null;
  holdMap.clear();relList.length=0;S.short=0;S.est=0;S.lastDone=null;S.v=0;
  S.state='idle';S.stepI=nextActive(0);S.hit.clear();S.ok=0;S.wrong=0;S.offs=[];S.curI=-1;
@@ -2479,9 +2479,11 @@ function onInput(m,src,vel){
   const need=st.ns.filter(j=>isAct(S.song.notes[j]));
   const j=need.find(j=>S.song.notes[j].m===m&&!S.hit.has(j));
   if(j!==undefined){
-   S.hit.add(j);S.song.notes[j].st=1;flashKey(m,'okf');holdStart(S.song.notes[j],src);
+   S.hit.add(j);S.song.notes[j].st=1;flashKey(m,'okf');
    /* Derselbe Ton in beiden Händen ist eine Taste: ein Anschlag zählt für beide */
-   for(const k of need)if(k!==j&&S.song.notes[k].m===m&&!S.hit.has(k)){S.hit.add(k);S.song.notes[k].st=1}
+   const tw=need.filter(k=>k!==j&&S.song.notes[k].m===m&&!S.hit.has(k));
+   for(const k of tw){S.hit.add(k);S.song.notes[k].st=1}
+   twinHold(S.song.notes[j],tw.map(k=>S.song.notes[k]),src);
    const dy=dynHit(S.song.notes[j],src,vel);if(dy)fb(dy[0].toUpperCase()+dy.slice(1),'');
    if(src==='mic'){for(const k of need){S.hit.add(k);S.song.notes[k].st=1;if(ctx)micIgnore.set(S.song.notes[k].m,ctx.currentTime+2)}}
    if(need.every(k=>S.hit.has(k))){
@@ -2508,8 +2510,10 @@ function onInput(m,src,vel){
  let best=null,bd=1e9;
  for(const n of S.song.notes){if(!isAct(n)||n.st||n.m!==m)continue;const dd=Math.abs(n.t-b)/bp;if(dd<bd){bd=dd;best=n}}
  if(best&&bd<=.3){
-  best.st=bd<=.1?1:2;flashKey(m,'okf');holdStart(best,src);
-  for(const n of S.song.notes)if(n!==best&&isAct(n)&&!n.st&&n.m===m&&Math.abs(n.t-best.t)<1e-6)n.st=best.st;
+  best.st=bd<=.1?1:2;flashKey(m,'okf');
+  const tw=S.song.notes.filter(n=>n!==best&&isAct(n)&&!n.st&&n.m===m&&Math.abs(n.t-best.t)<1e-6);
+  for(const n of tw)n.st=best.st;
+  twinHold(best,tw,src);
   if(src==='mic')for(const n of S.song.notes)if(isAct(n)&&!n.st&&Math.abs(n.t-best.t)<1e-6){n.st=best.st;if(ctx)micIgnore.set(n.m,ctx.currentTime+2)}
   const dy=dynHit(best,src,vel);
   fb((bd<=.1?'Perfekt':(b<best.t?'Etwas zu früh':'Etwas zu spät'))+(dy?' · '+dy:''),bd<=.1&&!dy?'ok':'');
@@ -2588,15 +2592,21 @@ function dynCalNote(vel){
 const holdNeed=n=>n.t+(n.sd||n.d)*.8;
 function holdStart(n,src){
  if(!S.hold||src==='mic'||S.mode==='listen')return;
- if(n.stc||(n.sd||n.d)/speed()<.35){n.hold='ok';return}
- n.hold='on';holdMap.set(n.m,n);
+ if(n.stc||(n.sd||n.d)/speed()<.35){setHold(n,'ok');return}
+ setHold(n,'on');holdMap.set(n.m,n);
+}
+/* Gleicher Ton in beiden Händen: eine Taste, also eine Haltedauer. Sie richtet sich nach der längeren Note und gilt für beide */
+function setHold(n,v){n.hold=v;for(const t of n.tw||[])t.hold=v}
+function twinHold(n,tw,src){
+ let main=n;for(const t of tw)if((t.sd||t.d)>(main.sd||main.d))main=t;
+ main.tw=[n,...tw].filter(x=>x!==main);holdStart(main,src);
 }
 function holdCheck(force){
  let ch=false;
- for(const [m,n] of holdMap)if(force||S.clock>=holdNeed(n)-1e-6){n.hold='ok';holdMap.delete(m);ch=true}
+ for(const [m,n] of holdMap)if(force||S.clock>=holdNeed(n)-1e-6){setHold(n,'ok');holdMap.delete(m);ch=true}
  for(let i=relList.length-1;i>=0;i--){
   const r=relList[i];if(!force&&performance.now()-r.at<150)continue;relList.splice(i,1);
-  if(r.ped||S.clock>=holdNeed(r.n)-1e-6)r.n.hold='ok';else{r.n.hold='short';S.short++;fb('Zu kurz gehalten: '+nmo(r.n.m),'bad')}
+  if(r.ped||S.clock>=holdNeed(r.n)-1e-6)setHold(r.n,'ok');else{setHold(r.n,'short');S.short++;fb('Zu kurz gehalten: '+nmo(r.n.m),'bad')}
   ch=true;
  }
  if(ch){updateMarks();progText()}

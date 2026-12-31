@@ -85,3 +85,6 @@ Jede Version liegt als Commit auf GitHub. Hier steht, was sich geändert hat und
 - Fehler behoben: Wer aus der großen Übersicht eine Lektion öffnete, sah links den abgeschnittenen Inhalt der Übersicht statt der schmalen Leiste. Erst nach dem Neuladen war es richtig. Die Übersicht wird jetzt geschlossen, bevor die Liste neu gezeichnet wird.
 - Fehler behoben: Im Wasserfall trafen die fallenden Balken nicht ihre Tasten, weil die Tastatur breiter war als das Notenfeld neben der Leiste. Die Balken richten sich jetzt nach der echten Lage der Tasten, und im Wasserfall steht die Tastatur genau unter dem Notenfeld, damit keine Taste unter der Leiste verschwindet.
 - Fehler behoben: Am Schluss von „Crescendo und Diminuendo“ steht das mittlere C in beiden Händen gleichzeitig. Die App wollte dafür zwei Anschläge, obwohl es nur eine Taste ist. Jetzt zählt ein Anschlag für beide Noten, in „Warten“ und „Im Takt“, auch in importierten Stücken. Der Lektionstext erklärt es kurz.
+
+## 31. Dezember – Nachbesserung
+- Beim gemeinsamen C prüfte die App die Haltedauer nur bei einer Note, die andere galt sofort als perfekt. Jetzt teilen sich beide Noten eine Haltedauer: Sie richtet sich nach der längeren Note, beide bekommen dasselbe Ergebnis, und „zu kurz“ zählt nur einmal.
